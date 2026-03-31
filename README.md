@@ -1,16 +1,37 @@
-# Stellar HTML
+# ACMEWERX FlexNet JSX
 
-HTML landing page template designed by Cruip.
+Browser-native ACMEWERX site rebuilt on the FlexNet JSX runtime.
 
-This HTML template is shipped with the (Tailwind CLI tool)[https://tailwindcss.com/docs/installation].
+## Run
 
-* [Getting started](#getting-started)
+```bash
+bash start.sh
+```
 
-## Getting started
+Open `http://localhost:8089/`.
 
-* First, ensure that node.js & npm are both installed. If not, choose your OS and installation method from [this page](https://nodejs.org/en/download/package-manager/) and follow the instructions.
-* Next, use your command line to enter your project directory.
-* This template comes with a ready-to-use package file called `package.json`. You just need to run `npm install` to install all of the dependencies into your project.
-* When `npm` has finished with the install, run `npm run build` to recompile the `style.css` file in the root directory.
+## Structure
 
-You're ready to go! The most useful task for rapid development is `npm run dev`, which rebuild the CSS every time you make a change in the HML or JS files.
+`index.html`
+SPA entry point.
+
+`src/core/site-config.js`
+Immutable route, brand, and footer configuration.
+
+`src/core/loader.js`
+App bootstrap for shell rendering, routing, and runtime re-initialization.
+
+`src/utilities/router.js`
+Hash-based FlexNet router.
+
+`public/views/*`
+Migrated ACMEWERX page content as route views.
+
+`public/assets/*`
+Preserved ACMEWERX images, styles, vendor scripts, and SPA-safe runtime code.
+
+## Notes
+
+- No Node build step is required to run the site.
+- The repo now runs only from the root FlexNet entrypoint.
+- The old standalone HTML pages, Node package files, and Alpine-based legacy runtime have been removed.

@@ -1,108 +1,5 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-
-<head>
-    <meta charset="utf-8">
-    <title>ACMEWERX FROM RESEARCH TO PATHFINDERS</title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <link href="./css/vendors/aos.css" rel="stylesheet">
-    <link rel="stylesheet" href="./css/vendors/swiper-bundle.min.css" />
-    <link href="./style.css" rel="stylesheet">
-</head>
-
-<body class="font-inter antialiased bg-slate-900 text-slate-100 tracking-tight">
-
-    <!-- Page wrapper -->
-    <div class="flex flex-col min-h-screen overflow-hidden supports-[overflow:clip]:overflow-clip">
-
-         <!-- Site header -->
-         <header class="absolute w-full z-30">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="flex items-center justify-between h-16 md:h-20">
-        
-                    <!-- Site branding -->
-                    <div class="flex-1">
-                        <!-- Logo -->
-                        <a class="inline-flex" href="index.html" aria-label="ACMEWERX">
-                            <img class="max-w-none" src="./images/logo.png" width="400" height="216" alt="ACMEWERX">
-                        </a>
-                    </div>
-        
-                    <!-- Desktop navigation -->
-                    <nav class="hidden md:flex md:grow">
-        
-                        <!-- Desktop menu links -->
-                        <ul class="flex grow justify-center flex-wrap items-center">
-                            <li>
-                                <a class="font-medium text-sm text-slate-300 hover:text-white mx-4 lg:mx-5 transition duration-150 ease-in-out" href="index.html">HOME</a>
-                            </li>
-                            <li>
-                                <a class="font-medium text-sm text-slate-300 hover:text-white mx-4 lg:mx-5 transition duration-150 ease-in-out" href="about.html">ABOUT US</a>
-                            </li>
-                            <li>
-                                <a class="font-medium text-sm text-slate-300 hover:text-white mx-4 lg:mx-5 transition duration-150 ease-in-out" href="services.html">SERVICES</a>
-                            </li>
-                            <li>
-                                <a class="font-medium text-sm text-slate-300 hover:text-white mx-4 lg:mx-5 transition duration-150 ease-in-out" href="acmewerx-labs.html">ACMEWERX LABS</a>
-                            </li>
-                           <!-- <li>
-                                <a class="font-medium text-sm text-slate-300 hover:text-white mx-4 lg:mx-5 transition duration-150 ease-in-out" href="unster.html">UNSTERWERX</a>
-                            </li> -->
-                        </ul>
-        
-                    </nav>
-        
-                    <!-- Desktop sign in links -->
-                    <ul class="flex-1 flex justify-end items-center">
-                        <li>
-                            <a class="font-medium text-sm text-slate-300 hover:text-white whitespace-nowrap transition duration-150 ease-in-out" href="signin.html">CLIENT LOGIN</a>
-                        </li>  
-                    </ul>
-                
-                    <!-- Mobile menu -->
-                    <div class="md:hidden flex items-center ml-4" x-data="{ expanded: false }">
-        
-                        <!-- Hamburger button -->
-                        <button class="group inline-flex w-8 h-8 text-slate-300 hover:text-white text-center items-center justify-center transition" aria-controls="mobile-nav" :aria-expanded="expanded" @click.stop="expanded = !expanded">
-                            <span class="sr-only">Menu</span>
-                            <svg class="w-4 h-4 fill-current pointer-events-none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                                <rect class="origin-center transition-all duration-300 ease-[cubic-bezier(.5,.85,.25,1.1)] -translate-y-[5px] group-aria-expanded:rotate-[315deg] group-aria-expanded:translate-y-0" y="7" width="16" height="2" rx="1"></rect>
-                                <rect class="origin-center group-aria-expanded:rotate-45 transition-all duration-300 ease-[cubic-bezier(.5,.85,.25,1.8)]" y="7" width="16" height="2" rx="1"></rect>
-                                <rect class="origin-center transition-all duration-300 ease-[cubic-bezier(.5,.85,.25,1.1)] translate-y-[5px] group-aria-expanded:rotate-[135deg] group-aria-expanded:translate-y-0" y="7" width="16" height="2" rx="1"></rect>
-                            </svg>
-                        </button>                             
-        
-                        <!-- Mobile navigation -->
-                        <nav id="mobile-nav" class="absolute top-full z-20 left-0 w-full px-4 sm:px-6 overflow-hidden transition-all duration-300 ease-in-out" x-ref="mobileNav" :style="expanded ? 'max-height: ' + $refs.mobileNav.scrollHeight + 'px; opacity: 1' : 'max-height: 0; opacity: .8'" @click.outside="expanded = false" @keydown.escape.window="expanded = false" x-cloak>
-                            <ul class="border border-transparent [background:linear-gradient(var(--color-slate-900),var(--color-slate-900))_padding-box,conic-gradient(var(--color-slate-400),var(--color-slate-700)_25%,var(--color-slate-700)_75%,var(--color-slate-400)_100%)_border-box] rounded-lg px-4 py-1.5">
-                                <li>
-                                    <a class="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="index.html">HOME</a>
-                                </li>
-                                <li>
-                                    <a class="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="about.html">ABOUT US</a>
-                                </li>
-                                <li>
-                                    <a class="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="services.html">SERVICES</a>
-                                </li>
-                                <li>
-                                    <a class="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="acmewerx-labs.html">ACMEWERX LABS</a>
-                                </li>
-                               <!-- <li>
-                                    <a class="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="unster.html">UNSTERWERX</a>
-                                </li>-->
-                            </ul>
-                        </nav>
-        
-                    </div>
-        
-                </div>
-            </div>
-        </header>
-
-        <!-- Page content -->
-        <main class="grow">
-
-            <!-- Hero -->
+<div id="page-content">
+<!-- Hero -->
             <section class="relative">
 
                 <!-- Radial gradient -->
@@ -118,7 +15,7 @@
 
                 <!-- Illustration -->
                 <div class="md:block absolute left-1/2 -translate-x-1/2 -mt-16 blur-2xl opacity-90 pointer-events-none -z-10" aria-hidden="true">
-                    <img src="./images/page-illustration.svg" class="max-w-none" width="1440" height="427" alt="Page Illustration">
+                    <img src="/public/assets/images/page-illustration.svg" class="max-w-none" width="1440" height="427" alt="Page Illustration">
                 </div>
 
                 <div class="max-w-6xl mx-auto px-4 sm:px-6">
@@ -158,7 +55,7 @@
                             <!-- Section header -->  
                             <div class="md:flex justify-between space-x-6 md:space-x-8 lg:space-x-14">
                                 <figure class="min-w-[240px]">
-                                    <img class="sticky top-8 mx-auto mb-12 md:mb-0 rounded-lg -rotate-[4deg]" src="./images/team.jpg" width="420" height="280" alt="Team" />
+                                    <img class="sticky top-8 mx-auto mb-12 md:mb-0 rounded-lg -rotate-[4deg]" src="/public/assets/images/team.jpg" width="420" height="280" alt="Team" />
                                 </figure>
                                 <div class="max-w-[548px] mx-auto">
                                     <div class="text-slate-400 space-y-6">
@@ -252,7 +149,7 @@
                             <!-- Member #01 -->
                             <div class="relative flex items-center justify-between py-4 pl-4 pr-3 group before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-0 hover:before:opacity-10 focus-within:before:opacity-10 before:rounded-xl before:transition-opacity">
                                 <div class="flex items-center space-x-4">
-                                    <img class="shrink-0" src="./images/team-01.png" width="48" height="48" alt="Team 01" />
+                                    <img class="shrink-0" src="/public/assets/images/team-01.png" width="48" height="48" alt="Team 01" />
                                     <div class="grow">
                                         <div class="font-bold text-slate-100 mb-0.5">Dr. Robert Whetsel</div>
                                         <div class="text-sm text-purple-500 font-medium">CEO & Founder</div>
@@ -267,7 +164,7 @@
                             <!-- Member #02 -->
                             <div class="relative flex items-center justify-between py-4 pl-4 pr-3 group before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-0 hover:before:opacity-10 focus-within:before:opacity-10 before:rounded-xl before:transition-opacity">
                                 <div class="flex items-center space-x-4">
-                                    <img class="shrink-0" src="./images/team-02.png" width="48" height="48" alt="Team 02" />
+                                    <img class="shrink-0" src="/public/assets/images/team-02.png" width="48" height="48" alt="Team 02" />
                                     <div class="grow">
                                         <div class="font-bold text-slate-100 mb-0.5">Kit Van Stevens</div>
                                         <div class="text-sm text-purple-500 font-medium">Chief Operations Officer</div>
@@ -282,7 +179,7 @@
                             <!-- Member #03 -->
                             <div class="relative flex items-center justify-between py-4 pl-4 pr-3 group before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-0 hover:before:opacity-10 focus-within:before:opacity-10 before:rounded-xl before:transition-opacity">
                                 <div class="flex items-center space-x-4">
-                                    <img class="shrink-0" src="./images/team-03.png" width="48" height="48" alt="Team 03" />
+                                    <img class="shrink-0" src="/public/assets/images/team-03.png" width="48" height="48" alt="Team 03" />
                                     <div class="grow">
                                         <div class="font-bold text-slate-100 mb-0.5">Kyra  Watkin</div>
                                         <div class="text-sm text-purple-500 font-medium">Chief Innovations Officer</div>
@@ -297,7 +194,7 @@
                             <!-- Member #04 -->
                             <div class="relative flex items-center justify-between py-4 pl-4 pr-3 group before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-0 hover:before:opacity-10 focus-within:before:opacity-10 before:rounded-xl before:transition-opacity">
                                 <div class="flex items-center space-x-4">
-                                    <img class="shrink-0" src="./images/team-04.png" width="48" height="48" alt="Team 04" />
+                                    <img class="shrink-0" src="/public/assets/images/team-04.png" width="48" height="48" alt="Team 04" />
                                     <div class="grow">
                                         <div class="font-bold text-slate-100 mb-0.5">Oma Cox</div>
                                         <div class="text-sm text-purple-500 font-medium">Chief Technical Officer</div>
@@ -312,7 +209,7 @@
                             <!-- Member #05 -->
                             <div class="relative flex items-center justify-between py-4 pl-4 pr-3 group before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-0 hover:before:opacity-10 focus-within:before:opacity-10 before:rounded-xl before:transition-opacity">
                                 <div class="flex items-center space-x-4">
-                                    <img class="shrink-0" src="./images/team-05.png" width="48" height="48" alt="Team 05" />
+                                    <img class="shrink-0" src="/public/assets/images/team-05.png" width="48" height="48" alt="Team 05" />
                                     <div class="grow">
                                         <div class="font-bold text-slate-100 mb-0.5">Tim Bezlaj</div>
                                         <div class="text-sm text-purple-500 font-medium">Chief Information Security Officer</div>
@@ -327,7 +224,7 @@
                             <!-- Member #06 -->
                             <div class="relative flex items-center justify-between py-4 pl-4 pr-3 group before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-0 hover:before:opacity-10 focus-within:before:opacity-10 before:rounded-xl before:transition-opacity">
                                 <div class="flex items-center space-x-4">
-                                    <img class="shrink-0" src="./images/team-06.png" width="48" height="48" alt="Team 06" />
+                                    <img class="shrink-0" src="/public/assets/images/team-06.png" width="48" height="48" alt="Team 06" />
                                     <div class="grow">
                                         <div class="font-bold text-slate-100 mb-0.5">Ian Farquharson</div>
                                         <div class="text-sm text-purple-500 font-medium">Founding Designer</div>
@@ -342,7 +239,7 @@
                             <!-- Member #07 -->
                             <div class="relative flex items-center justify-between py-4 pl-4 pr-3 group before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-0 hover:before:opacity-10 focus-within:before:opacity-10 before:rounded-xl before:transition-opacity">
                                 <div class="flex items-center space-x-4">
-                                    <img class="shrink-0" src="./images/team-07.png" width="48" height="48" alt="Team 07" />
+                                    <img class="shrink-0" src="/public/assets/images/team-07.png" width="48" height="48" alt="Team 07" />
                                     <div class="grow">
                                         <div class="font-bold text-slate-100 mb-0.5">Dr. Ruth Barratt</div>
                                         <div class="text-sm text-purple-500 font-medium">Digital Strategist</div>
@@ -357,7 +254,7 @@
                             <!-- Member #08 -->
                             <div class="relative flex items-center justify-between py-4 pl-4 pr-3 group before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-0 hover:before:opacity-10 focus-within:before:opacity-10 before:rounded-xl before:transition-opacity">
                                 <div class="flex items-center space-x-4">
-                                    <img class="shrink-0" src="./images/team-08.png" width="48" height="48" alt="Team 08" />
+                                    <img class="shrink-0" src="/public/assets/images/team-08.png" width="48" height="48" alt="Team 08" />
                                     <div class="grow">
                                         <div class="font-bold text-slate-100 mb-0.5">Holdien Sheppard</div>
                                         <div class="text-sm text-purple-500 font-medium">SMM Intern</div>
@@ -372,7 +269,7 @@
                             <!-- Member #09 -->
                             <div class="relative flex items-center justify-between py-4 pl-4 pr-3 group before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-0 hover:before:opacity-10 focus-within:before:opacity-10 before:rounded-xl before:transition-opacity">
                                 <div class="flex items-center space-x-4">
-                                    <img class="shrink-0" src="./images/team-09.png" width="48" height="48" alt="Team 09" />
+                                    <img class="shrink-0" src="/public/assets/images/team-09.png" width="48" height="48" alt="Team 09" />
                                     <div class="grow">
                                         <div class="font-bold text-slate-100 mb-0.5">Fraser Davidson</div>
                                         <div class="text-sm text-purple-500 font-medium">Customer Success</div>
@@ -387,7 +284,7 @@
                             <!-- Member #10 -->
                             <div class="relative flex items-center justify-between py-4 pl-4 pr-3 group before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-0 hover:before:opacity-10 focus-within:before:opacity-10 before:rounded-xl before:transition-opacity">
                                 <div class="flex items-center space-x-4">
-                                    <img class="shrink-0" src="./images/team-10.png" width="48" height="48" alt="Team 10" />
+                                    <img class="shrink-0" src="/public/assets/images/team-10.png" width="48" height="48" alt="Team 10" />
                                     <div class="grow">
                                         <div class="font-bold text-slate-100 mb-0.5">William Adkins</div>
                                         <div class="text-sm text-purple-500 font-medium">Customer Experience</div>
@@ -402,7 +299,7 @@
                             <!-- Member #11 -->
                             <div class="relative flex items-center justify-between py-4 pl-4 pr-3 group before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-0 hover:before:opacity-10 focus-within:before:opacity-10 before:rounded-xl before:transition-opacity">
                                 <div class="flex items-center space-x-4">
-                                    <img class="shrink-0" src="./images/team-11.png" width="48" height="48" alt="Team 11" />
+                                    <img class="shrink-0" src="/public/assets/images/team-11.png" width="48" height="48" alt="Team 11" />
                                     <div class="grow">
                                         <div class="font-bold text-slate-100 mb-0.5">Debbie Poulin</div>
                                         <div class="text-sm text-purple-500 font-medium">Head of Talent</div>
@@ -417,7 +314,7 @@
                             <!-- Member #12 -->
                             <div class="relative flex items-center justify-between py-4 pl-4 pr-3 group before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-0 hover:before:opacity-10 focus-within:before:opacity-10 before:rounded-xl before:transition-opacity">
                                 <div class="flex items-center space-x-4">
-                                    <img class="shrink-0" src="./images/team-12.png" width="48" height="48" alt="Team 12" />
+                                    <img class="shrink-0" src="/public/assets/images/team-12.png" width="48" height="48" alt="Team 12" />
                                     <div class="grow">
                                         <div class="font-bold text-slate-100 mb-0.5">James Kudinov</div>
                                         <div class="text-sm text-purple-500 font-medium">Product Design</div>
@@ -432,7 +329,7 @@
                             <!-- Member #13 -->
                             <div class="relative flex items-center justify-between py-4 pl-4 pr-3 group before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-0 hover:before:opacity-10 focus-within:before:opacity-10 before:rounded-xl before:transition-opacity">
                                 <div class="flex items-center space-x-4">
-                                    <img class="shrink-0" src="./images/team-13.png" width="48" height="48" alt="Team 13" />
+                                    <img class="shrink-0" src="/public/assets/images/team-13.png" width="48" height="48" alt="Team 13" />
                                     <div class="grow">
                                         <div class="font-bold text-slate-100 mb-0.5">Zhenya Rynzhuk</div>
                                         <div class="text-sm text-purple-500 font-medium">Software Engineer</div>
@@ -447,7 +344,7 @@
                             <!-- Member #14 -->
                             <div class="relative flex items-center justify-between py-4 pl-4 pr-3 group before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-0 hover:before:opacity-10 focus-within:before:opacity-10 before:rounded-xl before:transition-opacity">
                                 <div class="flex items-center space-x-4">
-                                    <img class="shrink-0" src="./images/team-14.png" width="48" height="48" alt="Team 14" />
+                                    <img class="shrink-0" src="/public/assets/images/team-14.png" width="48" height="48" alt="Team 14" />
                                     <div class="grow">
                                         <div class="font-bold text-slate-100 mb-0.5">Mary Maka</div>
                                         <div class="text-sm text-purple-500 font-medium">Enterprise Architect</div>
@@ -462,7 +359,7 @@
                             <!-- Member #15 -->
                             <div class="relative flex items-center justify-between py-4 pl-4 pr-3 group before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-0 hover:before:opacity-10 focus-within:before:opacity-10 before:rounded-xl before:transition-opacity">
                                 <div class="flex items-center space-x-4">
-                                    <img class="shrink-0" src="./images/team-15.png" width="48" height="48" alt="Team 15" />
+                                    <img class="shrink-0" src="/public/assets/images/team-15.png" width="48" height="48" alt="Team 15" />
                                     <div class="grow">
                                         <div class="font-bold text-slate-100 mb-0.5">Monty Hayton</div>
                                         <div class="text-sm text-purple-500 font-medium">Video Producer</div>
@@ -477,7 +374,7 @@
                             <!-- Member #16 -->
                             <div class="relative flex items-center justify-between py-4 pl-4 pr-3 group before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-0 hover:before:opacity-10 focus-within:before:opacity-10 before:rounded-xl before:transition-opacity">
                                 <div class="flex items-center space-x-4">
-                                    <img class="shrink-0" src="./images/team-16.png" width="48" height="48" alt="Team 16" />
+                                    <img class="shrink-0" src="/public/assets/images/team-16.png" width="48" height="48" alt="Team 16" />
                                     <div class="grow">
                                         <div class="font-bold text-slate-100 mb-0.5">Srdjan Vidakovic</div>
                                         <div class="text-sm text-purple-500 font-medium">Operations Manager</div>
@@ -492,7 +389,7 @@
                             <!-- Member #17 -->
                             <div class="relative flex items-center justify-between py-4 pl-4 pr-3 group before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-0 hover:before:opacity-10 focus-within:before:opacity-10 before:rounded-xl before:transition-opacity">
                                 <div class="flex items-center space-x-4">
-                                    <img class="shrink-0" src="./images/team-17.png" width="48" height="48" alt="Team 17" />
+                                    <img class="shrink-0" src="/public/assets/images/team-17.png" width="48" height="48" alt="Team 17" />
                                     <div class="grow">
                                         <div class="font-bold text-slate-100 mb-0.5">David Cran</div>
                                         <div class="text-sm text-purple-500 font-medium">Financial Analyst</div>
@@ -507,7 +404,7 @@
                             <!-- Member #18 -->
                             <div class="relative flex items-center justify-between py-4 pl-4 pr-3 group before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-0 hover:before:opacity-10 focus-within:before:opacity-10 before:rounded-xl before:transition-opacity">
                                 <div class="flex items-center space-x-4">
-                                    <img class="shrink-0" src="./images/team-18.png" width="48" height="48" alt="Team 18" />
+                                    <img class="shrink-0" src="/public/assets/images/team-18.png" width="48" height="48" alt="Team 18" />
                                     <div class="grow">
                                         <div class="font-bold text-slate-100 mb-0.5">Jacek Janiczak</div>
                                         <div class="text-sm text-purple-500 font-medium">Data Engineer</div>
@@ -522,7 +419,7 @@
                             <!-- Member #19 -->
                             <div class="relative flex items-center justify-between py-4 pl-4 pr-3 group before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-0 hover:before:opacity-10 focus-within:before:opacity-10 before:rounded-xl before:transition-opacity">
                                 <div class="flex items-center space-x-4">
-                                    <img class="shrink-0" src="./images/team-19.png" width="48" height="48" alt="Team 19" />
+                                    <img class="shrink-0" src="/public/assets/images/team-19.png" width="48" height="48" alt="Team 19" />
                                     <div class="grow">
                                         <div class="font-bold text-slate-100 mb-0.5">Tommy Chandra</div>
                                         <div class="text-sm text-purple-500 font-medium">Head of Design</div>
@@ -537,7 +434,7 @@
                             <!-- Member #20 -->
                             <div class="relative flex items-center justify-between py-4 pl-4 pr-3 group before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-0 hover:before:opacity-10 focus-within:before:opacity-10 before:rounded-xl before:transition-opacity">
                                 <div class="flex items-center space-x-4">
-                                    <img class="shrink-0" src="./images/team-20.png" width="48" height="48" alt="Team 20" />
+                                    <img class="shrink-0" src="/public/assets/images/team-20.png" width="48" height="48" alt="Team 20" />
                                     <div class="grow">
                                         <div class="font-bold text-slate-100 mb-0.5">Ally Golovko</div>
                                         <div class="text-sm text-purple-500 font-medium">Software Engineer</div>
@@ -628,10 +525,10 @@
                 <!-- Images -->
                 <div class="max-w-[1440px] mx-auto px-4 md:px-0">
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-6 md:-mx-5">
-                        <img class="w-full aspect-16/10 object-cover rounded-lg" src="./images/recruitment-01.jpg" width="352" height="220" alt="Recruitment 01" />
-                        <img class="w-full aspect-16/10 object-cover rounded-lg" src="./images/recruitment-02.jpg" width="352" height="220" alt="Recruitment 02" />
-                        <img class="w-full aspect-16/10 object-cover rounded-lg" src="./images/recruitment-03.jpg" width="352" height="220" alt="Recruitment 03" />
-                        <img class="w-full aspect-16/10 object-cover rounded-lg" src="./images/recruitment-04.jpg" width="352" height="220" alt="Recruitment 04" />
+                        <img class="w-full aspect-16/10 object-cover rounded-lg" src="/public/assets/images/recruitment-01.jpg" width="352" height="220" alt="Recruitment 01" />
+                        <img class="w-full aspect-16/10 object-cover rounded-lg" src="/public/assets/images/recruitment-02.jpg" width="352" height="220" alt="Recruitment 02" />
+                        <img class="w-full aspect-16/10 object-cover rounded-lg" src="/public/assets/images/recruitment-03.jpg" width="352" height="220" alt="Recruitment 03" />
+                        <img class="w-full aspect-16/10 object-cover rounded-lg" src="/public/assets/images/recruitment-04.jpg" width="352" height="220" alt="Recruitment 04" />
                     </div>
                 </div>
 
@@ -745,7 +642,7 @@
                             <div class="relative p-5 before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-10 before:rounded-xl">
                                 <div class="flex items-center justify-between mb-4">
                                     <div class="flex items-center space-x-4">
-                                        <img class="shrink-0" src="./images/testimonial-01.png" width="44" height="44" alt="Testimonial 01" />
+                                        <img class="shrink-0" src="/public/assets/images/testimonial-01.png" width="44" height="44" alt="Testimonial 01" />
                                         <div class="grow">
                                             <div class="font-bold text-slate-100">Chris KT</div>
                                             <div class="text-sm text-purple-500 font-medium">Web Developer</div>
@@ -763,7 +660,7 @@
                             <div class="relative p-5 before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-10 before:rounded-xl">
                                 <div class="flex items-center justify-between mb-4">
                                     <div class="flex items-center space-x-4">
-                                        <img class="shrink-0" src="./images/team-04.png" width="44" height="44" alt="Testimonial 02" />
+                                        <img class="shrink-0" src="/public/assets/images/team-04.png" width="44" height="44" alt="Testimonial 02" />
                                         <div class="grow">
                                             <div class="font-bold text-slate-100">Oma Cox</div>
                                             <div class="text-sm text-purple-500 font-medium">CTO</div>
@@ -781,7 +678,7 @@
                             <div class="relative p-5 before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-10 before:rounded-xl">
                                 <div class="flex items-center justify-between mb-4">
                                     <div class="flex items-center space-x-4">
-                                        <img class="shrink-0" src="./images/team-06.png" width="44" height="44" alt="Testimonial 03" />
+                                        <img class="shrink-0" src="/public/assets/images/team-06.png" width="44" height="44" alt="Testimonial 03" />
                                         <div class="grow">
                                             <div class="font-bold text-slate-100">Ian Farquharson</div>
                                             <div class="text-sm text-purple-500 font-medium">Founding Designer</div>
@@ -840,151 +737,5 @@
                         </div>
                     </div>
                 </div>
-            </section> 
-
-        </main>
-
-        <!-- Site footer -->
-        <footer>
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        
-                <!-- Blocks -->
-                <div class="grid sm:grid-cols-12 gap-8 py-8 md:py-12">
-        
-                    <!-- 1st block -->
-                    <div class="sm:col-span-12 lg:col-span-4 order-1 lg:order-none">
-                        <div class="h-full flex flex-col sm:flex-row lg:flex-col justify-between">
-                            <div class="mb-4 sm:mb-0">
-                                <div class="mb-4">
-                                    <!-- Logo -->
-                                    <a class="inline-flex" href="index.html" aria-label="ACMEWERX">
-                                        <img src="./images/logo.svg" width="180" height="97" alt="Stellar">
-                                    </a>
-                                </div>
-                                <div class="text-sm text-slate-300">&copy; ACMEWERX <span class="text-slate-500">-</span> All rights reserved.
-                                    <p>D-U-N-S® Number: 114669392</p></div>
-                            </div>
-                            <!-- Social links -->
-                            <ul class="flex">
-                                <li>
-                                    <a class="flex justify-center items-center text-purple-500 hover:text-purple-400 transition duration-150 ease-in-out" target="_blank" rel="noopener noreferrer" href="https://x.com/ACMEWERX" aria-label="Twitter">
-                                        <svg class="w-8 h-8 fill-current" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="m13.063 9 3.495 4.475L20.601 9h2.454l-5.359 5.931L24 23h-4.938l-3.866-4.893L10.771 23H8.316l5.735-6.342L8 9h5.063Zm-.74 1.347h-1.457l8.875 11.232h1.36l-8.778-11.232Z" />
-                                        </svg>
-                                    </a>
-                                </li>
-                                <li class="ml-2">
-                                    <a class="flex justify-center items-center text-purple-500 hover:text-purple-400 transition duration-150 ease-in-out" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/company/acmewerx/" aria-label="LinkedIn">
-                                        <svg class="w-8 h-8 fill-current" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                                            <path class="w-8 h-8 fill-current" d="M24 8.977v14.046c0 .529-.43.977-.96.977H8.96c-.53 0-.96-.448-.96-.977V8.977c0-.529.43-.977.96-.977h14.08c.53 0 .96.448.96.977zM11.52 21.063V12.97h-2.95v8.093h2.95zm-1.478-9.2c1.03 0 1.67-.682 1.67-1.54-.019-.872-.64-1.538-1.648-1.538S8.39 9.451 8.39 10.323c0 .858.644 1.54 1.634 1.54h.02zm11.958 9.2v-4.64c0-2.725-1.456-3.994-3.397-3.994-1.567 0-2.267.862-2.659 1.469v-1.26h-2.95c.039.83 0 8.093 0 8.093h2.95v-4.518c0-.265.02-.53.1-.72.216-.53.71-1.077 1.536-1.077 1.085 0 1.517.827 1.517 2.04v4.275h2.95z"/>
-                                        </svg>
-                                    </a>
-                                </li>
-                               
-                            </ul>
-                        </div>
-                    </div>
-        
-                    <!-- 2nd block -->
-                    <div class="sm:col-span-6 md:col-span-3 lg:col-span-2">
-                        <h6 class="text-sm text-slate-50 font-medium mb-2">Products</h6>
-                        <ul class="text-sm space-y-2">
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="acmewerx-labs.html">Zero-Trust</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="acmewerx-labs.html">AI-READY</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="acmewerx-labs.html">Programmable COTS</a>
-                            </li>
-
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="services.html#methods">Our method</a>
-                            </li>
-                        </ul>
-                    </div>
-        
-                    <!-- 3rd block -->
-                    <div class="sm:col-span-6 md:col-span-3 lg:col-span-2">
-                        <h6 class="text-sm text-slate-50 font-medium mb-2">Company</h6>
-                        <ul class="text-sm space-y-2">
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="about.html">About us</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="services.html">Our Services</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="acmewerx-labs.html">ACMEWERX LABS</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="about.html#open-positions">Careers</a>
-                            </li>
-                           <!-- <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="unster.html">UNSTERWERX</a>
-                            </li> -->
-                        </ul>
-                    </div>
-        
-                    <!-- 4th block -->
-                    <div class="sm:col-span-6 md:col-span-3 lg:col-span-3">
-                         <div class="relative w-full h-64 md:h-auto overflow-hidden">       
-                                     <img class="absolute bottom-0 left-1/2 -translate-x-1/2 mx-auto max-w-none md:relative md:left-0 md:translate-x-0" src="./images/feature-image-01.jpeg" width="290" height="230" alt="Feature 01">
-                                 </div>
-                <!--    <div class="sm:col-span-6 md:col-span-3 lg:col-span-2">
-                        <h6 class="text-sm text-slate-50 font-medium mb-2">Resources</h6>
-                        <ul class="text-sm space-y-2">
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Client Login</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Partner Community</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Report a vulnerability</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Changelog</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Brand Kit</a>
-                            </li>
-                        </ul> -->
-                    </div>
-        
-                    <!-- 5th block -->
-                 <!--   <div class="sm:col-span-6 md:col-span-3 lg:col-span-2">
-                        <h6 class="text-sm text-slate-50 font-medium mb-2">Legals</h6>
-                        <ul class="text-sm space-y-2">
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Refund policy</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Terms of service</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Terms & Conditions</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Privacy policy</a>
-                            </li>
-                            
-                        </ul>
-                    </div>
-        
-                </div>-->
-        
-            </div>
-        </footer>
-
-    </div>
-
-    <script src="./js/vendors/alpinejs.min.js" defer></script>
-    <script src="./js/vendors/aos.js"></script>
-    <script src="./js/vendors/swiper-bundle.min.js"></script>
-    <script src="./js/main.js"></script>
-
-</body>
-
-</html>
+            </section>
+</div>

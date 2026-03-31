@@ -12,3 +12,24 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
+
+## Local editor and workspace files
+.codex
+.vscode/
+*.swp
+*.swo
+*~
+
+## Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+## Environment overrides
+.env
+.env.*
+
+## Local server artifacts
+.python-version
