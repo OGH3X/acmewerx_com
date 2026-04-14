@@ -372,7 +372,7 @@ const templateCache = createCache({ maxSize: 100, ttl: 30 * 60 * 1000 }); // 30 
 setupMemoryPressureHandler(htmlCache, templateCache);
 
 // ============================================================================
-// Module Exports (Universal Module Pattern)
+// Module Exports (Browser Global Pattern)
 // ============================================================================
 
 const CacheManager = Object.freeze({
@@ -403,8 +403,4 @@ const CacheManager = Object.freeze({
 
 if (typeof window !== 'undefined') {
   window.FlexNetCacheManager = CacheManager;
-}
-
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = CacheManager;
 }
