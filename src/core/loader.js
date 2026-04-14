@@ -76,7 +76,7 @@ const mountShell = (config, route) => {
 };
 
 const getDocumentTitle = (route) => {
-  if (route === '/unster') {
+  if (route === '/' || route === '/index.html') {
     return 'ACMEWERX - From the Battlefield to the Boardroom';
   }
   return 'ACMEWERX | Comprehensive AI Digital Transformation Services';
