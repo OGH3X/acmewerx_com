@@ -5,6 +5,14 @@
   let contentSwiper = null;
   let particleAnimations = [];
   let highlighters = [];
+  let popoutModal = null;
+  let popoutFrame = null;
+  let popoutTitle = null;
+  let popoutLastFocus = null;
+
+  const setBodyScrollLocked = (locked) => {
+    document.body.style.overflow = locked ? 'hidden' : '';
+  };
 
   class ParticleAnimation {
     constructor(el, { quantity = 30, staticity = 50, ease = 50 } = {}) {
@@ -277,12 +285,160 @@
     });
   };
 
+  const closePopout = () => {
+    if (!popoutModal || popoutModal.classList.contains('hidden')) return;
+    popoutModal.classList.add('hidden');
+    setBodyScrollLocked(false);
+    if (popoutFrame) {
+      popoutFrame.src = 'about:blank';
+    }
+    if (popoutLastFocus && typeof popoutLastFocus.focus === 'function') {
+      popoutLastFocus.focus();
+    }
+    popoutLastFocus = null;
+  };
+
+  const openPopout = (url, title, trigger) => {
+    if (!url) return;
+
+    let parsedUrl = null;
+    try {
+      parsedUrl = new URL(url, window.location.origin);
+    } catch (error) {
+      parsedUrl = null;
+    }
+
+    const hostname = parsedUrl ? parsedUrl.hostname.toLowerCase() : '';
+    const isThirdPartyForm = hostname.includes('booking.builderall.com') || hostname.includes('app.mailingboss.com');
+
+    if (isThirdPartyForm) {
+      setBodyScrollLocked(false);
+      const popup = window.open(
+        parsedUrl.href,
+        'acmewerxFormWindow',
+        'noopener,noreferrer,width=1200,height=900,resizable=yes,scrollbars=yes'
+      );
+      if (popup) {
+        popup.focus();
+      } else {
+        window.alert('Please allow popups for this site to continue.');
+      }
+      return;
+    }
+
+    if (!popoutModal || !popoutFrame) return;
+    popoutLastFocus = trigger || null;
+    popoutTitle.textContent = title || 'Embedded Content';
+    popoutFrame.src = url;
+    popoutModal.classList.remove('hidden');
+    setBodyScrollLocked(true);
+  };
+
+  const ensurePopoutModal = () => {
+    if (popoutModal) return;
+
+    popoutModal = document.createElement('div');
+    popoutModal.className = 'hidden fixed inset-0 z-[120] bg-slate-950/90 backdrop-blur-sm p-3 sm:p-4 md:p-6';
+    popoutModal.setAttribute('role', 'dialog');
+    popoutModal.setAttribute('aria-modal', 'true');
+    popoutModal.innerHTML = `
+      <div class="mx-auto h-full w-full max-w-6xl rounded-2xl border border-slate-800 bg-slate-950/95 shadow-2xl flex flex-col overflow-hidden">
+        <div class="flex items-center justify-between gap-4 border-b border-slate-800 px-4 py-3 sm:px-5">
+          <p data-popout-title class="text-sm sm:text-base text-slate-100">Embedded Content</p>
+          <button type="button" data-popout-close class="rounded-full border border-slate-700 px-3 py-1 text-sm text-slate-300 hover:text-white hover:border-slate-500">Close</button>
+        </div>
+        <div class="flex-1 min-h-0">
+          <iframe data-popout-frame title="Popout content" class="h-full w-full border-0 bg-slate-950" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-write; fullscreen"></iframe>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(popoutModal);
+    popoutFrame = popoutModal.querySelector('[data-popout-frame]');
+    popoutTitle = popoutModal.querySelector('[data-popout-title]');
+
+    popoutModal.addEventListener('click', (event) => {
+      if (event.target === popoutModal || event.target.closest('[data-popout-close]')) {
+        closePopout();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closePopout();
+      }
+    });
+  };
+
+  const initPopouts = () => {
+    ensurePopoutModal();
+
+    if (popoutModal && popoutModal.classList.contains('hidden')) {
+      // Fail-safe: route transitions and re-init should never leave scrolling locked.
+      setBodyScrollLocked(false);
+    }
+
+    document.querySelectorAll('[data-popout-trigger]').forEach((trigger) => {
+      if (trigger.dataset.popoutBound === 'true') return;
+      trigger.dataset.popoutBound = 'true';
+      trigger.addEventListener('click', () => {
+        openPopout(trigger.dataset.popoutUrl, trigger.dataset.popoutTitle, trigger);
+      });
+    });
+
+    if (window.__acmewerxPopoutDelegationBound) return;
+    window.__acmewerxPopoutDelegationBound = true;
+
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href]');
+      if (!link) return;
+
+      const href = link.getAttribute('href') || '';
+      const isMatchedPopoutUrl = (rawHref) => {
+        try {
+          const parsed = new URL(rawHref, window.location.origin);
+          const host = parsed.hostname.toLowerCase();
+          const path = parsed.pathname.toLowerCase();
+
+          const isSubscribe = host.includes('app.mailingboss.com')
+            && path.includes('/lists/')
+            && path.includes('/subscribe');
+          const isBooking = host.includes('booking.builderall.com')
+            && path.startsWith('/c/drwhetsel/acmewerx');
+
+          return Object.freeze({
+            isSubscribe,
+            isBooking
+          });
+        } catch (error) {
+          return Object.freeze({
+            isSubscribe: false,
+            isBooking: false
+          });
+        }
+      };
+      const match = isMatchedPopoutUrl(href);
+      const isSubscribeCta = match.isSubscribe;
+      const isBookingCta = match.isBooking;
+
+      if (!isSubscribeCta && !isBookingCta) return;
+
+      event.preventDefault();
+      openPopout(
+        href,
+        isSubscribeCta ? 'ACMEWERX Newsletter Subscribe' : 'ACMEWERX Advisory Booking',
+        link
+      );
+    });
+  };
+
   const init = () => {
     destroyInstances();
     initAOS();
     initSwipers();
     initParticles();
     initHighlighters();
+    initPopouts();
   };
 
   window.AcmewerxRuntime = Object.freeze({
