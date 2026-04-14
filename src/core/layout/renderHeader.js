@@ -4,25 +4,36 @@ const isMinimalRoute = (config, route) => {
 };
 
 const toHref = (route) => route === '/' ? '#/' : `#${route}`;
+const resolveHeaderLink = (item) => ({ href: toHref(item.route), target: '', rel: '' });
 
 const generateNavHTML = (config, currentRoute) => {
-  const items = window.FlexNetSiteConfig.getNavigation(config).filter((item) => item.showInHeader);
+  const items = window.FlexNetSiteConfig.getNavigation(config)
+    .filter((item) => item.showInHeader && item.route !== '/');
 
   return items.map((item) => {
     const isActive = item.route === currentRoute;
     const activeClass = isActive ? ' text-white' : '';
+    const link = resolveHeaderLink(item);
+    const targetAttr = link.target ? ` target="${link.target}"` : '';
+    const relAttr = link.rel ? ` rel="${link.rel}"` : '';
     return `<li>
-      <a class="font-medium text-sm text-slate-300 hover:text-white mx-4 lg:mx-5 transition duration-150 ease-in-out${activeClass}" href="${toHref(item.route)}">${item.label}</a>
+      <a class="font-medium text-sm text-slate-300 hover:text-white mx-4 lg:mx-5 transition duration-150 ease-in-out${activeClass}" href="${link.href}"${targetAttr}${relAttr}>${item.label}</a>
     </li>`;
   }).join('\n');
 };
 
 const generateMobileNavHTML = (config) => {
-  const items = window.FlexNetSiteConfig.getNavigation(config).filter((item) => item.showInHeader);
+  const items = window.FlexNetSiteConfig.getNavigation(config)
+    .filter((item) => item.showInHeader && item.route !== '/');
 
-  return items.map((item) => `<li>
-    <a class="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="${toHref(item.route)}">${item.label}</a>
-  </li>`).join('\n');
+  return items.map((item) => {
+    const link = resolveHeaderLink(item);
+    const targetAttr = link.target ? ` target="${link.target}"` : '';
+    const relAttr = link.rel ? ` rel="${link.rel}"` : '';
+    return `<li>
+    <a class="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="${link.href}"${targetAttr}${relAttr}>${item.label}</a>
+  </li>`;
+  }).join('\n');
 };
 
 export const renderHeader = (config, currentRoute) => {

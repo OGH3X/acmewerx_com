@@ -1,194 +1,165 @@
-<div id="page-content">
-<!-- Content -->
-            <section class="relative">
+<div id="page-content" class="awb">
+  <style>
+    .awb{--bg:#07091a;--bg2:#0b0e22;--purple:#6b4fd4;--purple-lt:#9b7fe8;--violet:#b87cf8;--white:#ffffff;--text:#c8d2f0;--muted:#8292b0;--border:rgba(107,79,212,0.25);--border-d:rgba(255,255,255,0.08);--glow:rgba(107,79,212,0.15);background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;font-size:17px;line-height:1.7}
+    .awb *, .awb *::before, .awb *::after{box-sizing:border-box}
+    .awb section{padding:90px 6%}
+    .awb .hero{padding:80px 6%;text-align:center;background:linear-gradient(180deg,var(--bg) 0%,rgba(107,79,212,0.08) 50%,var(--bg) 100%);border-bottom:1px solid var(--border-d)}
+    .awb .hero-pill,.awb .eyebrow{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.18em;color:var(--violet);text-transform:uppercase}
+    .awb .hero-pill{margin-bottom:24px;padding:8px 20px;border-radius:40px;border:1px solid rgba(184,124,248,.3);background:rgba(184,124,248,.08)}
+    .awb .hero-un,.awb .hero-sub{font-family:'Orbitron',monospace;text-transform:uppercase}
+    .awb .hero-un{font-size:clamp(14px,2vw,22px);color:var(--violet);letter-spacing:.35em;margin-bottom:14px}
+    .awb h1{font-family:'Orbitron',monospace;font-size:clamp(40px,6vw,80px);font-weight:900;color:var(--white);line-height:1;letter-spacing:-.02em;margin-bottom:24px}
+    .awb .hero-sub{font-size:clamp(12px,1.4vw,16px);color:var(--muted);letter-spacing:.3em;margin-bottom:30px}
+    .awb .hero-desc{font-size:clamp(16px,1.7vw,19px);color:var(--text);max-width:780px;line-height:1.8;font-style:italic;margin:0 auto 38px}
+    .awb .hero-btns{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+    .awb .btn-pill,.awb .btn-ghost{display:inline-block;border-radius:50px;text-decoration:none;cursor:pointer;border:0}
+    .awb .btn-pill{font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;letter-spacing:.08em;padding:14px 32px;background:var(--white);color:var(--bg)}
+    .awb .btn-ghost{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;padding:14px 28px;border:1px solid var(--border);color:var(--text);background:transparent}
+    .awb .btn-pill:hover{background:var(--violet);color:var(--white)}
+    .awb .btn-ghost:hover{border-color:var(--violet);color:var(--violet)}
+    .awb .hero-meta{margin-top:38px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.1em}
+    .awb .partners{background:var(--bg2);border-bottom:1px solid var(--border-d);padding:28px 6%;display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap}
+    .awb .p-name{font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+    .awb .bg2{background:var(--bg2)}
+    .awb h2{font-family:'Orbitron',monospace;font-size:clamp(26px,3.2vw,44px);font-weight:700;color:var(--white);line-height:1.15;margin-bottom:20px}
+    .awb .sh{margin-bottom:56px;max-width:880px}
+    .awb .sdesc,.awb p{font-size:17px;color:var(--muted);line-height:1.85}
+    .awb .diff-grid,.awb .why-grid,.awb .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+    .awb .creed-panel,.awb .un-card{background:linear-gradient(135deg,rgba(107,79,212,.14),rgba(11,14,34,.9));border:1px solid var(--border);border-radius:16px;padding:40px}
+    .awb .creed-item{padding:18px 0;border-bottom:1px solid var(--border-d)}
+    .awb .creed-item:last-child{border-bottom:none;padding-bottom:0}
+    .awb .labs-grid,.awb .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .awb .svc,.awb .labs-step{border:1px solid var(--border-d);border-radius:12px;padding:32px 28px;background:rgba(11,14,34,.5)}
+    .awb .labs-n{font-family:'Orbitron',monospace;font-size:36px;font-weight:900;color:rgba(184,124,248,.3);line-height:1;margin-bottom:14px}
+    .awb .apply-banner{background:linear-gradient(135deg,rgba(107,79,212,.2),rgba(11,14,34,.95));border:1px solid var(--border);border-radius:16px;padding:60px 50px;text-align:center}
+    .awb .c-item{margin-bottom:28px}
+    .awb .c-item h4{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--violet);text-transform:uppercase;margin-bottom:10px}
+    .awb .c-item p,.awb .c-item a{font-size:16px;color:var(--muted);text-decoration:none;line-height:1.8;display:block}
+    .awb .c-item a:hover{color:var(--violet)}
+    @media(max-width:1100px){.awb .svc-grid,.awb .labs-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:860px){.awb .why-grid,.awb .diff-grid,.awb .contact-grid{grid-template-columns:1fr;gap:40px}}
+    @media(max-width:600px){.awb .svc-grid,.awb .labs-grid{grid-template-columns:1fr}.awb .apply-banner{padding:44px 28px}}
+  </style>
 
-                <!-- Radial gradient -->
-                <div class="absolute flex items-center justify-center top-0 -translate-y-1/2 left-1/2 -translate-x-1/2 pointer-events-none -z-10 w-[800px] aspect-square" aria-hidden="true">
-                    <div class="absolute inset-0 translate-z-0 bg-purple-500 rounded-full blur-[120px] opacity-30"></div>
-                    <div class="absolute w-64 h-64 translate-z-0 bg-purple-400 rounded-full blur-[80px] opacity-70"></div>
-                </div>
+  <section class="hero">
+    <div class="hero-pill">By Invitation · Founding-Level Advisory</div>
+    <div class="hero-un">ACMEWERX Battlefield to Boardroom</div>
+    <h1>Advisory at the <span>Speed of Mission</span></h1>
+    <div class="hero-sub">Board-Level Counsel · Battle-Tested Strategy</div>
+    <p class="hero-desc">When the stakes are existential and the timeline is now, senior leaders need a trusted voice who has been in the room, under fire, and across the table. ACMEWERX delivers founding-level advisory to companies ready to scale.</p>
+    <div class="hero-btns">
+      <button type="button" class="btn-pill" data-popout-trigger data-popout-title="ACMEWERX Advisory Booking" data-popout-url="https://booking.builderall.com/c/drwhetsel/acmewerx/6OazWA7N?utm_source=booking&utm_medium=cta&utm_campaign=acmewerx_launch">Apply for Advisory -&gt;</button>
+      <a href="#model" class="btn-ghost">Explore the Model</a>
+    </div>
+    <div class="hero-meta">From the Battlefield to the Boardroom · The Same Mission. A Different Theater.</div>
+  </section>
 
-                <!-- Particles animation -->
-                <div class="absolute inset-0 h-96 -z-10" aria-hidden="true">
-                    <canvas data-particle-animation data-particle-quantity="15"></canvas>
-                </div>
+  <section class="partners">
+    <span class="p-name">Bellwether Group</span><span class="p-name">8ORCAS</span><span class="p-name">Ginkgo-AI</span><span class="p-name">Bravura</span><span class="p-name">Kove</span><span class="p-name">Velar Codex</span>
+  </section>
 
-                <!-- Illustration -->
-                <div class="md:block absolute left-1/2 -translate-x-1/2 -mt-16 blur-2xl opacity-90 pointer-events-none -z-10" aria-hidden="true">
-                    <img src="/public/assets/images/page-illustration.svg" class="max-w-none" width="1440" height="427" alt="Page Illustration">
-                </div>
+  <section>
+    <div class="eyebrow">The Operating Framework</div>
+    <h2>ACMEWERX, Inc.</h2>
+    <p class="sdesc sh">ACMEWERX is the operating framework for Dr. Robert Whetsel's board advisory and strategic mentorship practice. Built on a foundation of combat leadership, federal technical command, and patented innovation.</p>
+    <p class="sdesc sh">ACMEWERX exists to care for, feed, and scale the relationships that move companies from ambition to outcome. We do not sell hours. We do not sell seats. We bring founding-level judgment to boards that need a trusted voice alongside them when the decisions are hardest.</p>
+    <p class="sdesc">Board Advisory · Strategic Mentorship · Capital Access · By Invitation · Equity-Aligned</p>
+  </section>
 
-                <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                    <div class="pt-32 pb-12 md:pt-40 md:pb-20">
+  <section class="bg2">
+    <div class="eyebrow">About</div>
+    <h2>From the Battlefield to the Boardroom</h2>
+    <div class="why-grid">
+      <div class="un-card">
+        <h3>Most advisory firms offer frameworks. ACMEWERX offers a principal who has built, led, and delivered at scale.</h3>
+        <p>Combat leadership teaches that plans meet contact and then the work begins.</p>
+        <p>Federal executive command teaches that institutional relationships cannot be manufactured in months.</p>
+        <p>Patented innovation teaches that technical credibility is not a slide - it is a position earned.</p>
+        <p>ACMEWERX brings all three into the boardroom.</p>
+      </div>
+      <div>
+        <p class="sdesc">Judgment earned through decades of command, built at scale, and sharpened across varied business models operating in real time.</p>
+      </div>
+    </div>
+  </section>
 
-                        <!-- Page header -->
-                        <div class="text-center pb-12 md:pb-20">
-                            <h1 class="h1 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-4">What's New</h1>
-                            <div class="max-w-3xl mx-auto">
-                                <p class="text-lg text-slate-400">New updates and improvements to Stellar.</p>
-                            </div>
-                        </div>
+  <section id="model">
+    <div class="eyebrow">The Advisory Model</div>
+    <h2>This Seat Is Earned</h2>
+    <p class="sdesc sh">ACMEWERX operates as a selective advisory practice. Every engagement begins with alignment on mission, followed by board-level participation structured to the stage and trajectory of the company.</p>
+    <div class="svc-grid">
+      <div class="svc"><span class="svc-num">01 - BOARD PARTICIPATION</span><h3>Strategic Counsel</h3><p>Formal board positions delivering ongoing mentorship to founders, CEOs, and senior leadership.</p></div>
+      <div class="svc"><span class="svc-num">02 - CAPITAL ACCESS</span><h3>Investor Relationships</h3><p>Relationship-driven introductions to institutional investors and capital partners when trust is the currency.</p></div>
+      <div class="svc"><span class="svc-num">03 - STRATEGIC ARCHITECTURE</span><h3>Structure &amp; Scale</h3><p>Input on company structure, positioning, and scaling trajectories from cross-portfolio pattern recognition.</p></div>
+      <div class="svc"><span class="svc-num">04 - FRACTIONAL EXECUTIVE</span><h3>Embedded Leadership</h3><p>Fractional executive roles with principal C-suite engagement on a structured, time-bounded basis.</p></div>
+    </div>
+  </section>
 
-                        <!-- Content -->
-                        <div class="max-w-3xl mx-auto">
-                            <div class="relative">
-                                <div class="absolute h-full top-4 left-[2px] w-0.5 bg-slate-800 [mask-image:linear-gradient(0deg,transparent,var(--color-white)_150px,var(--color-white))] -z-10 overflow-hidden after:absolute after:h-4 after:top-0 after:-translate-y-full after:left-0 after:w-0.5 after:bg-[linear-gradient(180deg,transparent,--theme(--color-purple-500/.65)_25%,--theme(--color-purple-200)_50%,--theme(--color-purple-500/.65)_75%,transparent)] after:animate-shine" aria-hidden="true"></div>
-                                <!-- Post -->
-                                <article class="pt-12 first-of-type:pt-0 group">
-                                    <div class="md:flex">
-                                        <div class="w-48 shrink-0">
-                                            <time class="text-sm inline-flex items-center bg-clip-text text-transparent bg-linear-to-r from-purple-500 to-purple-200 md:leading-8 before:w-1.5 before:h-1.5 before:rounded-full before:bg-purple-500 before:ring-4 before:ring-purple-500/30 mb-3">
-                                                <span class="ml-[1.625rem] md:ml-5">Nov 27, 2024</span>
-                                            </time>
-                                        </div>
-                                        <div class="grow ml-8 md:ml-0 pb-12 group-last-of-type:pb-0 border-b [border-image:linear-gradient(to_right,--theme(--color-slate-700/.3),--theme(--color-slate-700),--theme(--color-slate-700/.3))1] group-last-of-type:border-none">
-                                            <header>
-                                                <h2 class="text-2xl font-bold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 leading-8 pb-6">Weekly Update: Stellar X</h2>
-                                            </header>
-                                            <figure class="bg-linear-to-b from-slate-300/20 to-transparent rounded-3xl p-px mb-8">
-                                                <img class="w-full rounded-[inherit]" src="/public/assets/images/changelog-01.png" width="574" height="326" alt="Changelog 01">
-                                            </figure>
-                                            <div class="prose max-w-none text-slate-400 prose-p:leading-relaxed prose-a:text-purple-500 prose-a:no-underline hover:prose-a:underline prose-strong:text-slate-50 prose-strong:font-medium">
-                                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-                                                <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident.</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </article>
-                                <!-- Post -->
-                                <article class="pt-12 first-of-type:pt-0 group">
-                                    <div class="md:flex">
-                                        <div class="w-48 shrink-0">
-                                            <time class="text-sm inline-flex items-center bg-clip-text text-transparent bg-linear-to-r from-purple-500 to-purple-200 md:leading-8 before:w-1.5 before:h-1.5 before:rounded-full before:bg-purple-500 before:ring-4 before:ring-purple-500/30 mb-3">
-                                                <span class="ml-[1.625rem] md:ml-5">Nov 22, 2024</span>
-                                            </time>
-                                        </div>
-                                        <div class="grow ml-8 md:ml-0 pb-12 group-last-of-type:pb-0 border-b [border-image:linear-gradient(to_right,--theme(--color-slate-700/.3),--theme(--color-slate-700),--theme(--color-slate-700/.3))1] group-last-of-type:border-none">
-                                            <header>
-                                                <h2 class="text-2xl font-bold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 leading-8 pb-6">Refreshed main menu navigation</h2>
-                                            </header>
-                                            <figure class="bg-linear-to-b from-slate-300/20 to-transparent rounded-3xl p-px mb-8">
-                                                <img class="w-full rounded-[inherit]" src="/public/assets/images/changelog-02.png" width="574" height="326" alt="Changelog 02">
-                                            </figure>
-                                            <div class="prose max-w-none text-slate-400 prose-p:leading-relaxed prose-a:text-purple-500 prose-a:no-underline hover:prose-a:underline prose-strong:text-slate-50 prose-strong:font-medium">
-                                                <p>Better align your teams and partners around standardized product principles and consistent implementation standards using the latest architecture shape pack.</p>
-                                                <ul>
-                                                    <li>Streamline intake with workflows, templates, and automations</li>
-                                                    <li>See realtime updates in Slack and get notified when your task is complete</li>
-                                                    <li>Receive requests in Stellar in a shared team inbox</li>
-                                                </ul>
-                                                <p>Subscribe to get notified of key changes in the views you care about most. Opt-in to <a href="#0">receive a notification</a> when tasks are added to the view or when issues are completed or canceled.</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </article>
-                                <!-- Post -->
-                                <article class="pt-12 first-of-type:pt-0 group">
-                                    <div class="md:flex">
-                                        <div class="w-48 shrink-0">
-                                            <time class="text-sm inline-flex items-center bg-clip-text text-transparent bg-linear-to-r from-purple-500 to-purple-200 md:leading-8 before:w-1.5 before:h-1.5 before:rounded-full before:bg-purple-500 before:ring-4 before:ring-purple-500/30 mb-3">
-                                                <span class="ml-[1.625rem] md:ml-5">Nov 4, 2024</span>
-                                            </time>
-                                        </div>
-                                        <div class="grow ml-8 md:ml-0 pb-12 group-last-of-type:pb-0 border-b [border-image:linear-gradient(to_right,--theme(--color-slate-700/.3),--theme(--color-slate-700),--theme(--color-slate-700/.3))1] group-last-of-type:border-none">
-                                            <header>
-                                                <h2 class="text-2xl font-bold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 leading-8 pb-6">New cloud architecture</h2>
-                                            </header>
-                                            <figure class="bg-linear-to-b from-slate-300/20 to-transparent rounded-3xl p-px mb-8">
-                                                <img class="w-full rounded-[inherit]" src="/public/assets/images/changelog-03.png" width="574" height="326" alt="Changelog 03">
-                                            </figure>
-                                            <div class="prose max-w-none text-slate-400 prose-p:leading-relaxed prose-a:text-purple-500 prose-a:no-underline hover:prose-a:underline prose-strong:text-slate-50 prose-strong:font-medium">
-                                                <p>Newly created diagrams are now editable, full screen mode for more editing real estate, and both apps are updated to the latest version supporting new diagram types (eg. C4 architecture).</p>
-                                                <p>Create professional-looking diagrams with line jumps, making it easy to navigate complex diagrams with ease. You can also apply jumps to individual lines or the entire diagram.</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </article>
-                                <!-- Post -->
-                                <article class="pt-12 first-of-type:pt-0 group">
-                                    <div class="md:flex">
-                                        <div class="w-48 shrink-0">
-                                            <time class="text-sm inline-flex items-center bg-clip-text text-transparent bg-linear-to-r from-purple-500 to-purple-200 md:leading-8 before:w-1.5 before:h-1.5 before:rounded-full before:bg-purple-500 before:ring-4 before:ring-purple-500/30 mb-3">
-                                                <span class="ml-[1.625rem] md:ml-5">Oct 31, 2024</span>
-                                            </time>
-                                        </div>
-                                        <div class="grow ml-8 md:ml-0 pb-12 group-last-of-type:pb-0 border-b [border-image:linear-gradient(to_right,--theme(--color-slate-700/.3),--theme(--color-slate-700),--theme(--color-slate-700/.3))1] group-last-of-type:border-none">
-                                            <header>
-                                                <h2 class="text-2xl font-bold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 leading-8 pb-6">Updates to the Filtering API</h2>
-                                            </header>
-                                            <figure class="bg-linear-to-b from-slate-300/20 to-transparent rounded-3xl p-px mb-8">
-                                                <img class="w-full rounded-[inherit]" src="/public/assets/images/changelog-04.png" width="574" height="326" alt="Changelog 04">
-                                            </figure>
-                                            <div class="prose max-w-none text-slate-400 prose-p:leading-relaxed prose-a:text-purple-500 prose-a:no-underline hover:prose-a:underline prose-strong:text-slate-50 prose-strong:font-medium">
-                                                <p>We understand that who you've worked with in the past is often who you'll work with in the future, and are now placing a higher emphasis on making your past mentions more accessible. This means your previous collaborators will be front and center, ready for future collaboration.</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </article>
-                            </div>
-                        </div>
+  <section class="bg2">
+    <div class="eyebrow">The Difference</div>
+    <h2>Not Consultants. Operators.</h2>
+    <div class="diff-grid">
+      <div class="diff-block">
+        <p>Advisory is a commodity. Judgment is not. The value of a board seat is determined by what the person in it has done, seen, and survived.</p>
+        <p>ACMEWERX brings principal-led engagement from someone who has spent a career making decisions when the cost of being wrong was measured in more than balance sheets.</p>
+        <p>Every engagement is personal. Every relationship is managed as if it were the only one.</p>
+      </div>
+      <div class="creed-panel">
+        <div class="creed-item"><h4>Command</h4><p>Leadership under pressure, organizational discipline, mission-focused execution.</p></div>
+        <div class="creed-item"><h4>Access</h4><p>Government market access, procurement expertise, and institutional relationships across defense and intelligence.</p></div>
+        <div class="creed-item"><h4>Standards</h4><p>Established standards and frameworks adopted across the federal space.</p></div>
+        <div class="creed-item"><h4>Innovation</h4><p>Proven track record in IP creation and technical strategy.</p></div>
+        <div class="creed-item"><h4>Judgment</h4><p>Current operating experience across varied business models and strategic insight.</p></div>
+      </div>
+    </div>
+  </section>
 
-                        <!-- Pagination -->
-                        <div class="max-w-3xl mx-auto">
-                            <ul class="flex items-center justify-between mt-12 pl-8 md:pl-48">
-                                <li>
-                                    <span class="btn-sm text-slate-700 transition duration-150 ease-in-out group [background:linear-gradient(var(--color-slate-900),var(--color-slate-900))_padding-box,conic-gradient(var(--color-slate-400),var(--color-slate-700)_25%,var(--color-slate-700)_75%,var(--color-slate-400)_100%)_border-box] relative before:absolute before:inset-0 before:bg-slate-800/30 before:rounded-full before:pointer-events-none cursor-not-allowed">
-                                        <span class="relative inline-flex items-center">
-                                            <span class="tracking-normal text-slate-700 mr-1">&lt;-</span> Previous Page
-                                        </span>
-                                    </span>
-                                </li>
-                                <li>
-                                    <a class="btn-sm text-slate-300 hover:text-white transition duration-150 ease-in-out group [background:linear-gradient(var(--color-slate-900),var(--color-slate-900))_padding-box,conic-gradient(var(--color-slate-400),var(--color-slate-700)_25%,var(--color-slate-700)_75%,var(--color-slate-400)_100%)_border-box] relative before:absolute before:inset-0 before:bg-slate-800/30 before:rounded-full before:pointer-events-none" href="#0">
-                                        <span class="relative inline-flex items-center">
-                                            Next Page <span class="tracking-normal text-purple-500 group-hover:translate-x-0.5 transition-transform duration-150 ease-in-out ml-1">-&gt;</span>
-                                        </span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
+  <section>
+    <div class="eyebrow">The Team</div>
+    <h2>Mission Execution at Scale</h2>
+    <p class="sdesc sh">ACMEWERX is backed by a team of seasoned professionals who assist in the execution of every mission.</p>
+    <div class="labs-grid">
+      <div class="labs-step"><h4>Executive Leadership</h4><p>Decades of C-suite experience across enterprise organizations.</p></div>
+      <div class="labs-step"><h4>Enterprise Operations</h4><p>Scaling through transformation, process design, and governance.</p></div>
+      <div class="labs-step"><h4>Financial Strategy</h4><p>Capital structure, investor relations, and growth-stage support.</p></div>
+      <div class="labs-step"><h4>Technical Delivery</h4><p>Engineering leadership across complex and mission-critical environments.</p></div>
+    </div>
+  </section>
 
-                    </div>
-                </div>
+  <section class="bg2">
+    <div class="eyebrow">ACMEWERX Labs</div>
+    <h2>Technology That Supports the Mission</h2>
+    <p class="sdesc sh">Technology is an add-on to the advisory relationship - not the front door.</p>
+    <div class="labs-grid">
+      <div class="labs-step"><div class="labs-n">01</div><h4>Zero-Trust Architecture</h4><p>Patented data security for sensitive, regulated, and mission-critical information.</p></div>
+      <div class="labs-step"><div class="labs-n">02</div><h4>Application Frameworks</h4><p>Configuration-driven frameworks that eliminate technical debt and scale without rewrites.</p></div>
+      <div class="labs-step"><div class="labs-n">03</div><h4>Programmable COTS</h4><p>Modernize legacy systems without rip-and-replace.</p></div>
+      <div class="labs-step"><div class="labs-n">04</div><h4>Partner Ecosystem</h4><p>Integration with specialized firms spanning cyber, identity, AI, and high-performance compute.</p></div>
+    </div>
+  </section>
 
-            </section>
+  <section id="apply">
+    <div class="apply-banner">
+      <div class="eyebrow">Apply</div>
+      <h2>This Seat Is Earned. Apply Now.</h2>
+      <p>ACMEWERX accepts a limited number of board advisory engagements. We evaluate each opportunity on alignment, stage, and the potential for compounding impact.</p>
+      <button type="button" class="btn-pill" data-popout-trigger data-popout-title="ACMEWERX Advisory Booking" data-popout-url="https://booking.builderall.com/c/drwhetsel/acmewerx/6OazWA7N?utm_source=booking&utm_medium=cta&utm_campaign=acmewerx_launch">Begin Application -&gt;</button>
+    </div>
+  </section>
 
-            <!-- CTA -->
-            <section>
-                <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                    <div class="relative px-8 py-12 md:py-20 rounded-[3rem] overflow-hidden">
-                        <!-- Radial gradient -->
-                        <div class="absolute flex items-center justify-center top-0 -translate-y-1/2 left-1/2 -translate-x-1/2 pointer-events-none -z-10 w-1/3 aspect-square" aria-hidden="true">
-                            <div class="absolute inset-0 translate-z-0 bg-purple-500 rounded-full blur-[120px] opacity-70"></div>
-                            <div class="absolute w-1/4 h-1/4 translate-z-0 bg-purple-400 rounded-full blur-[40px]"></div>
-                        </div>
-                        <!-- Blurred shape -->
-                        <div class="absolute bottom-0 translate-y-1/2 left-0 blur-2xl opacity-50 pointer-events-none -z-10" aria-hidden="true">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="434" height="427">
-                                <defs>
-                                    <linearGradient id="bs5-a" x1="19.609%" x2="50%" y1="14.544%" y2="100%">
-                                        <stop offset="0%" stop-color="#A855F7" />
-                                        <stop offset="100%" stop-color="#6366F1" stop-opacity="0" />
-                                    </linearGradient>
-                                </defs>
-                                <path fill="url(#bs5-a)" fill-rule="evenodd" d="m0 0 461 369-284 58z" transform="matrix(1 0 0 -1 0 427)" />
-                            </svg>
-                        </div>
-                        <!-- Content -->
-                        <div class="max-w-3xl mx-auto text-center">
-                            <div>
-                                <div class="inline-flex font-medium bg-clip-text text-transparent bg-linear-to-r from-purple-500 to-purple-200 pb-3">Never miss an update</div>
-                            </div>
-                            <h2 class="h2 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-4">Take control of your business</h2>
-                            <p class="text-lg text-slate-400 mb-8">Find out about our latest product changes as we continue improving Stellar to enable your team to collaborate better.</p>
-                            <form class="inline-flex max-w-sm w-full">
-                                <div class="w-full flex flex-col sm:flex-row justify-center max-w-xs mx-auto sm:max-w-none">
-                                    <input type="email" class="form-input py-1.5 w-full mb-3 sm:mb-0 sm:mr-2 rounded-full bg-slate-800/30 border-slate-700" placeholder="Your email" aria-label="Your email" />
-                                    <button class="btn text-slate-900 bg-linear-to-r from-white/80 via-white to-white/80 hover:bg-white transition duration-150 ease-in-out group" type="submit">Subscribe <span class="tracking-normal text-purple-500 group-hover:translate-x-0.5 transition-transform duration-150 ease-in-out ml-1">-&gt;</span></button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </section>
+  <section id="contact">
+    <div class="eyebrow">Contact</div>
+    <h2>Get Connected with ACMEWERX</h2>
+    <div class="contact-grid">
+      <div>
+        <div class="c-item"><h4>Mail</h4><p>ACMEWERX, INC.<br>The Bunkhouse<br>10689 Charles Ln.<br>Rye, CO 81069<br>United States</p></div>
+        <div class="c-item"><h4>Phone</h4><p>(719) 900-ACME</p></div>
+      </div>
+      <div>
+        <div class="c-item"><h4>Email</h4><a href="mailto:info@acmewerx.com">info@acmewerx.com</a></div>
+        <div class="c-item"><h4>Corporate</h4><p>Dun &amp; Bradstreet D-U-N-S&reg; Number: 114669392</p></div>
+        <div class="c-item"><h4>Principal</h4><p>Dr. Robert Whetsel<br>Founding Partner &amp; Board Advisor</p></div>
+      </div>
+    </div>
+  </section>
 </div>

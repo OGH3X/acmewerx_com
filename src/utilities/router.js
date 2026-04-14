@@ -221,6 +221,16 @@
   // Effect Functions - Template Loading
   // ============================================================================
 
+  const toFetchableTemplateUrl = (url) => {
+    try {
+      const parsed = new URL(url, window.location.origin);
+      // Always fetch template paths from current origin to avoid CORS host mismatch.
+      return parsed.pathname + parsed.search + parsed.hash;
+    } catch (error) {
+      return url;
+    }
+  };
+
   const loadTemplate = async (url, version = '1.0.0') => {
     const cacheKey = `${url}?v=${version}`;
     
@@ -232,7 +242,8 @@
     
     console.log(`[Router] Cache MISS: ${url}`);
     
-    const response = await fetch(url);
+    const fetchUrl = toFetchableTemplateUrl(url);
+    const response = await fetch(fetchUrl);
     
     if (!response.ok) {
       throw new Error(`Failed to load template: ${url} (${response.status})`);
@@ -334,6 +345,20 @@
       let pageContent;
       // localStorage section takes precedence over config section
       let section = localStoragePage ? localStoragePage.section : (configRoute ? configRoute.section : null);
+
+      const loadFromConfigRoute = async () => {
+        if (!configRoute) return null;
+        if (configRoute.content) {
+          console.log(`[Router] Falling back to config content for: ${normalizedPath}`);
+          return configRoute.content;
+        }
+        if (configRoute.view) {
+          console.log(`[Router] Falling back to config view for: ${normalizedPath}`);
+          const rawHTML = await loadTemplate(configRoute.view, version);
+          return extractPageContent(rawHTML);
+        }
+        return null;
+      };
       
       // Priority: localStorage content > localStorage view > config content > config view
       if (localStoragePage && localStoragePage.content) {
@@ -342,9 +367,15 @@
         section = localStoragePage.section;
       } else if (localStoragePage && localStoragePage.view) {
         console.log(`[Router] Rendering page from localStorage view: ${localStoragePage.view}`);
-        const rawHTML = await loadTemplate(localStoragePage.view, version);
-        pageContent = extractPageContent(rawHTML);
-        section = localStoragePage.section;
+        try {
+          const rawHTML = await loadTemplate(localStoragePage.view, version);
+          pageContent = extractPageContent(rawHTML);
+          section = localStoragePage.section;
+        } catch (error) {
+          console.warn(`[Router] localStorage view failed for ${normalizedPath}, using config fallback`);
+          pageContent = await loadFromConfigRoute();
+          section = configRoute ? configRoute.section : section;
+        }
       } else if (configRoute && configRoute.content) {
         console.log(`[Router] Rendering content from config for: ${normalizedPath}`);
         pageContent = configRoute.content;
@@ -354,6 +385,11 @@
         pageContent = extractPageContent(rawHTML);
       } else {
         console.error(`[Router] No content found for: ${normalizedPath}`);
+        return;
+      }
+
+      if (!pageContent) {
+        console.error(`[Router] Empty content for: ${normalizedPath}`);
         return;
       }
       
