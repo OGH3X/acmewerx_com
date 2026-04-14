@@ -4,7 +4,11 @@ const isMinimalRoute = (config, route) => {
 };
 
 const toHref = (route) => route === '/' ? '#/' : `#${route}`;
-const resolveHeaderLink = (item) => ({ href: toHref(item.route), target: '', rel: '' });
+const resolveHeaderLink = (item) => (
+  item.route === '/unster'
+    ? { href: 'https://unsterwerx.com', target: '_blank', rel: 'noopener noreferrer' }
+    : { href: toHref(item.route), target: '', rel: '' }
+);
 
 const generateNavHTML = (config, currentRoute) => {
   const items = window.FlexNetSiteConfig.getNavigation(config)
