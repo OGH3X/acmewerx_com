@@ -1,0 +1,12 @@
+.git/
+.gitignore
+.codex
+.editorconfig
+.vscode/
+node_modules/
+.wrangler/
+wrangler.jsonc
+.assetsignore
+README.md
+CHANGELOG.md
+start.sh
