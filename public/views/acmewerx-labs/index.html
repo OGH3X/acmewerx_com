@@ -1,113 +1,10 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-
-<head>
-    <meta charset="utf-8">
-    <title>ACMEWERX LABS</title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <link href="./css/vendors/aos.css" rel="stylesheet">
-    <link rel="stylesheet" href="./css/vendors/swiper-bundle.min.css" />
-    <link href="./style.css" rel="stylesheet">
-</head>
-
-<body class="font-inter antialiased bg-slate-900 text-slate-100 tracking-tight">
-
-    <!-- Page wrapper -->
-    <div class="flex flex-col min-h-screen overflow-hidden supports-[overflow:clip]:overflow-clip">
-
-         <!-- Site header -->
-         <header class="absolute w-full z-30">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="flex items-center justify-between h-16 md:h-20">
-        
-                    <!-- Site branding -->
-                    <div class="flex-1">
-                        <!-- Logo -->
-                        <a class="inline-flex" href="index.html" aria-label="ACMEWERX">
-                            <img class="max-w-none" src="./images/logo.png" width="400" height="216" alt="ACMEWERX">
-                        </a>
-                    </div>
-        
-                    <!-- Desktop navigation -->
-                    <nav class="hidden md:flex md:grow">
-        
-                        <!-- Desktop menu links -->
-                        <ul class="flex grow justify-center flex-wrap items-center">
-                            <li>
-                                <a class="font-medium text-sm text-slate-300 hover:text-white mx-4 lg:mx-5 transition duration-150 ease-in-out" href="index.html">HOME</a>
-                            </li>
-                            <li>
-                                <a class="font-medium text-sm text-slate-300 hover:text-white mx-4 lg:mx-5 transition duration-150 ease-in-out" href="about.html">ABOUT US</a>
-                            </li>
-                            <li>
-                                <a class="font-medium text-sm text-slate-300 hover:text-white mx-4 lg:mx-5 transition duration-150 ease-in-out" href="services.html">SERVICES</a>
-                            </li>
-                            <li>
-                                <a class="font-medium text-sm text-slate-300 hover:text-white mx-4 lg:mx-5 transition duration-150 ease-in-out" href="acmewerx-labs.html">ACMEWERX LABS</a>
-                            </li>
-                            <!-- <li>
-                                <a class="font-medium text-sm text-slate-300 hover:text-white mx-4 lg:mx-5 transition duration-150 ease-in-out" href="unster.html">UNSTERWERX</a>
-                            </li> -->
-                        </ul>
-        
-                    </nav>
-        
-                    <!-- Desktop sign in links -->
-                    <ul class="flex-1 flex justify-end items-center">
-                        <li>
-                            <a class="font-medium text-sm text-slate-300 hover:text-white whitespace-nowrap transition duration-150 ease-in-out" href="signin.html">CLIENT LOGIN</a>
-                        </li>  
-                    </ul>
-                
-                    <!-- Mobile menu -->
-                    <div class="md:hidden flex items-center ml-4" x-data="{ expanded: false }">
-        
-                        <!-- Hamburger button -->
-                        <button class="group inline-flex w-8 h-8 text-slate-300 hover:text-white text-center items-center justify-center transition" aria-controls="mobile-nav" :aria-expanded="expanded" @click.stop="expanded = !expanded">
-                            <span class="sr-only">Menu</span>
-                            <svg class="w-4 h-4 fill-current pointer-events-none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                                <rect class="origin-center transition-all duration-300 ease-[cubic-bezier(.5,.85,.25,1.1)] -translate-y-[5px] group-aria-expanded:rotate-[315deg] group-aria-expanded:translate-y-0" y="7" width="16" height="2" rx="1"></rect>
-                                <rect class="origin-center group-aria-expanded:rotate-45 transition-all duration-300 ease-[cubic-bezier(.5,.85,.25,1.8)]" y="7" width="16" height="2" rx="1"></rect>
-                                <rect class="origin-center transition-all duration-300 ease-[cubic-bezier(.5,.85,.25,1.1)] translate-y-[5px] group-aria-expanded:rotate-[135deg] group-aria-expanded:translate-y-0" y="7" width="16" height="2" rx="1"></rect>
-                            </svg>
-                        </button>                             
-        
-                        <!-- Mobile navigation -->
-                        <nav id="mobile-nav" class="absolute top-full z-20 left-0 w-full px-4 sm:px-6 overflow-hidden transition-all duration-300 ease-in-out" x-ref="mobileNav" :style="expanded ? 'max-height: ' + $refs.mobileNav.scrollHeight + 'px; opacity: 1' : 'max-height: 0; opacity: .8'" @click.outside="expanded = false" @keydown.escape.window="expanded = false" x-cloak>
-                            <ul class="border border-transparent [background:linear-gradient(var(--color-slate-900),var(--color-slate-900))_padding-box,conic-gradient(var(--color-slate-400),var(--color-slate-700)_25%,var(--color-slate-700)_75%,var(--color-slate-400)_100%)_border-box] rounded-lg px-4 py-1.5">
-                                <li>
-                                    <a class="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="index.html">HOME</a>
-                                </li>
-                                <li>
-                                    <a class="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="about.html">ABOUT US</a>
-                                </li>
-                                <li>
-                                    <a class="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="services.html">SERVICES</a>
-                                </li>
-                                <li>
-                                    <a class="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="acmewerx-labs.html">ACMEWERX LABS</a>
-                                </li>
-                               <!-- <li>
-                                    <a class="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="unster.html">UNSTERWERX</a>
-                                </li> -->
-                            </ul>
-                        </nav>
-        
-                    </div>
-        
-                </div>
-            </div>
-        </header>
-
-        <!-- Page content -->
-        <main class="grow">
-
-            <!-- Hero -->
+<div id="page-content">
+<!-- Hero -->
             <section class="relative">
 
                 <!-- Illustration 02 -->
                 <div class="md:block absolute left-1/2 -translate-x-1/2 bottom-0 -mb-16 blur-2xl opacity-90 pointer-events-none -z-10" aria-hidden="true">
-                    <img src="./images/page-illustration-02.svg" class="max-w-none" width="1440" height="427" alt="Page Illustration 02">
+                    <img src="/public/assets/images/page-illustration-02.svg" class="max-w-none" width="1440" height="427" alt="Page Illustration 02">
                 </div>
                 
                 <!-- Opacity layer -->
@@ -126,7 +23,7 @@
 
                 <!-- Illustration -->
                 <div class="md:block absolute left-1/2 -translate-x-1/2 -mt-16 blur-2xl opacity-90 pointer-events-none -z-10" aria-hidden="true">
-                    <img src="./images/page-illustration.svg" class="max-w-none" width="1440" height="427" alt="Page Illustration">
+                    <img src="/public/assets/images/page-illustration.svg" class="max-w-none" width="1440" height="427" alt="Page Illustration">
                 </div>
 
                 <div class="max-w-6xl mx-auto px-4 sm:px-6">
@@ -145,8 +42,6 @@
                         </div>
                         
                         <!-- Carousel built with Swiper.js [https://swiperjs.com/] -->
-                        <!-- * Initialized in src/js/main.js -->
-                        <!-- * Custom styles in src/css/additional-styles/theme.scss -->
                         <div class="stellar-carousel swiper-container group">
                             
                             <div class="swiper-wrapper w-fit">
@@ -155,8 +50,8 @@
                                     <div class="flex flex-col p-5 h-full">
                                         <div class="flex items-center space-x-3 mb-3">
                                             <div class="relative">
-                                            <!--     <img src="./images/integrations-01.svg" width="40" height="40" alt="Icon 01">
-                                               <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">-->
+                                            <!--     <img src="/public/assets/images/integrations-01.svg" width="40" height="40" alt="Icon 01">
+                                               <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">-->
                                             </div>
                                             <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="https://patentimages.storage.googleapis.com/e9/a4/70/ccaa197bf52e72/WO2010019683A3.pdf" target="_blank" rel="noopener noreferrer">Our Patent: The Universal Bridge</a>
                                         </div>
@@ -167,10 +62,10 @@
                                         </div>
                                         <div class="flex justify-between">
                                             <div class="flex -space-x-3 -ml-0.5">
-                                                <img class="rounded-full border-2 border-slate-800 box-content" src="./images/avatar-01.jpg" width="24" height="24" alt="Avatar 01">
-                                                <img class="rounded-full border-2 border-slate-800 box-content" src="./images/avatar-02.jpg" width="24" height="24" alt="Avatar 02">
-                                                <img class="rounded-full border-2 border-slate-800 box-content" src="./images/avatar-03.jpg" width="24" height="24" alt="Avatar 03">
-                                                <img class="rounded-full border-2 border-slate-800 box-content" src="./images/avatar-04.jpg" width="24" height="24" alt="Avatar 04">
+                                                <img class="rounded-full border-2 border-slate-800 box-content" src="/public/assets/images/avatar-01.jpg" width="24" height="24" alt="Avatar 01">
+                                                <img class="rounded-full border-2 border-slate-800 box-content" src="/public/assets/images/avatar-02.jpg" width="24" height="24" alt="Avatar 02">
+                                                <img class="rounded-full border-2 border-slate-800 box-content" src="/public/assets/images/avatar-03.jpg" width="24" height="24" alt="Avatar 03">
+                                                <img class="rounded-full border-2 border-slate-800 box-content" src="/public/assets/images/avatar-04.jpg" width="24" height="24" alt="Avatar 04">
                                             </div>
                                             <button class="flex items-center space-x-2 font-medium text-sm text-slate-300 hover:text-white transition-colors">
                                                 <span class="sr-only">Like</span>
@@ -186,8 +81,8 @@
                                     <div class="flex flex-col p-5 h-full">
                                         <div class="flex items-center space-x-3 mb-3">
                                             <div class="relative">
-                                               <!-- <img src="./images/integrations-02.svg" width="40" height="40" alt="Icon 02">
-                                                <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true"> -->
+                                               <!-- <img src="/public/assets/images/integrations-02.svg" width="40" height="40" alt="Icon 02">
+                                                <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true"> -->
                                             </div>
                                             <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="https://medium.com/@RobertWhetsel/citizen-scientists-in-humanitys-history-4ea27e35e8df" target="_blank" rel="noopener noreferrer">Citizen Scientists in Humanity's History</a>
                                         </div>
@@ -199,9 +94,9 @@
                                         </div>
                                         <div class="flex justify-between">
                                             <div class="flex -space-x-3 -ml-0.5">
-                                                <img class="rounded-full border-2 border-slate-800 box-content" src="./images/avatar-05.jpg" width="24" height="24" alt="Avatar 05">
-                                                <img class="rounded-full border-2 border-slate-800 box-content" src="./images/avatar-06.jpg" width="24" height="24" alt="Avatar 06">
-                                                <img class="rounded-full border-2 border-slate-800 box-content" src="./images/avatar-07.jpg" width="24" height="24" alt="Avatar 07">
+                                                <img class="rounded-full border-2 border-slate-800 box-content" src="/public/assets/images/avatar-05.jpg" width="24" height="24" alt="Avatar 05">
+                                                <img class="rounded-full border-2 border-slate-800 box-content" src="/public/assets/images/avatar-06.jpg" width="24" height="24" alt="Avatar 06">
+                                                <img class="rounded-full border-2 border-slate-800 box-content" src="/public/assets/images/avatar-07.jpg" width="24" height="24" alt="Avatar 07">
                                             </div>
                                             <button class="flex items-center space-x-2 font-medium text-sm text-slate-300 hover:text-white transition-colors">
                                                 <span class="sr-only">Like</span>
@@ -217,8 +112,8 @@
                                     <div class="flex flex-col p-5 h-full">
                                         <div class="flex items-center space-x-3 mb-3">
                                             <div class="relative">
-                                               <!-- <img src="./images/integrations-03.svg" width="40" height="40" alt="Icon 03">
-                                                <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true"> -->
+                                               <!-- <img src="/public/assets/images/integrations-03.svg" width="40" height="40" alt="Icon 03">
+                                                <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true"> -->
                                             </div>
                                             <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="https://robertwhetsel.substack.com/p/force-multipliers-for-humanity-why" target="_blank" rel="noopener noreferrer">Force Multipliers for Humanity: Why Energy Alone Will Never Be Enough</a>
                                         </div>
@@ -227,10 +122,10 @@
                                         </div>
                                         <div class="flex justify-between">
                                             <div class="flex -space-x-3 -ml-0.5">
-                                                <img class="rounded-full border-2 border-slate-800 box-content" src="./images/avatar-08.jpg" width="24" height="24" alt="Avatar 08">
-                                                <img class="rounded-full border-2 border-slate-800 box-content" src="./images/avatar-09.jpg" width="24" height="24" alt="Avatar 09">
-                                                <img class="rounded-full border-2 border-slate-800 box-content" src="./images/avatar-10.jpg" width="24" height="24" alt="Avatar 10">
-                                                <img class="rounded-full border-2 border-slate-800 box-content" src="./images/avatar-11.jpg" width="24" height="24" alt="Avatar 11">
+                                                <img class="rounded-full border-2 border-slate-800 box-content" src="/public/assets/images/avatar-08.jpg" width="24" height="24" alt="Avatar 08">
+                                                <img class="rounded-full border-2 border-slate-800 box-content" src="/public/assets/images/avatar-09.jpg" width="24" height="24" alt="Avatar 09">
+                                                <img class="rounded-full border-2 border-slate-800 box-content" src="/public/assets/images/avatar-10.jpg" width="24" height="24" alt="Avatar 10">
+                                                <img class="rounded-full border-2 border-slate-800 box-content" src="/public/assets/images/avatar-11.jpg" width="24" height="24" alt="Avatar 11">
                                             </div>
                                             <button class="flex items-center space-x-2 font-medium text-sm text-slate-300 hover:text-white transition-colors">
                                                 <span class="sr-only">Like</span>
@@ -246,20 +141,20 @@
                                     <div class="flex flex-col p-5 h-full">
                                         <div class="flex items-center space-x-3 mb-3">
                                             <div class="relative">
-                                                <img src="./images/integrations-04.svg" width="40" height="40" alt="Icon 04">
-                                                <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
+                                                <img src="/public/assets/images/integrations-04.svg" width="40" height="40" alt="Icon 04">
+                                                <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
                                             </div>
-                                            <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="integrations-single.html">Jira</a>
+                                            <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="#/acmewerx-labs">Jira</a>
                                         </div>
                                         <div class="grow mb-4">
                                             <div class="text-sm text-slate-400">Stellar makes it easy to build extensions by providing an authentication provider that handles the OAuth flow.</div>
                                         </div>
                                         <div class="flex justify-between">
                                             <div class="flex -space-x-3 -ml-0.5">
-                                                <img class="rounded-full border-2 border-slate-800 box-content" src="./images/avatar-12.jpg" width="24" height="24" alt="Avatar 12">
-                                                <img class="rounded-full border-2 border-slate-800 box-content" src="./images/avatar-13.jpg" width="24" height="24" alt="Avatar 13">
-                                                <img class="rounded-full border-2 border-slate-800 box-content" src="./images/avatar-14.jpg" width="24" height="24" alt="Avatar 14">
-                                                <img class="rounded-full border-2 border-slate-800 box-content" src="./images/avatar-15.jpg" width="24" height="24" alt="Avatar 15">
+                                                <img class="rounded-full border-2 border-slate-800 box-content" src="/public/assets/images/avatar-12.jpg" width="24" height="24" alt="Avatar 12">
+                                                <img class="rounded-full border-2 border-slate-800 box-content" src="/public/assets/images/avatar-13.jpg" width="24" height="24" alt="Avatar 13">
+                                                <img class="rounded-full border-2 border-slate-800 box-content" src="/public/assets/images/avatar-14.jpg" width="24" height="24" alt="Avatar 14">
+                                                <img class="rounded-full border-2 border-slate-800 box-content" src="/public/assets/images/avatar-15.jpg" width="24" height="24" alt="Avatar 15">
                                             </div>
                                             <button class="flex items-center space-x-2 font-medium text-sm text-slate-300 hover:text-white transition-colors">
                                                 <span class="sr-only">Like</span>
@@ -275,20 +170,20 @@
                                     <div class="flex flex-col p-5 h-full">
                                         <div class="flex items-center space-x-3 mb-3">
                                             <div class="relative">
-                                                <img src="./images/integrations-05.svg" width="40" height="40" alt="Icon 05">
-                                                <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
+                                                <img src="/public/assets/images/integrations-05.svg" width="40" height="40" alt="Icon 05">
+                                                <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
                                             </div>
-                                            <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="integrations-single.html">GitLab</a>
+                                            <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="#/acmewerx-labs">GitLab</a>
                                         </div>
                                         <div class="grow mb-4">
                                             <div class="text-sm text-slate-400">Stellar makes it easy to build extensions by providing an authentication provider that handles the OAuth flow.</div>
                                         </div>
                                         <div class="flex justify-between">
                                             <div class="flex -space-x-3 -ml-0.5">
-                                                <img class="rounded-full border-2 border-slate-800 box-content" src="./images/avatar-16.jpg" width="24" height="24" alt="Avatar 16">
-                                                <img class="rounded-full border-2 border-slate-800 box-content" src="./images/avatar-17.jpg" width="24" height="24" alt="Avatar 17">
-                                                <img class="rounded-full border-2 border-slate-800 box-content" src="./images/avatar-18.jpg" width="24" height="24" alt="Avatar 18">
-                                                <img class="rounded-full border-2 border-slate-800 box-content" src="./images/avatar-19.jpg" width="24" height="24" alt="Avatar 19">
+                                                <img class="rounded-full border-2 border-slate-800 box-content" src="/public/assets/images/avatar-16.jpg" width="24" height="24" alt="Avatar 16">
+                                                <img class="rounded-full border-2 border-slate-800 box-content" src="/public/assets/images/avatar-17.jpg" width="24" height="24" alt="Avatar 17">
+                                                <img class="rounded-full border-2 border-slate-800 box-content" src="/public/assets/images/avatar-18.jpg" width="24" height="24" alt="Avatar 18">
+                                                <img class="rounded-full border-2 border-slate-800 box-content" src="/public/assets/images/avatar-19.jpg" width="24" height="24" alt="Avatar 19">
                                             </div>
                                             <button class="flex items-center space-x-2 font-medium text-sm text-slate-300 hover:text-white transition-colors">
                                                 <span class="sr-only">Like</span>
@@ -322,6 +217,40 @@
                     </div>
                 </div>
 
+            </section>
+
+            <!-- Labs Addendum -->
+            <section class="relative">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-20 border-t [border-image:linear-gradient(to_right,transparent,var(--color-slate-800),transparent)1]">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="inline-flex font-medium bg-clip-text text-transparent bg-linear-to-r from-purple-500 to-purple-200 pb-3">ACMEWERX Labs</div>
+                        <h2 class="h2 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-4">Technology That Supports the Mission</h2>
+                        <p class="text-lg text-slate-400 mb-8">ACMEWERX Labs provides technology capabilities that support advisory engagements and extend to clients whose operational needs align with our patented architectures and frameworks. Technology is an add-on to the advisory relationship - not the front door.</p>
+
+                        <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-4">
+                            <article class="rounded-2xl border border-slate-700/60 bg-slate-800/20 p-6">
+                                <p class="text-2xl font-bold text-purple-300/60 mb-2">01</p>
+                                <h3 class="h4 text-slate-100 mb-2">Zero-Trust Architecture</h3>
+                                <p class="text-sm text-slate-400">Patented data security for companies handling sensitive, regulated, or mission-critical information.</p>
+                            </article>
+                            <article class="rounded-2xl border border-slate-700/60 bg-slate-800/20 p-6">
+                                <p class="text-2xl font-bold text-purple-300/60 mb-2">02</p>
+                                <h3 class="h4 text-slate-100 mb-2">Application Frameworks</h3>
+                                <p class="text-sm text-slate-400">Configuration-driven frameworks that eliminate technical debt and scale without rewrites.</p>
+                            </article>
+                            <article class="rounded-2xl border border-slate-700/60 bg-slate-800/20 p-6">
+                                <p class="text-2xl font-bold text-purple-300/60 mb-2">03</p>
+                                <h3 class="h4 text-slate-100 mb-2">Programmable COTS</h3>
+                                <p class="text-sm text-slate-400">Commercial-off-the-shelf solutions that modernize legacy systems without rip-and-replace.</p>
+                            </article>
+                            <article class="rounded-2xl border border-slate-700/60 bg-slate-800/20 p-6">
+                                <p class="text-2xl font-bold text-purple-300/60 mb-2">04</p>
+                                <h3 class="h4 text-slate-100 mb-2">Partner Ecosystem</h3>
+                                <p class="text-sm text-slate-400">Strategic integration with specialized firms spanning cyber, identity, AI, and high-performance compute.</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <!-- Categories -->
@@ -393,8 +322,8 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                                <!-- <div class="relative">
-                                                    <img src="./images/integrations-06.svg" width="40" height="40" alt="Icon 06">
-                                                    <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
+                                                    <img src="/public/assets/images/integrations-06.svg" width="40" height="40" alt="Icon 06">
+                                                    <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
                                                 </div> -->
                                                 <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="https://www.linkedin.com/pulse/infrastructure-code-written-kit-baroness-cryptoversus-io-gjouc/" target="_blank" rel="noopener noreferrer">Code Without Foundation: Why Decentralized Tech Keeps Failing</a>
                                             </div>
@@ -408,7 +337,7 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                               <!--  <div class="relative">
-                                                    <img src="./images/integrations-07.svg" width="40" height="40" alt="Icon 07">
+                                                    <img src="/public/assets/images/integrations-07.svg" width="40" height="40" alt="Icon 07">
                                                 </div> -->
                                                 <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="https://substack.com/home/post/p-162145111" target="_blank" rel="noopener noreferrer">Zero-Trust AI Architecture</a>
                                             </div>
@@ -422,8 +351,8 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                               <!--  <div class="relative">
-                                                    <img src="./images/integrations-04.svg" width="40" height="40" alt="Icon 04">
-                                                    <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
+                                                    <img src="/public/assets/images/integrations-04.svg" width="40" height="40" alt="Icon 04">
+                                                    <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
                                                 </div>-->
                                                 <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="https://medium.com/@RobertWhetsel/reducing-technical-debt-and-maximizing-roi-through-the-zero-trust-ai-ready-ztai-architecture-164740d65a42" target="_blank" rel="noopener noreferrer">Reducing Technical Debt and Maximizing ROI through the Zero-Trust AI-READY (ZTAI) Architecture</a>
                                             </div>
@@ -437,10 +366,10 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                                 <div class="relative">
-                                                    <img src="./images/integrations-08.svg" width="40" height="40" alt="Icon 08">
-                                                    <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
+                                                    <img src="/public/assets/images/integrations-08.svg" width="40" height="40" alt="Icon 08">
+                                                    <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
                                                 </div>
-                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="integrations-single.html">GitHub</a>
+                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="#/acmewerx-labs">GitHub</a>
                                             </div>
                                             <div class="grow">
                                                 <div class="text-sm text-slate-400">Stellar makes it easy to build extensions by providing an authentication provider that handles the OAuth flow.</div>
@@ -452,10 +381,10 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                                 <div class="relative">
-                                                    <img src="./images/integrations-05.svg" width="40" height="40" alt="Icon 05">
-                                                    <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
+                                                    <img src="/public/assets/images/integrations-05.svg" width="40" height="40" alt="Icon 05">
+                                                    <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
                                                 </div>
-                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="integrations-single.html">GitLab</a>
+                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="#/acmewerx-labs">GitLab</a>
                                             </div>
                                             <div class="grow">
                                                 <div class="text-sm text-slate-400">Stellar makes it easy to build extensions by providing an authentication provider that handles the OAuth flow.</div>
@@ -467,10 +396,10 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                                 <div class="relative">
-                                                    <img src="./images/integrations-01.svg" width="40" height="40" alt="Icon 01">
-                                                    <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
+                                                    <img src="/public/assets/images/integrations-01.svg" width="40" height="40" alt="Icon 01">
+                                                    <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
                                                 </div>
-                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="integrations-single.html">Retool</a>
+                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="#/acmewerx-labs">Retool</a>
                                             </div>
                                             <div class="grow">
                                                 <div class="text-sm text-slate-400">Stellar makes it easy to build extensions by providing an authentication provider that handles the OAuth flow.</div>
@@ -488,8 +417,8 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                             <!--    <div class="relative">
-                                                    <img src="./images/integrations-02.svg" width="40" height="40" alt="Icon 02">
-                                                    <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
+                                                    <img src="/public/assets/images/integrations-02.svg" width="40" height="40" alt="Icon 02">
+                                                    <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
                                                 </div> -->
                                                 <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="https://medium.com/@RobertWhetsel/data-science-data-pipeline-primer-81854327e930" target="_blank" rel="noopener noreferrer">Data Science Pipeline</a>
                                             </div>
@@ -506,8 +435,8 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                                <!-- <div class="relative">
-                                                    <img src="./images/integrations-03.svg" width="40" height="40" alt="Icon 03">
-                                                    <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
+                                                    <img src="/public/assets/images/integrations-03.svg" width="40" height="40" alt="Icon 03">
+                                                    <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
                                                 </div> -->
                                                 <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="https://medium.com/@RobertWhetsel/data-architects-tapping-into-federal-agencies-for-maximum-business-impact-0892571ce12d" target="_blank" rel="noopener noreferrer">Tapping into Federal Agencies for Maximum Business Impact</a>
                                             </div>
@@ -523,8 +452,8 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                               <!--  <div class="relative">
-                                                    <img src="./images/integrations-09.svg" width="40" height="40" alt="Icon 09">
-                                                    <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
+                                                    <img src="/public/assets/images/integrations-09.svg" width="40" height="40" alt="Icon 09">
+                                                    <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
                                                 </div>-->
                                                 <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="https://medium.com/@RobertWhetsel/the-state-of-chatbots-2010-252da8e21ce7    " target="_blank" rel="noopener noreferrer">The State of Chatbots</a>
                                             </div>
@@ -540,9 +469,9 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                                 <div class="relative">
-                                                    <img src="./images/integrations-10.svg" width="40" height="40" alt="Icon 10">
+                                                    <img src="/public/assets/images/integrations-10.svg" width="40" height="40" alt="Icon 10">
                                                 </div>
-                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="integrations-single.html">Jotform</a>
+                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="#/acmewerx-labs">Jotform</a>
                                             </div>
                                             <div class="grow">
                                                 <div class="text-sm text-slate-400">Stellar makes it easy to build extensions by providing an authentication provider that handles the OAuth flow.</div>
@@ -554,10 +483,10 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                                 <div class="relative">
-                                                    <img src="./images/integrations-11.svg" width="40" height="40" alt="Icon 11">
-                                                    <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
+                                                    <img src="/public/assets/images/integrations-11.svg" width="40" height="40" alt="Icon 11">
+                                                    <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
                                                 </div>
-                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="integrations-single.html">Webflow</a>
+                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="#/acmewerx-labs">Webflow</a>
                                             </div>
                                             <div class="grow">
                                                 <div class="text-sm text-slate-400">Stellar makes it easy to build extensions by providing an authentication provider that handles the OAuth flow.</div>
@@ -569,9 +498,9 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                                 <div class="relative">
-                                                    <img src="./images/integrations-12.svg" width="40" height="40" alt="Icon 12">
+                                                    <img src="/public/assets/images/integrations-12.svg" width="40" height="40" alt="Icon 12">
                                                 </div>
-                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="integrations-single.html">Coda</a>
+                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="#/acmewerx-labs">Coda</a>
                                             </div>
                                             <div class="grow">
                                                 <div class="text-sm text-slate-400">Stellar makes it easy to build extensions by providing an authentication provider that handles the OAuth flow.</div>
@@ -589,10 +518,10 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                                 <div class="relative">
-                                                    <img src="./images/integrations-13.svg" width="40" height="40" alt="Icon 13">
-                                                    <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
+                                                    <img src="/public/assets/images/integrations-13.svg" width="40" height="40" alt="Icon 13">
+                                                    <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
                                                 </div>
-                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="integrations-single.html">Asana</a>
+                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="#/acmewerx-labs">Asana</a>
                                             </div>
                                             <div class="grow">
                                                 <div class="text-sm text-slate-400">Stellar makes it easy to build extensions by providing an authentication provider that handles the OAuth flow.</div>
@@ -604,10 +533,10 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                                 <div class="relative">
-                                                    <img src="./images/integrations-14.svg" width="40" height="40" alt="Icon 14">
-                                                    <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
+                                                    <img src="/public/assets/images/integrations-14.svg" width="40" height="40" alt="Icon 14">
+                                                    <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
                                                 </div>
-                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="integrations-single.html">Myngo</a>
+                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="#/acmewerx-labs">Myngo</a>
                                             </div>
                                             <div class="grow">
                                                 <div class="text-sm text-slate-400">Stellar makes it easy to build extensions by providing an authentication provider that handles the OAuth flow.</div>
@@ -619,10 +548,10 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                                 <div class="relative">
-                                                    <img src="./images/integrations-15.svg" width="40" height="40" alt="Icon 15">
-                                                    <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
+                                                    <img src="/public/assets/images/integrations-15.svg" width="40" height="40" alt="Icon 15">
+                                                    <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
                                                 </div>
-                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="integrations-single.html">Bonsai</a>
+                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="#/acmewerx-labs">Bonsai</a>
                                             </div>
                                             <div class="grow">
                                                 <div class="text-sm text-slate-400">Stellar makes it easy to build extensions by providing an authentication provider that handles the OAuth flow.</div>
@@ -634,10 +563,10 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                                 <div class="relative">
-                                                    <img src="./images/integrations-16.svg" width="40" height="40" alt="Icon 16">
-                                                    <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
+                                                    <img src="/public/assets/images/integrations-16.svg" width="40" height="40" alt="Icon 16">
+                                                    <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
                                                 </div>
-                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="integrations-single.html">Decipad</a>
+                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="#/acmewerx-labs">Decipad</a>
                                             </div>
                                             <div class="grow">
                                                 <div class="text-sm text-slate-400">Stellar makes it easy to build extensions by providing an authentication provider that handles the OAuth flow.</div>
@@ -649,10 +578,10 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                                 <div class="relative">
-                                                    <img src="./images/integrations-17.svg" width="40" height="40" alt="Icon 17">
-                                                    <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
+                                                    <img src="/public/assets/images/integrations-17.svg" width="40" height="40" alt="Icon 17">
+                                                    <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
                                                 </div>
-                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="integrations-single.html">Miro</a>
+                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="#/acmewerx-labs">Miro</a>
                                             </div>
                                             <div class="grow">
                                                 <div class="text-sm text-slate-400">Stellar makes it easy to build extensions by providing an authentication provider that handles the OAuth flow.</div>
@@ -664,9 +593,9 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                                 <div class="relative">
-                                                    <img src="./images/integrations-18.svg" width="40" height="40" alt="Icon 18">
+                                                    <img src="/public/assets/images/integrations-18.svg" width="40" height="40" alt="Icon 18">
                                                 </div>
-                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="integrations-single.html">Popform</a>
+                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="#/acmewerx-labs">Popform</a>
                                             </div>
                                             <div class="grow">
                                                 <div class="text-sm text-slate-400">Stellar makes it easy to build extensions by providing an authentication provider that handles the OAuth flow.</div>
@@ -684,10 +613,10 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                                 <div class="relative">
-                                                    <img src="./images/integrations-19.svg" width="40" height="40" alt="Icon 19">
-                                                    <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
+                                                    <img src="/public/assets/images/integrations-19.svg" width="40" height="40" alt="Icon 19">
+                                                    <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
                                                 </div>
-                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="integrations-single.html">Linear</a>
+                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="#/acmewerx-labs">Linear</a>
                                             </div>
                                             <div class="grow">
                                                 <div class="text-sm text-slate-400">Stellar makes it easy to build extensions by providing an authentication provider that handles the OAuth flow.</div>
@@ -699,10 +628,10 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                                 <div class="relative">
-                                                    <img src="./images/integrations-20.svg" width="40" height="40" alt="Icon 20">
-                                                    <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
+                                                    <img src="/public/assets/images/integrations-20.svg" width="40" height="40" alt="Icon 20">
+                                                    <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
                                                 </div>
-                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="integrations-single.html">Microsoft</a>
+                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="#/acmewerx-labs">Microsoft</a>
                                             </div>
                                             <div class="grow">
                                                 <div class="text-sm text-slate-400">Stellar makes it easy to build extensions by providing an authentication provider that handles the OAuth flow.</div>
@@ -714,10 +643,10 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                                 <div class="relative">
-                                                    <img src="./images/integrations-21.svg" width="40" height="40" alt="Icon 21">
-                                                    <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
+                                                    <img src="/public/assets/images/integrations-21.svg" width="40" height="40" alt="Icon 21">
+                                                    <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
                                                 </div>
-                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="integrations-single.html">Google Drive</a>
+                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="#/acmewerx-labs">Google Drive</a>
                                             </div>
                                             <div class="grow">
                                                 <div class="text-sm text-slate-400">Stellar makes it easy to build extensions by providing an authentication provider that handles the OAuth flow.</div>
@@ -729,10 +658,10 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                                 <div class="relative">
-                                                    <img src="./images/integrations-22.svg" width="40" height="40" alt="Icon 22">
-                                                    <img class="absolute top-0 -right-1" src="./images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
+                                                    <img src="/public/assets/images/integrations-22.svg" width="40" height="40" alt="Icon 22">
+                                                    <img class="absolute top-0 -right-1" src="/public/assets/images/star.svg" width="16" height="16" alt="Star" aria-hidden="true">
                                                 </div>
-                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="integrations-single.html">InVision</a>
+                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="#/acmewerx-labs">InVision</a>
                                             </div>
                                             <div class="grow">
                                                 <div class="text-sm text-slate-400">Stellar makes it easy to build extensions by providing an authentication provider that handles the OAuth flow.</div>
@@ -744,9 +673,9 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                                 <div class="relative">
-                                                    <img src="./images/integrations-23.svg" width="40" height="40" alt="Icon 23">
+                                                    <img src="/public/assets/images/integrations-23.svg" width="40" height="40" alt="Icon 23">
                                                 </div>
-                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="integrations-single.html">WeTransfer</a>
+                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="#/acmewerx-labs">WeTransfer</a>
                                             </div>
                                             <div class="grow">
                                                 <div class="text-sm text-slate-400">Stellar makes it easy to build extensions by providing an authentication provider that handles the OAuth flow.</div>
@@ -758,9 +687,9 @@
                                         <div class="flex flex-col p-5 h-full">
                                             <div class="flex items-center space-x-3 mb-3">
                                                 <div class="relative">
-                                                    <img src="./images/integrations-24.svg" width="40" height="40" alt="Icon 24">
+                                                    <img src="/public/assets/images/integrations-24.svg" width="40" height="40" alt="Icon 24">
                                                 </div>
-                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="integrations-single.html">Hotjar</a>
+                                                <a class="font-semibold bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 group-hover:before:absolute group-hover:before:inset-0" href="#/acmewerx-labs">Hotjar</a>
                                             </div>
                                             <div class="grow">
                                                 <div class="text-sm text-slate-400">Stellar makes it easy to build extensions by providing an authentication provider that handles the OAuth flow.</div>
@@ -811,151 +740,5 @@
                         </div>
                     </div>
                 </div>
-            </section> 
-
-        </main>
-
-        <!-- Site footer -->
-        <footer>
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        
-                <!-- Blocks -->
-                <div class="grid sm:grid-cols-12 gap-8 py-8 md:py-12">
-        
-                    <!-- 1st block -->
-                    <div class="sm:col-span-12 lg:col-span-4 order-1 lg:order-none">
-                        <div class="h-full flex flex-col sm:flex-row lg:flex-col justify-between">
-                            <div class="mb-4 sm:mb-0">
-                                <div class="mb-4">
-                                    <!-- Logo -->
-                                    <a class="inline-flex" href="index.html" aria-label="ACMEWERX">
-                                        <img src="./images/logo.svg" width="180" height="97" alt="Stellar">
-                                    </a>
-                                </div>
-                                <div class="text-sm text-slate-300">&copy; ACMEWERX <span class="text-slate-500">-</span> All rights reserved.
-                                    <p>D-U-N-S® Number: 114669392</p></div>
-                            </div>
-                            <!-- Social links -->
-                            <ul class="flex">
-                                <li>
-                                    <a class="flex justify-center items-center text-purple-500 hover:text-purple-400 transition duration-150 ease-in-out" target="_blank" rel="noopener noreferrer" href="https://x.com/ACMEWERX" aria-label="Twitter">
-                                        <svg class="w-8 h-8 fill-current" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="m13.063 9 3.495 4.475L20.601 9h2.454l-5.359 5.931L24 23h-4.938l-3.866-4.893L10.771 23H8.316l5.735-6.342L8 9h5.063Zm-.74 1.347h-1.457l8.875 11.232h1.36l-8.778-11.232Z" />
-                                        </svg>
-                                    </a>
-                                </li>
-                                <li class="ml-2">
-                                    <a class="flex justify-center items-center text-purple-500 hover:text-purple-400 transition duration-150 ease-in-out" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/company/acmewerx/" aria-label="LinkedIn">
-                                        <svg class="w-8 h-8 fill-current" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                                            <path class="w-8 h-8 fill-current" d="M24 8.977v14.046c0 .529-.43.977-.96.977H8.96c-.53 0-.96-.448-.96-.977V8.977c0-.529.43-.977.96-.977h14.08c.53 0 .96.448.96.977zM11.52 21.063V12.97h-2.95v8.093h2.95zm-1.478-9.2c1.03 0 1.67-.682 1.67-1.54-.019-.872-.64-1.538-1.648-1.538S8.39 9.451 8.39 10.323c0 .858.644 1.54 1.634 1.54h.02zm11.958 9.2v-4.64c0-2.725-1.456-3.994-3.397-3.994-1.567 0-2.267.862-2.659 1.469v-1.26h-2.95c.039.83 0 8.093 0 8.093h2.95v-4.518c0-.265.02-.53.1-.72.216-.53.71-1.077 1.536-1.077 1.085 0 1.517.827 1.517 2.04v4.275h2.95z"/>
-                                        </svg>
-                                    </a>
-                                </li>
-                               
-                            </ul>
-                        </div>
-                    </div>
-        
-                    <!-- 2nd block -->
-                    <div class="sm:col-span-6 md:col-span-3 lg:col-span-2">
-                        <h6 class="text-sm text-slate-50 font-medium mb-2">Products</h6>
-                        <ul class="text-sm space-y-2">
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="acmewerx-labs.html">Zero-Trust</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="acmewerx-labs.html">AI-READY</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="acmewerx-labs.html">Programmable COTS</a>
-                            </li>
-
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="services.html#methods">Our method</a>
-                            </li>
-                        </ul>
-                    </div>
-        
-                    <!-- 3rd block -->
-                    <div class="sm:col-span-6 md:col-span-3 lg:col-span-2">
-                        <h6 class="text-sm text-slate-50 font-medium mb-2">Company</h6>
-                        <ul class="text-sm space-y-2">
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="about.html">About us</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="services.html">Our Services</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="acmewerx-labs.html">ACMEWERX LABS</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="about.html#open-positions">Careers</a>
-                            </li>
-                           <!-- <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="unster.html">UNSTERWERX</a>
-                            </li> -->
-                        </ul>
-                    </div>
-        
-                    <!-- 4th block -->
-                    <div class="sm:col-span-6 md:col-span-3 lg:col-span-3">
-                        <div class="relative w-full h-64 md:h-auto overflow-hidden">       
-                                    <img class="absolute bottom-0 left-1/2 -translate-x-1/2 mx-auto max-w-none md:relative md:left-0 md:translate-x-0" src="./images/feature-image-01.jpeg" width="290" height="230" alt="Feature 01">
-                                </div>
-                <!--    <div class="sm:col-span-6 md:col-span-3 lg:col-span-2">
-                        <h6 class="text-sm text-slate-50 font-medium mb-2">Resources</h6>
-                        <ul class="text-sm space-y-2">
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Client Login</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Partner Community</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Report a vulnerability</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Changelog</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Brand Kit</a>
-                            </li>
-                        </ul> -->
-                    </div>
-        
-                    <!-- 5th block -->
-                 <!--   <div class="sm:col-span-6 md:col-span-3 lg:col-span-2">
-                        <h6 class="text-sm text-slate-50 font-medium mb-2">Legals</h6>
-                        <ul class="text-sm space-y-2">
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Refund policy</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Terms of service</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Terms & Conditions</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Privacy policy</a>
-                            </li>
-                            
-                        </ul>
-                    </div>
-        
-                </div>-->
-        
-            </div>           
-</footer>
-
-    </div>
-
-    <script src="./js/vendors/alpinejs.min.js" defer></script>
-    <script src="./js/vendors/aos.js"></script>
-    <script src="./js/vendors/swiper-bundle.min.js"></script>
-    <script src="./js/main.js"></script>
-
-</body>
-
-</html>
+            </section>
+</div>

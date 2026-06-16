@@ -1,108 +1,5 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-
-<head>
-    <meta charset="utf-8">
-    <title>ACMEWERX DIGITAL TRANSFORMATION</title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <link href="./css/vendors/aos.css" rel="stylesheet">
-    <link rel="stylesheet" href="./css/vendors/swiper-bundle.min.css" />
-    <link href="./style.css" rel="stylesheet">
-</head>
-
-<body class="font-inter antialiased bg-slate-900 text-slate-100 tracking-tight">
-
-    <!-- Page wrapper -->
-    <div class="flex flex-col min-h-screen overflow-hidden supports-[overflow:clip]:overflow-clip">
-
-         <!-- Site header -->
-         <header class="absolute w-full z-30">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="flex items-center justify-between h-16 md:h-20">
-        
-                    <!-- Site branding -->
-                    <div class="flex-1">
-                        <!-- Logo -->
-                        <a class="inline-flex" href="index.html" aria-label="ACMEWERX">
-                            <img class="max-w-none" src="./images/logo.png" width="400" height="216" alt="ACMEWERX">
-                        </a>
-                    </div>
-        
-                    <!-- Desktop navigation -->
-                    <nav class="hidden md:flex md:grow">
-        
-                        <!-- Desktop menu links -->
-                        <ul class="flex grow justify-center flex-wrap items-center">
-                            <li>
-                                <a class="font-medium text-sm text-slate-300 hover:text-white mx-4 lg:mx-5 transition duration-150 ease-in-out" href="index.html">HOME</a>
-                            </li>
-                            <li>
-                                <a class="font-medium text-sm text-slate-300 hover:text-white mx-4 lg:mx-5 transition duration-150 ease-in-out" href="about.html">ABOUT US</a>
-                            </li>
-                            <li>
-                                <a class="font-medium text-sm text-slate-300 hover:text-white mx-4 lg:mx-5 transition duration-150 ease-in-out" href="services.html">SERVICES</a>
-                            </li>
-                            <li>
-                                <a class="font-medium text-sm text-slate-300 hover:text-white mx-4 lg:mx-5 transition duration-150 ease-in-out" href="acmewerx-labs.html">ACMEWERX LABS</a>
-                            </li>
-                        <!--    <li>
-                                <a class="font-medium text-sm text-slate-300 hover:text-white mx-4 lg:mx-5 transition duration-150 ease-in-out" href="unster.html">UNSTERWERX</a>
-                            </li>-->
-                        </ul>
-        
-                    </nav>
-        
-                    <!-- Desktop sign in links -->
-                    <ul class="flex-1 flex justify-end items-center">
-                        <li>
-                            <a class="font-medium text-sm text-slate-300 hover:text-white whitespace-nowrap transition duration-150 ease-in-out" href="signin.html">CLIENT LOGIN</a>
-                        </li>  
-                    </ul>
-                
-                    <!-- Mobile menu -->
-                    <div class="md:hidden flex items-center ml-4" x-data="{ expanded: false }">
-        
-                        <!-- Hamburger button -->
-                        <button class="group inline-flex w-8 h-8 text-slate-300 hover:text-white text-center items-center justify-center transition" aria-controls="mobile-nav" :aria-expanded="expanded" @click.stop="expanded = !expanded">
-                            <span class="sr-only">Menu</span>
-                            <svg class="w-4 h-4 fill-current pointer-events-none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                                <rect class="origin-center transition-all duration-300 ease-[cubic-bezier(.5,.85,.25,1.1)] -translate-y-[5px] group-aria-expanded:rotate-[315deg] group-aria-expanded:translate-y-0" y="7" width="16" height="2" rx="1"></rect>
-                                <rect class="origin-center group-aria-expanded:rotate-45 transition-all duration-300 ease-[cubic-bezier(.5,.85,.25,1.8)]" y="7" width="16" height="2" rx="1"></rect>
-                                <rect class="origin-center transition-all duration-300 ease-[cubic-bezier(.5,.85,.25,1.1)] translate-y-[5px] group-aria-expanded:rotate-[135deg] group-aria-expanded:translate-y-0" y="7" width="16" height="2" rx="1"></rect>
-                            </svg>
-                        </button>                             
-        
-                        <!-- Mobile navigation -->
-                        <nav id="mobile-nav" class="absolute top-full z-20 left-0 w-full px-4 sm:px-6 overflow-hidden transition-all duration-300 ease-in-out" x-ref="mobileNav" :style="expanded ? 'max-height: ' + $refs.mobileNav.scrollHeight + 'px; opacity: 1' : 'max-height: 0; opacity: .8'" @click.outside="expanded = false" @keydown.escape.window="expanded = false" x-cloak>
-                            <ul class="border border-transparent [background:linear-gradient(var(--color-slate-900),var(--color-slate-900))_padding-box,conic-gradient(var(--color-slate-400),var(--color-slate-700)_25%,var(--color-slate-700)_75%,var(--color-slate-400)_100%)_border-box] rounded-lg px-4 py-1.5">
-                                <li>
-                                    <a class="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="index.html">HOME</a>
-                                </li>
-                                <li>
-                                    <a class="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="about.html">ABOUT US</a>
-                                </li>
-                                <li>
-                                    <a class="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="services.html">SERVICES</a>
-                                </li>
-                                <li>
-                                    <a class="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="acmewerx-labs.html">ACMEWERX LABS</a>
-                                </li>
-                               <!-- <li>
-                                    <a class="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="unster.html">UNSTERWERX</a>
-                                </li> -->
-                            </ul>
-                        </nav>
-        
-                    </div>
-        
-                </div>
-            </div>
-        </header>
-
-        <!-- Page content -->
-        <main class="grow">
-
-            <!-- Hero -->
+<div id="page-content">
+<!-- Hero -->
             <section class="relative">
 
                 <!-- Radial gradient -->
@@ -118,7 +15,7 @@
 
                 <!-- Illustration -->
                 <div class="md:block absolute left-1/2 -translate-x-1/2 -mt-16 blur-2xl opacity-90 pointer-events-none -z-10" aria-hidden="true">
-                    <img src="./images/page-illustration.svg" class="max-w-none" width="1440" height="427" alt="Page Illustration">
+                    <img src="/public/assets/images/page-illustration.svg" class="max-w-none" width="1440" height="427" alt="Page Illustration">
                 </div>
 
                 <div class="max-w-6xl mx-auto px-4 sm:px-6">
@@ -146,6 +43,40 @@
                     </div>
                 </div>
 </section>
+
+            <!-- Advisory Model Addendum -->
+            <section class="relative">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-20 border-t [border-image:linear-gradient(to_right,transparent,var(--color-slate-800),transparent)1]">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="inline-flex font-medium bg-clip-text text-transparent bg-linear-to-r from-purple-500 to-purple-200 pb-3">The Advisory Model</div>
+                        <h2 class="h2 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-4">This Seat Is Earned</h2>
+                        <p class="text-lg text-slate-400 mb-8">ACMEWERX operates as a selective advisory practice. Every engagement begins with alignment on mission, followed by board-level participation structured to the stage and trajectory of the company.</p>
+
+                        <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-4">
+                            <article class="rounded-2xl border border-slate-700/60 bg-slate-800/20 p-6">
+                                <p class="text-xs text-purple-300 mb-2">01 - BOARD PARTICIPATION</p>
+                                <h3 class="h4 text-slate-100 mb-2">Strategic Counsel</h3>
+                                <p class="text-sm text-slate-400">Formal board positions delivering ongoing mentorship to founders, CEOs, and senior leadership across the full arc of company building.</p>
+                            </article>
+                            <article class="rounded-2xl border border-slate-700/60 bg-slate-800/20 p-6">
+                                <p class="text-xs text-purple-300 mb-2">02 - CAPITAL ACCESS</p>
+                                <h3 class="h4 text-slate-100 mb-2">Investor Relationships</h3>
+                                <p class="text-sm text-slate-400">Relationship-driven introductions to institutional investors and capital partners. A trusted voice in investor discussions when trust is the currency that matters.</p>
+                            </article>
+                            <article class="rounded-2xl border border-slate-700/60 bg-slate-800/20 p-6">
+                                <p class="text-xs text-purple-300 mb-2">03 - STRATEGIC ARCHITECTURE</p>
+                                <h3 class="h4 text-slate-100 mb-2">Structure &amp; Scale</h3>
+                                <p class="text-sm text-slate-400">Input on company structure, positioning, and scaling trajectories. Pattern recognition drawn from operating across varied business models simultaneously.</p>
+                            </article>
+                            <article class="rounded-2xl border border-slate-700/60 bg-slate-800/20 p-6">
+                                <p class="text-xs text-purple-300 mb-2">04 - FRACTIONAL EXECUTIVE</p>
+                                <h3 class="h4 text-slate-100 mb-2">Embedded Leadership</h3>
+                                <p class="text-sm text-slate-400">Fractional executive roles for companies requiring senior leadership without full-time overhead. Principal engagement at the C-suite level on a structured, time-bounded basis.</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
            
             <!-- Features -->
             <section class="relative">
@@ -158,28 +89,28 @@
                     <canvas data-particle-animation data-particle-quantity="10"></canvas>
                 </div>
                 <div class="inline-flex">
-                    <img src="./images/pricing-illustration.svg" width="334" height="334" alt="Features illustration" />
+                    <img src="/public/assets/images/pricing-illustration.svg" width="334" height="334" alt="Features illustration" />
                 </div>
-                <img class="absolute -mt-[40%]" src="./images/pricing-illustration-top.svg" width="396" height="328" alt="Features illustration top" aria-hidden="true" />
+                <img class="absolute -mt-[40%]" src="/public/assets/images/pricing-illustration-top.svg" width="396" height="328" alt="Features illustration top" aria-hidden="true" />
                 <div class="absolute w-[200%] flex items-center justify-center space-x-5">
                     <div class="-rotate-[4deg]">
-                        <img class="w-11 h-11 drop-shadow-lg animate-[float_2.6s_ease-in-out_infinite] opacity-10" src="./images/pricing-icon-01.svg" width="80" height="80" alt="Pricing icon 01" />
+                        <img class="w-11 h-11 drop-shadow-lg animate-[float_2.6s_ease-in-out_infinite] opacity-10" src="/public/assets/images/pricing-icon-01.svg" width="80" height="80" alt="Pricing icon 01" />
                     </div>
                     <div class="rotate-[4deg]">
-                        <img class="w-14 h-14 drop-shadow-lg animate-[float_2.4s_ease-in-out_infinite] opacity-25" src="./images/pricing-icon-02.svg" width="80" height="80" alt="Pricing icon 02" />
+                        <img class="w-14 h-14 drop-shadow-lg animate-[float_2.4s_ease-in-out_infinite] opacity-25" src="/public/assets/images/pricing-icon-02.svg" width="80" height="80" alt="Pricing icon 02" />
                     </div>
                     <div class="-rotate-[4deg]">
-                        <img class="w-16 h-16 drop-shadow-lg animate-[float_2.2s_ease-in-out_infinite] opacity-60" src="./images/pricing-icon-03.svg" width="80" height="80" alt="Pricing icon 03" />
+                        <img class="w-16 h-16 drop-shadow-lg animate-[float_2.2s_ease-in-out_infinite] opacity-60" src="/public/assets/images/pricing-icon-03.svg" width="80" height="80" alt="Pricing icon 03" />
                     </div>
-                    <img class="drop-shadow-lg animate-float" src="./images/pricing-icon-04.svg" width="80" height="80" alt="Pricing icon 04" />
+                    <img class="drop-shadow-lg animate-float" src="/public/assets/images/pricing-icon-04.svg" width="80" height="80" alt="Pricing icon 04" />
                     <div class="rotate-[4deg]">
-                        <img class="w-16 h-16 drop-shadow-lg animate-[float_2.2s_ease-in-out_infinite] opacity-60" src="./images/pricing-icon-05.svg" width="80" height="80" alt="Pricing icon 05" />
+                        <img class="w-16 h-16 drop-shadow-lg animate-[float_2.2s_ease-in-out_infinite] opacity-60" src="/public/assets/images/pricing-icon-05.svg" width="80" height="80" alt="Pricing icon 05" />
                     </div>
                     <div class="-rotate-[4deg]">
-                        <img class="w-14 h-14 drop-shadow-lg animate-[float_2.4s_ease-in-out_infinite] opacity-25" src="./images/pricing-icon-06.svg" width="80" height="80" alt="Pricing icon 06" />
+                        <img class="w-14 h-14 drop-shadow-lg animate-[float_2.4s_ease-in-out_infinite] opacity-25" src="/public/assets/images/pricing-icon-06.svg" width="80" height="80" alt="Pricing icon 06" />
                     </div>
                     <div class="rotate-[4deg]">
-                        <img class="w-11 h-11 drop-shadow-lg animate-[float_2.6ås_ease-in-out_infinite] opacity-10" src="./images/pricing-icon-07.svg" width="80" height="80" alt="Pricing icon 07" />
+                        <img class="w-11 h-11 drop-shadow-lg animate-[float_2.6ås_ease-in-out_infinite] opacity-10" src="/public/assets/images/pricing-icon-07.svg" width="80" height="80" alt="Pricing icon 07" />
                     </div>
                 </div>
             </div>
@@ -250,7 +181,7 @@
        <div class="space-y-2">
         
               <!-- image -->                              
-              <img class="absolute bottom-0 left-1/2 -translate-x-1/2 mx-auto max-w-none md:relative md:left-0 md:translate-x-0" src="./images/feature-image-02.png" width="420" height="352" alt="Feature 01">
+              <img class="absolute bottom-0 left-1/2 -translate-x-1/2 mx-auto max-w-none md:relative md:left-0 md:translate-x-0" src="/public/assets/images/feature-image-02.png" width="420" height="352" alt="Feature 01">
             </div>
             
             <div class="relative w-full h-64 md:h-auto overflow-hidden">
@@ -288,7 +219,7 @@
                             <div class="relative p-5 before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-10 before:rounded-xl">
                                 <div class="flex items-center justify-between space-x-2 mb-4">
                                     <div class="flex items-center space-x-4">
-                                        <img class="shrink-0 rounded-full" src="./images/client-01.svg" width="44" height="44" alt="Customer 01" />
+                                        <img class="shrink-0 rounded-full" src="/public/assets/images/client-01.svg" width="44" height="44" alt="Customer 01" />
                                         <div class="grow truncate">
                                             <div class="font-bold text-slate-100 truncate">ACMEWERX LABS</div>
                                             <a class="text-sm text-slate-500 hover:text-slate-300 font-medium truncate transition-colors" href="#0">@TheDirector</a>
@@ -304,7 +235,7 @@
                             <div class="relative p-5 before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-10 before:rounded-xl">
                                 <div class="flex items-center justify-between space-x-2 mb-4">
                                     <div class="flex items-center space-x-4">
-                                        <img class="shrink-0 rounded-full" src="./images/client-09.svg" width="44" height="44" alt="Customer 02" />
+                                        <img class="shrink-0 rounded-full" src="/public/assets/images/client-09.svg" width="44" height="44" alt="Customer 02" />
                                         <div class="grow truncate">
                                             <div class="font-bold text-slate-100 truncate">DoD</div>
                                             <a class="text-sm text-slate-500 hover:text-slate-300 font-medium truncate transition-colors" href="#0">@ProgramManager</a>
@@ -320,7 +251,7 @@
                             <div class="relative p-5 before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-10 before:rounded-xl">
                                 <div class="flex items-center justify-between space-x-2 mb-4">
                                     <div class="flex items-center space-x-4">
-                                        <img class="shrink-0 rounded-full" src="./images/client-03.svg" width="44" height="44" alt="Customer 03" />
+                                        <img class="shrink-0 rounded-full" src="/public/assets/images/client-03.svg" width="44" height="44" alt="Customer 03" />
                                         <div class="grow truncate">
                                             <div class="font-bold text-slate-100 truncate">Bravura</div>
                                             <a class="text-sm text-slate-500 hover:text-slate-300 font-medium truncate transition-colors" href="#0">@cadams</a>
@@ -336,7 +267,7 @@
                             <div class="relative p-5 before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-10 before:rounded-xl">
                                 <div class="flex items-center justify-between space-x-2 mb-4">
                                     <div class="flex items-center space-x-4">
-                                        <img class="shrink-0 rounded-full" src="./images/client-08.svg" width="44" height="44" alt="Customer 04" />
+                                        <img class="shrink-0 rounded-full" src="/public/assets/images/client-08.svg" width="44" height="44" alt="Customer 04" />
                                         <div class="grow truncate">
                                             <div class="font-bold text-slate-100 truncate">DISA</div>
                                             <a class="text-sm text-slate-500 hover:text-slate-300 font-medium truncate transition-colors" href="#0">@PMO</a>
@@ -352,7 +283,7 @@
                             <div class="relative p-5 before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-10 before:rounded-xl">
                                 <div class="flex items-center justify-between space-x-2 mb-4">
                                     <div class="flex items-center space-x-4">
-                                        <img class="shrink-0 rounded-full" src="./images/client-06.svg" width="44" height="44" alt="Customer 05" />
+                                        <img class="shrink-0 rounded-full" src="/public/assets/images/client-06.svg" width="44" height="44" alt="Customer 05" />
                                         <div class="grow truncate">
                                             <div class="font-bold text-slate-100 truncate">Air Force</div>
                                             <a class="text-sm text-slate-500 hover:text-slate-300 font-medium truncate transition-colors" href="#0">@ProductEngineer</a>
@@ -368,7 +299,7 @@
                             <div class="relative p-5 before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-10 before:rounded-xl">
                                 <div class="flex items-center justify-between space-x-2 mb-4">
                                     <div class="flex items-center space-x-4">
-                                        <img class="shrink-0 rounded-full" src="./images/client-05.svg" width="44" height="44" alt="Customer 06" />
+                                        <img class="shrink-0 rounded-full" src="/public/assets/images/client-05.svg" width="44" height="44" alt="Customer 06" />
                                         <div class="grow truncate">
                                             <div class="font-bold text-slate-100 truncate">The Velar Codex</div>
                                             <a class="text-sm text-slate-500 hover:text-slate-300 font-medium truncate transition-colors" href="#0">@CMO</a>
@@ -384,7 +315,7 @@
                             <div class="relative p-5 before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-10 before:rounded-xl">
                                 <div class="flex items-center justify-between space-x-2 mb-4">
                                     <div class="flex items-center space-x-4">
-                                        <img class="shrink-0 rounded-full" src="./images/client-07.svg" width="44" height="44" alt="Customer 07" />
+                                        <img class="shrink-0 rounded-full" src="/public/assets/images/client-07.svg" width="44" height="44" alt="Customer 07" />
                                         <div class="grow truncate">
                                             <div class="font-bold text-slate-100 truncate">US Army</div>
                                             <a class="text-sm text-slate-500 hover:text-slate-300 font-medium truncate transition-colors" href="#0">@ProjectLead</a>
@@ -400,7 +331,7 @@
                             <div class="relative p-5 before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-10 before:rounded-xl">
                                 <div class="flex items-center justify-between space-x-2 mb-4">
                                     <div class="flex items-center space-x-4">
-                                        <img class="shrink-0 rounded-full" src="./images/client-04.svg" width="44" height="44" alt="Customer 08" />
+                                        <img class="shrink-0 rounded-full" src="/public/assets/images/client-04.svg" width="44" height="44" alt="Customer 08" />
                                         <div class="grow truncate">
                                             <div class="font-bold text-slate-100 truncate">Kove</div>
                                             <a class="text-sm text-slate-500 hover:text-slate-300 font-medium truncate transition-colors" href="#0">@JO</a>
@@ -416,7 +347,7 @@
                             <div class="relative p-5 before:absolute before:inset-0 before:-z-10 before:border before:border-slate-300 before:bg-slate-700 before:opacity-10 before:rounded-xl">
                                 <div class="flex items-center justify-between space-x-2 mb-4">
                                     <div class="flex items-center space-x-4">
-                                        <img class="shrink-0 rounded-full" src="./images/client-02.svg" width="44" height="44" alt="Customer 09" />
+                                        <img class="shrink-0 rounded-full" src="/public/assets/images/client-02.svg" width="44" height="44" alt="Customer 09" />
                                         <div class="grow truncate">
                                             <div class="font-bold text-slate-100 truncate">The Bellwether Group</div>
                                             <a class="text-sm text-slate-500 hover:text-slate-300 font-medium truncate transition-colors" href="#0">@shanafox</a>
@@ -470,150 +401,4 @@
                     </div>
                 </div>
 </section>
-
-        </main>
-
-        <!-- Site footer -->
-        <footer>
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        
-                <!-- Blocks -->
-                <div class="grid sm:grid-cols-12 gap-8 py-8 md:py-12">
-        
-                    <!-- 1st block -->
-                    <div class="sm:col-span-12 lg:col-span-4 order-1 lg:order-none">
-                        <div class="h-full flex flex-col sm:flex-row lg:flex-col justify-between">
-                            <div class="mb-4 sm:mb-0">
-                                <div class="mb-4">
-                                    <!-- Logo -->
-                                    <a class="inline-flex" href="index.html" aria-label="ACMEWERX">
-                                        <img src="./images/logo.svg" width="180" height="97" alt="Stellar">
-                                    </a>
-                                </div>
-                                <div class="text-sm text-slate-300">&copy; ACMEWERX <span class="text-slate-500">-</span> All rights reserved.
-                                    <p>D-U-N-S® Number: 114669392</p></div>
-                            </div>
-                            <!-- Social links -->
-                            <ul class="flex">
-                                <li>
-                                    <a class="flex justify-center items-center text-purple-500 hover:text-purple-400 transition duration-150 ease-in-out" target="_blank" rel="noopener noreferrer" href="https://x.com/ACMEWERX" aria-label="Twitter">
-                                        <svg class="w-8 h-8 fill-current" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="m13.063 9 3.495 4.475L20.601 9h2.454l-5.359 5.931L24 23h-4.938l-3.866-4.893L10.771 23H8.316l5.735-6.342L8 9h5.063Zm-.74 1.347h-1.457l8.875 11.232h1.36l-8.778-11.232Z" />
-                                        </svg>
-                                    </a>
-                                </li>
-                                <li class="ml-2">
-                                    <a class="flex justify-center items-center text-purple-500 hover:text-purple-400 transition duration-150 ease-in-out" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/company/acmewerx/" aria-label="LinkedIn">
-                                        <svg class="w-8 h-8 fill-current" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                                            <path class="w-8 h-8 fill-current" d="M24 8.977v14.046c0 .529-.43.977-.96.977H8.96c-.53 0-.96-.448-.96-.977V8.977c0-.529.43-.977.96-.977h14.08c.53 0 .96.448.96.977zM11.52 21.063V12.97h-2.95v8.093h2.95zm-1.478-9.2c1.03 0 1.67-.682 1.67-1.54-.019-.872-.64-1.538-1.648-1.538S8.39 9.451 8.39 10.323c0 .858.644 1.54 1.634 1.54h.02zm11.958 9.2v-4.64c0-2.725-1.456-3.994-3.397-3.994-1.567 0-2.267.862-2.659 1.469v-1.26h-2.95c.039.83 0 8.093 0 8.093h2.95v-4.518c0-.265.02-.53.1-.72.216-.53.71-1.077 1.536-1.077 1.085 0 1.517.827 1.517 2.04v4.275h2.95z"/>
-                                        </svg>
-                                    </a>
-                                </li>
-                               
-                            </ul>
-                        </div>
-                    </div>
-        
-                    <!-- 2nd block -->
-                    <div class="sm:col-span-6 md:col-span-3 lg:col-span-2">
-                        <h6 class="text-sm text-slate-50 font-medium mb-2">Products</h6>
-                        <ul class="text-sm space-y-2">
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="acmewerx-labs.html">Zero-Trust</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="acmewerx-labs.html">AI-READY</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="acmewerx-labs.html">Programmable COTS</a>
-                            </li>
-
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="services.html#methods">Our method</a>
-                            </li>
-                        </ul>
-                    </div>
-        
-                    <!-- 3rd block -->
-                    <div class="sm:col-span-6 md:col-span-3 lg:col-span-2">
-                        <h6 class="text-sm text-slate-50 font-medium mb-2">Company</h6>
-                        <ul class="text-sm space-y-2">
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="about.html">About us</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="services.html">Our Services</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="acmewerx-labs.html">ACMEWERX LABS</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="about.html#open-positions">Careers</a>
-                            </li>
-                           <!-- <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="unster.html">UNSTERWERX</a>
-                            </li> -->
-                        </ul>
-                    </div>
-        
-                    <!-- 4th block -->
-                    <div class="sm:col-span-6 md:col-span-3 lg:col-span-3">
-                        <div class="relative w-full h-64 md:h-auto overflow-hidden">       
-                                    <img class="absolute bottom-0 left-1/2 -translate-x-1/2 mx-auto max-w-none md:relative md:left-0 md:translate-x-0" src="./images/feature-image-01.jpeg" width="290" height="230" alt="Feature 01">
-                                </div>
-                <!--    <div class="sm:col-span-6 md:col-span-3 lg:col-span-2">
-                        <h6 class="text-sm text-slate-50 font-medium mb-2">Resources</h6>
-                        <ul class="text-sm space-y-2">
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Client Login</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Partner Community</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Report a vulnerability</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Changelog</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Brand Kit</a>
-                            </li>
-                        </ul> -->
-                    </div>
-        
-                    <!-- 5th block -->
-                 <!--   <div class="sm:col-span-6 md:col-span-3 lg:col-span-2">
-                        <h6 class="text-sm text-slate-50 font-medium mb-2">Legals</h6>
-                        <ul class="text-sm space-y-2">
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Refund policy</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Terms of service</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Terms & Conditions</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Privacy policy</a>
-                            </li>
-                            
-                        </ul>
-                    </div>
-        
-                </div>-->
-        
-            </div>
-</footer>
-
-    </div>
-
-    <script src="./js/vendors/alpinejs.min.js" defer></script>
-    <script src="./js/vendors/aos.js"></script>
-    <script src="./js/vendors/swiper-bundle.min.js"></script>
-    <script src="./js/main.js"></script>
-
-</body>
-
-</html>
+</div>
