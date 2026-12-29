@@ -1,0 +1,1113 @@
+/*
+ * ACMEWERX site base
+ * Layout and components only. Every color and font comes from the theme file,
+ * so a theme can be swapped without touching this file.
+ */
+
+/* == 1) Reset / Base ================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 7.5rem;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Headings */
+h1,
+h2,
+h3 {
+  margin: 0 0 1rem;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+h1,
+h2 {
+  background: var(--gradient-heading);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 6.5vw, 4.5rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-heading);
+}
+
+/* == 2) Design Tokens =============================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 3) Page Shell ================================================== */
+
+.o-container {
+  position: relative;
+  width: 100%;
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.o-container.o-container--narrow {
+  max-width: 780px;
+}
+
+/* == 4) Header ====================================================== */
+
+/* Header */
+.c-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--color-header-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.c-header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 7rem;
+}
+
+.c-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/*
+ * logo.svg is a 4096 x 1892 canvas with the wordmark in its center
+ * (x 755-3356, y 626-1277). The link frames only the wordmark, and the
+ * image is offset inside it, so the artwork file itself is unchanged.
+ */
+.c-header__logo-link {
+  display: block;
+  position: relative;
+  width: 18rem;
+  height: 4.5rem;
+  overflow: hidden;
+}
+
+.c-header__logo {
+  position: absolute;
+  left: -5.22rem;
+  top: -4.33rem;
+  width: 28.35rem;
+  height: 13.09rem;
+  max-width: none;
+}
+
+/* Header menu: desktop only. Phones and tablets use the bottom menu instead. */
+.c-header__nav {
+  display: flex;
+  gap: 2rem;
+}
+
+.c-header__nav a {
+  font-size: 0.9375rem;
+  text-decoration: none;
+  color: var(--color-text-soft);
+  border-bottom: 2px solid transparent;
+  padding: 0.35rem 0;
+}
+
+.c-header__nav a:hover,
+.c-header__nav a:focus-visible {
+  color: var(--color-text);
+}
+
+.c-header__nav a[aria-current="page"] {
+  color: var(--color-accent-light);
+  border-bottom-color: var(--color-accent);
+}
+
+/* == 5) Main Band =================================================== */
+
+/* Page title on every page but Home (the Join the Team pattern): an h1 at section-heading size. */
+.o-section__title {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+/* A page-title section runs straight into the page's first section,
+   with the same 4rem gap Join the Team has above its photos. */
+.o-section--page-head {
+  padding-bottom: 0;
+}
+
+.o-section--page-head + .o-section {
+  padding-top: 4rem;
+}
+
+/* Body text that follows the page title in the same section. */
+.o-section__body {
+  margin-top: 3.5rem;
+}
+
+/* Join the List / Set an Appointment pair under a hero. */
+.o-section__ctas {
+  margin-top: 3rem;
+}
+
+/* Sections */
+.o-section {
+  position: relative;
+  padding: 7rem 0;
+}
+
+/* glow-top.svg spreads purple light down from the top of a section. */
+.o-section--glow {
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+.o-section__glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: -1;
+  width: 1404px;
+  max-width: none;
+  transform: translateX(-50%);
+  pointer-events: none;
+  /* Fades the glow in from the section's top edge instead of a hard line. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, var(--mask-solid) 22%);
+  mask-image: linear-gradient(to bottom, transparent, var(--mask-solid) 22%);
+}
+
+.o-section__intro {
+  max-width: 42rem;
+  color: var(--color-text-soft);
+}
+
+/* Under a page title the strip runs straight into the next section. */
+.o-section--page-head .c-photo-strip {
+  margin-bottom: 0;
+}
+
+/* Call to action */
+.o-section--cta {
+  text-align: center;
+}
+
+/* == 6) Sidebar ===================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 7) Content ===================================================== */
+
+/* Photo strip: black-and-white photos two across (Join the Team pattern) */
+.c-photo-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 4rem 0;
+  padding: 0 1rem;
+}
+
+.c-photo-strip img {
+  width: 100%;
+  height: 14rem;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  filter: grayscale(1);
+  opacity: 0.85;
+}
+
+.c-framework-path {
+  text-align: center;
+}
+
+.c-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 1.25rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-accent-light);
+  background: var(--color-bg-deep);
+  border: 1px solid var(--color-accent);
+  box-shadow: 0 0 20px var(--color-accent-glow);
+}
+
+.c-sources {
+  margin-top: 3rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.c-terms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.c-terms__item {
+  padding: 1.5rem 2rem;
+}
+
+.c-terms__item p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.c-terms__item strong {
+  color: var(--color-text);
+}
+
+/* Not Consultants. Operators. */
+.c-operator {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 3rem;
+  align-items: center;
+  padding: 3.5rem;
+  border-radius: 1.75rem;
+  background: var(--gradient-operator), var(--color-panel-solid);
+  border: 1px solid var(--color-panel-edge);
+}
+
+.c-operator__text p {
+  color: var(--color-text-muted);
+}
+
+.c-operator__text strong {
+  color: var(--color-text);
+}
+
+.c-operator__text .c-operator__lead {
+  font-size: 1.1875rem;
+  color: var(--color-text-soft);
+}
+
+.c-operator__points {
+  display: grid;
+  gap: 1.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.c-operator__points li {
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--color-accent);
+  color: var(--color-text-muted);
+}
+
+.c-operator__image img {
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  box-shadow: 0 30px 60px var(--color-shadow), 0 0 60px var(--color-accent-haze);
+}
+
+/* Clients and partners: a continuously scrolling logo row. */
+.c-logo-slider {
+  display: flex;
+  overflow: hidden;
+  margin: 2.5rem 0 3rem;
+  mask-image: linear-gradient(to right, transparent 0, var(--mask-solid) 8rem, var(--mask-solid) calc(100% - 8rem), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, var(--mask-solid) 8rem, var(--mask-solid) calc(100% - 8rem), transparent 100%);
+}
+
+.c-logo-slider__track {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.c-logo-slider__track li {
+  margin: 0 2.5rem;
+}
+
+/* Logos sit at one readable height; width follows each logo's shape. */
+.c-logo-slider__track img {
+  display: block;
+  width: auto;
+  height: 2.75rem;
+  max-width: none;
+}
+
+/* Client testimonials: a continuous row, like the logo row. Both copies of the
+   track sit side by side; site-motion.css slides them right by their own width. */
+.c-quotes {
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0, var(--mask-solid) 4rem, var(--mask-solid) calc(100% - 4rem), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, var(--mask-solid) 4rem, var(--mask-solid) calc(100% - 4rem), transparent 100%);
+}
+
+.c-quotes__track {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  gap: 1.5rem;
+  padding: 0 1.5rem 0.25rem 0;
+}
+
+.c-quotes__track > .c-quote-card {
+  flex: none;
+  width: min(23rem, calc(100vw - 3rem));
+}
+
+/* Icons */
+/*
+ * One icon component for the whole site. Each glyph is an SVG file in
+ * images/icons, used as a mask so it takes the theme's accent color.
+ */
+.c-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-panel-edge);
+  background: var(--color-bg-deep);
+  box-shadow: 0 0 18px var(--color-accent-glow);
+}
+
+.c-icon::before {
+  content: "";
+  width: 1.4rem;
+  height: 1.4rem;
+  background: var(--color-accent-light);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+/* Large, centered: opens a section on the Services page. */
+.c-icon--lg {
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1.25rem;
+  border-radius: 1rem;
+}
+
+.c-icon--lg::before {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* Small, inline: sits beside a heading. */
+.c-icon--sm {
+  display: inline-grid;
+  width: 2rem;
+  height: 2rem;
+  margin: 0 0.65rem 0 0;
+  border-radius: 0.6rem;
+  vertical-align: middle;
+  box-shadow: none;
+}
+
+.c-icon--sm::before {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* Beside text in a row: the term cards. */
+.c-icon--side {
+  flex: none;
+  margin: 0;
+}
+
+.c-icon--wealth { --icon: url("../images/icons/wealth.svg");
+}
+
+.c-icon--risk { --icon: url("../images/icons/risk.svg");
+}
+
+.c-icon--capital { --icon: url("../images/icons/capital.svg");
+}
+
+.c-icon--advisory { --icon: url("../images/icons/advisory.svg");
+}
+
+.c-icon--collect { --icon: url("../images/icons/collect.svg");
+}
+
+.c-icon--deliver { --icon: url("../images/icons/deliver.svg");
+}
+
+.c-icon--share { --icon: url("../images/icons/share.svg");
+}
+
+.c-icon--no-sale { --icon: url("../images/icons/no-sale.svg");
+}
+
+.c-icon--statement { --icon: url("../images/icons/statement.svg");
+}
+
+.c-icon--strategy { --icon: url("../images/icons/strategy.svg");
+}
+
+.c-icon--venture { --icon: url("../images/icons/venture.svg");
+}
+
+.c-icon--acquisition { --icon: url("../images/icons/acquisition.svg");
+}
+
+.c-icon--readiness { --icon: url("../images/icons/readiness.svg");
+}
+
+.c-icon--outreach { --icon: url("../images/icons/outreach.svg");
+}
+
+.c-icon--pricing { --icon: url("../images/icons/pricing.svg");
+}
+
+.c-icon--fixed-fee { --icon: url("../images/icons/fixed-fee.svg");
+}
+
+.c-icon--agency { --icon: url("../images/icons/agency.svg");
+}
+
+/* Term cards on the home page: icon to the left of the text. */
+.c-terms__item {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+/* == 8) Hero ======================================================== */
+
+/* Hero: Speed of Mission */
+.c-hero {
+  position: relative;
+  margin-top: -7rem;                 /* runs up behind the translucent header */
+  padding: 13rem 0 9rem;
+  text-align: center;
+}
+
+/*
+ * The hero art is the current site's treatment: particles over
+ * glow-bottom.svg, clipped by a panel with rounded bottom corners.
+ */
+.c-hero__art {
+  position: absolute;
+  inset: 0 1.5rem;
+  z-index: -1;
+  border-radius: 0 0 3rem 3rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.c-hero__art canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.c-hero__glow {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 2146px;
+  max-width: none;
+  transform: translateX(-50%);
+}
+
+.c-hero__content {
+  max-width: 60rem;
+}
+
+/* == 9) Buttons ===================================================== */
+
+/* Buttons */
+.c-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 150ms ease-in-out, transform 150ms ease-in-out;
+}
+
+.c-button .u-arrow {
+  color: var(--color-accent);
+  transition: transform 150ms ease-in-out;
+}
+
+.c-button:hover .u-arrow,
+.c-button:focus-visible .u-arrow {
+  transform: translateX(2px);
+}
+
+.c-button--primary {
+  background: linear-gradient(to right, var(--color-button-sheen), var(--color-button-bg), var(--color-button-sheen));
+  color: var(--color-button-text);
+}
+
+.c-button--primary:hover,
+.c-button--primary:focus-visible {
+  background: var(--color-button-bg);
+}
+
+.c-button--secondary {
+  background: var(--color-button-secondary-bg);
+  color: var(--color-button-secondary-text);
+  border: 1px solid var(--color-panel-edge);
+}
+
+.c-button--secondary:hover,
+.c-button--secondary:focus-visible {
+  border-color: var(--color-accent);
+}
+
+.c-button--help {
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  font-weight: 700;
+  background: var(--color-button-secondary-bg);
+  color: var(--color-accent-light);
+  border: 1px solid var(--color-accent);
+  box-shadow: 0 0 18px var(--color-accent-glow);
+}
+
+.c-button--large {
+  padding: 0.85rem 1.75rem;
+  font-size: 1.0625rem;
+}
+
+.o-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Text link to the Services page under the home Services cards. */
+.c-text-link {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.c-text-link:hover {
+  text-decoration: underline;
+}
+
+/* == 10) Cards, Alerts, Tables ======================================= */
+
+/* Panels: the shared card surface */
+/*
+ * A translucent slate surface with a purple-lit top edge.
+ * The edge is a gradient border drawn with two backgrounds.
+ */
+.c-panel {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 1.25rem;
+  background:
+    linear-gradient(var(--color-panel-solid), var(--color-panel-solid)) padding-box,
+    var(--gradient-panel-edge) border-box;
+  overflow: hidden;
+}
+
+.c-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-panel-glow);
+  pointer-events: none;
+}
+
+.c-panel > * {
+  position: relative;
+}
+
+/* The Operating Framework */
+.o-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 3.5rem 0 6rem;
+}
+
+.c-stat-card {
+  padding: 2rem;
+}
+
+/* Ring chart: the card's lead figure as a filled ring. The fill length comes
+   from the circle's stroke-dasharray attribute (pathLength 100 = percent). */
+.c-stat-ring {
+  position: relative;
+  width: 6.5rem;
+  height: 6.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.c-stat-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.c-stat-ring circle {
+  fill: none;
+  stroke-width: 9;
+}
+
+.c-stat-ring__track {
+  stroke: var(--color-panel-edge);
+}
+
+.c-stat-ring__fill {
+  stroke: var(--color-accent);
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px var(--color-accent-glow));
+}
+
+.c-stat-ring__value {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.c-stat-card p {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.75;
+}
+
+.c-stat-card strong {
+  font-size: 1.45rem;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Services */
+.o-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+
+.c-service-card {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+}
+
+.c-service-card p {
+  color: var(--color-text-muted);
+}
+
+.c-service-card .c-service-card__note {
+  margin: auto 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-panel-edge);
+  font-size: 0.9375rem;
+  color: var(--color-accent-light);
+}
+
+.c-quote-card__line {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.c-quote-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+  padding: 1.5rem;
+}
+
+.c-quote-card__who {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+/* The client's logo at a readable size beside the name. */
+.c-quote-card__who img {
+  flex: none;
+  width: auto;
+  height: 2.25rem;
+  max-width: 6.5rem;
+  object-fit: contain;
+}
+
+.c-quote-card__who strong {
+  display: block;
+}
+
+.c-quote-card__handle {
+  display: block;
+  font-size: 0.875rem;
+}
+
+.c-quote-card blockquote {
+  margin: 0;
+}
+
+.c-quote-card blockquote p {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.c-quote-card blockquote p + p {
+  margin-top: 0.75rem;
+}
+
+/* == 11) Tabs ======================================================== */
+
+/* Bottom icon menu: phones and tablets (Grand House pattern) */
+/* Hidden on desktop. */
+.c-tab-bar {
+  display: none;
+}
+
+/* == 12) Documentation Content ======================================= */
+
+/* Nothing in this file for this section. */
+
+/* == 13) Footer ====================================================== */
+
+/* Contact */
+.c-footer__contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+  padding: 2.5rem;
+  font-style: normal;
+  color: var(--color-text-muted);
+}
+
+.c-footer__contact-grid .c-footer__label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.c-footer__contact-grid a {
+  color: var(--color-accent-light);
+  text-decoration: none;
+}
+
+/* Footer */
+/* One centered column: contact, A logo, tagline, copyright. */
+.c-footer {
+  padding: 5rem 0 4rem;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.c-footer__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.c-footer__contact {
+  width: 100%;
+  margin-bottom: 4rem;
+}
+
+.c-footer__contact .c-footer__contact-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem 2.25rem;
+  padding: 2.25rem 1.5rem;
+  text-align: center;
+}
+
+.c-footer__logo {
+  width: 7rem;
+  height: auto;
+  margin-bottom: 1.25rem;
+  transform: translateX(0.36rem);    /* the logo canvas carries extra space on its right */
+}
+
+.c-footer__tagline {
+  margin: 0 0 0.5rem;
+  color: var(--color-text-soft);
+}
+
+.c-footer__copyright {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+/* Legal links under the copyright line. */
+.c-footer__legal {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.c-footer__legal a {
+  color: var(--color-text-muted);
+}
+
+.c-footer__legal a:hover,
+.c-footer__legal a[aria-current="page"] {
+  color: var(--color-text);
+}
+
+/* == 14) Utilities =================================================== */
+
+.u-centered {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+h2.u-centered {
+  max-width: 52rem;
+}
+
+.u-eyebrow {
+  display: inline-block;
+  margin: 0 0 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.u-centered-block {
+  display: block;
+  text-align: center;
+}
+
+.u-lead {
+  max-width: 44rem;
+  margin: 0 auto 2.25rem;
+  font-size: 1.25rem;
+  color: var(--color-text-soft);
+}
+
+/* == 15) Responsive Tweaks =========================================== */
+
+/* Medium and small screens */
+@media (max-width: 960px) {
+  .o-stat-grid,
+  .o-card-grid,
+  .c-terms,
+  .c-operator {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+  .c-operator {
+      padding: 2rem;
+    }
+}
+
+@media (max-width: 640px) {
+  .o-container {
+      padding: 0 1rem;
+    }
+
+  .c-header__actions {
+      gap: 0.35rem;
+    }
+
+  .c-header__actions .c-button {
+      padding: 0.4rem 0.6rem;
+      font-size: 0.75rem;
+    }
+
+  .c-header__actions .c-button--help {
+      width: 1.9rem;
+      height: 1.9rem;
+      padding: 0;
+    }
+
+  .c-header__bar {
+      height: 4.75rem;
+    }
+
+  .c-header__logo-link {
+      width: 9rem;
+      height: 2.25rem;
+    }
+
+  .c-header__logo {
+      left: -2.61rem;
+      top: -2.17rem;
+      width: 14.17rem;
+      height: 6.55rem;
+    }
+
+  .c-hero {
+      margin-top: -4.75rem;
+      padding: 7rem 0 4rem;
+    }
+
+  /* Phones: the hero and its buttons fit on the first screen, above the bottom menu. */
+
+  .c-hero h1 {
+      font-size: 2.25rem;
+    }
+
+  .c-hero .u-eyebrow {
+      margin-bottom: 0.75rem;
+    }
+
+  .c-hero .u-lead {
+      margin-bottom: 1.5rem;
+      font-size: 1.0625rem;
+    }
+
+  .c-hero .o-button-group {
+      margin-top: 0;
+      gap: 0.75rem;
+    }
+
+  /* Set an Appointment comes first on phones. */
+
+  .c-hero .c-button--primary {
+      order: -1;
+    }
+
+  .c-hero__art {
+      inset: 0;
+      border-radius: 0 0 2rem 2rem;
+    }
+
+  .o-section {
+      padding: 4.5rem 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+      transition: none !important;
+    }
+}
+
+@media (max-width: 640px) {
+  .c-logo-slider__track li {
+      margin: 0 1.5rem;
+    }
+
+  .c-logo-slider__track img {
+      height: 2.25rem;
+    }
+}
+
+@media (max-width: 1024px) {
+  .c-header__nav {
+      display: none;
+    }
+
+  .c-tab-bar {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 20;
+      padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+      background: var(--color-panel-solid);
+      border-top: 1px solid var(--color-accent);
+    }
+
+  .c-tab-bar a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 56px;
+      padding: 6px 2px;
+      font-size: 0.6875rem;
+      line-height: 1.2;
+      text-align: center;
+      text-decoration: none;
+      color: var(--color-text-muted);
+      border-top: 2px solid transparent;
+    }
+
+  .c-tab-bar a svg {
+      width: 22px;
+      height: 22px;
+    }
+
+  .c-tab-bar a[aria-current="page"] {
+      color: var(--color-accent-light);
+      border-top-color: var(--color-accent);
+    }
+
+  /* Room at the bottom of every page so the menu never covers content. */
+
+  body {
+      padding-bottom: calc(68px + env(safe-area-inset-bottom));
+    }
+}

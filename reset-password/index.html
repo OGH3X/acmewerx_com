@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <title>ACMEWERX | Reset Password</title>
+    <meta name="description" content="Reset your ACMEWERX client portal password.">
+    <meta name="robots" content="noindex">
+    <!-- Base layout and components. Colors and fonts come from the theme file. -->
+    <link rel="stylesheet" href="../public/assets/styles/site-base.css?v=1.2.13">
+    <!-- Theme file. Swap this file to change the theme; base layout is unaffected. -->
+    <link rel="stylesheet" href="../public/assets/styles/site-theme-dark.css?v=1.2.13">
+    <!-- Motion: the site-wide particle sky, reveal and parallax. -->
+    <link rel="stylesheet" href="../public/assets/styles/site-motion.css?v=1.2.13">
+    <link rel="stylesheet" href="../public/assets/styles/site-account.css?v=1.2.13">
+  </head>
+  <body class="c-auth">
+
+    <!-- 1. Header and the phone and tablet menu, built from src/data/site-config.js. -->
+    <script src="../src/core/types.js?v=1.2.13"></script>
+    <script src="../src/data/site-config.js"></script>
+    <script src="../src/data/cache-policy.js?v=1.2.13"></script>
+    <script src="../src/core/layout/layout-core.js?v=1.2.13"></script>
+    <script src="../src/core/layout/renderHeader.js?v=1.2.13"></script>
+
+    <main class="c-auth__main">
+      <img class="o-section__glow" data-parallax="0.2" src="../public/assets/images/glow-top.svg" alt="" aria-hidden="true">
+
+      <section data-reveal class="c-auth__card c-panel" aria-labelledby="reset-title">
+        <img src="../public/assets/images/acmewerx-logo-v6-color-on-dark.svg" alt="" class="c-auth__mark" width="390" height="410">
+        <h1 id="reset-title">Reset Password</h1>
+        <p class="c-auth__intro">Enter your email and we'll send you a link to reset your password.</p>
+
+        <form class="c-form" id="reset-form" method="post" novalidate>
+          <label for="reset-email">Email</label>
+          <input id="reset-email" name="email" type="email" autocomplete="email" required>
+
+          <button class="c-button c-button--primary c-button--large c-form__submit" type="submit">Send Reset Link <span class="u-arrow">-&gt;</span></button>
+          <p class="c-form__status" role="status" aria-live="polite" hidden></p>
+        </form>
+
+        <p class="c-auth__switch"><a href="../client-login/index.html">Back to Client Login</a></p>
+      </section>
+
+    </main>
+
+    <!-- Footer, built from src/data/site-config.js. -->
+    <script src="../src/core/layout/renderFooter.js?v=1.2.13"></script>
+
+    <script src="../src/core/motion-core.js?v=1.2.13"></script>
+    <script src="../src/core/form-core.js?v=1.2.13"></script>
+    <script src="../src/utilities/particles.js?v=1.2.13"></script>
+    <script src="../src/utilities/reveal.js?v=1.2.13"></script>
+    <script src="../src/utilities/parallax.js?v=1.2.13"></script>
+    <script src="../src/utilities/reset-password.js?v=1.2.13"></script>
+    <script src="../src/utilities/service-worker.js?v=1.2.13"></script>
+  </body>
+</html>

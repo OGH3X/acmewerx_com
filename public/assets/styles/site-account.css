@@ -1,0 +1,690 @@
+/* ACMEWERX account pages (Client Login, Reset Password, Sign Up) and AI Help. Layout only; colors come from the theme file. */
+
+/* == 1) Reset / Base ================================================ */
+
+/* Nothing in this file for this section. */
+
+/* == 2) Design Tokens =============================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 3) Page Shell ================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 4) Header ====================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 5) Main Band =================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 6) Sidebar ===================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 7) Content ===================================================== */
+
+.c-auth {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.c-auth__main {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1.5rem 6rem;
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+.c-auth__card {
+  width: 100%;
+  max-width: 28rem;
+  padding: 2.75rem 2.5rem 2.25rem;
+  text-align: center;
+  box-shadow: 0 30px 80px var(--color-shadow-strong), 0 0 60px var(--color-accent-haze);
+}
+
+.c-auth__mark {
+  width: 4.5rem;
+  height: auto;
+  margin: 0 auto 1.25rem;
+  transform: translateX(0.23rem);
+}
+
+.c-auth__card h1 {
+  font-size: 2.25rem;
+  margin-bottom: 2rem;
+}
+
+.c-auth__card h1 + .c-auth__intro {
+  margin-top: -1.25rem;
+}
+
+.c-auth__intro {
+  margin: 0 0 2rem;
+  color: var(--color-text-muted);
+}
+
+.c-form {
+  display: grid;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.c-form label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-soft);
+}
+
+.c-form__label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 0.75rem;
+}
+
+.c-form__label-row a {
+  font-size: 0.875rem;
+  color: var(--color-accent-light);
+  text-decoration: none;
+}
+
+.c-form input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--color-text);
+  background: var(--color-bg-deep);
+  border: 1px solid var(--color-panel-edge);
+  border-radius: 0.75rem;
+}
+
+.c-form input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-haze);
+}
+
+.c-form__submit {
+  width: 100%;
+  margin-top: 1.5rem;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.c-auth__switch {
+  margin: 1.75rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.c-auth__switch a {
+  color: var(--color-accent-light);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Sign Up: the select box. */
+.c-form select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--color-text);
+  background: var(--color-bg-deep);
+  border: 1px solid var(--color-panel-edge);
+  border-radius: 0.75rem;
+}
+
+/* AI Help: a chat card in the same shell. */
+.c-auth__card--help {
+  max-width: 44rem;
+  min-height: 36rem;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  text-align: left;
+}
+
+.c-help__head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--color-panel-edge);
+}
+
+.c-help__mark {
+  width: 3rem;
+  height: auto;
+}
+
+.c-help__head h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.c-help__head p {
+  margin: 0.15rem 0 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* X in the AI Help header: closes the window. */
+.c-help__close {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-left: auto;
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-panel-edge);
+  text-decoration: none;
+}
+
+.c-help__close:hover,
+.c-help__close:focus-visible {
+  color: var(--color-accent-light);
+  border-color: var(--color-accent);
+}
+
+.c-help__close svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.c-help__thread {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.c-help__msg {
+  max-width: 80%;
+  padding: 0.85rem 1.1rem;
+  border-radius: 1rem;
+  line-height: 1.5;
+}
+
+.c-help__msg--ai {
+  align-self: flex-start;
+  background: var(--color-bg-deep);
+  border: 1px solid var(--color-panel-edge);
+  border-top-left-radius: 0.25rem;
+  color: var(--color-text-soft);
+}
+
+.c-help__input {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+  padding: 1.25rem 2rem 1.75rem;
+  border-top: 1px solid var(--color-panel-edge);
+}
+
+.c-help__input textarea {
+  flex: 1;
+  resize: none;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--color-text);
+  background: var(--color-bg-deep);
+  border: 1px solid var(--color-panel-edge);
+  border-radius: 0.75rem;
+}
+
+.c-help__input textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+.c-help__send {
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.1rem;
+}
+
+/* Sign Up onboarding: stepper, two-column rows, review list. */
+.c-auth__card--onboard {
+  max-width: 40rem;
+}
+
+.c-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 2.25rem;
+  padding: 0;
+  list-style: none;
+  position: relative;
+}
+
+.c-stepper::before {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  left: 12.5%;
+  right: 12.5%;
+  height: 1px;
+  background: var(--color-panel-edge);
+}
+
+.c-stepper li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.c-stepper__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  background: var(--color-bg-deep);
+  border: 1px solid var(--color-panel-edge);
+}
+
+.c-stepper li.c-stepper__item--current {
+  color: var(--color-text);
+}
+
+.c-stepper li.c-stepper__item--current .c-stepper__dot {
+  color: var(--color-accent-light);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 18px var(--color-accent-glow);
+}
+
+.c-stepper li.c-stepper__item--done .c-stepper__dot {
+  color: var(--color-button-text);
+  background: var(--color-accent-light);
+  border-color: var(--color-accent-light);
+}
+
+.c-onboard {
+  gap: 1.1rem;
+}
+
+.c-form__field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.c-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.c-form__optional {
+  margin-left: 0.35rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.c-form__help {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.c-onboard__actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.c-onboard__actions .c-button {
+  flex: 1;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.c-onboard__actions .c-button--secondary {
+  border: 1px solid var(--color-panel-edge);
+}
+
+.c-onboard__review {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.c-onboard__review div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--color-bg-deep);
+  border: 1px solid var(--color-panel-edge);
+  border-radius: 0.75rem;
+}
+
+.c-onboard__review dt {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.c-onboard__review dd {
+  margin: 0;
+  text-align: right;
+  color: var(--color-text-muted);
+}
+
+.c-form__check {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.c-form__check input {
+  width: auto;
+  margin-top: 0.2rem;
+  accent-color: var(--color-accent);
+}
+
+/* AI Help: data bubbles of the most-asked questions. Size follows how often a question is asked. */
+.c-help__bubbles {
+  padding: 0 2rem 1.75rem;
+}
+
+.c-help__bubbles-label {
+  margin: 0 0 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-text-soft);
+}
+
+.c-help__bubbles-label span {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.c-help__cloud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.c-help__bubble {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  color: var(--color-text);
+  background: var(--color-bg-deep);
+  border: 1px solid var(--color-panel-edge);
+  transition: border-color 150ms ease-in-out;
+}
+
+.c-help__bubble:hover,
+.c-help__bubble:focus-visible {
+  border-color: var(--color-accent);
+}
+
+.c-help__bubble--1 {
+  padding: 0.7rem 1.25rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 22px var(--color-accent-glow);
+}
+
+.c-help__bubble--2 {
+  padding: 0.55rem 1.05rem;
+  font-size: 0.9375rem;
+  background: var(--color-accent-haze);
+  border-color: var(--color-accent-edge);
+}
+
+.c-help__bubble--3 {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8125rem;
+  color: var(--color-text-soft);
+}
+
+.c-form [aria-invalid="true"] {
+  border-color: var(--color-error-line);
+}
+
+.c-form__submit[disabled],
+.c-onboard__actions .c-button[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* Sign Up: one step at a time once the script is running. */
+.c-onboard fieldset {
+  display: grid;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.c-onboard legend {
+  margin-bottom: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.c-onboard.c-onboard--stepped fieldset:not(.c-onboard__step--current) {
+  display: none;
+}
+
+.c-onboard:not(.c-onboard--stepped) .c-onboard__actions [data-step-back],
+.c-onboard:not(.c-onboard--stepped) .c-onboard__actions [data-step-next] {
+  display: none;
+}
+
+.c-onboard.c-onboard--stepped .c-onboard__actions [data-step-submit] {
+  display: none;
+}
+
+.c-onboard.c-onboard--stepped.c-onboard--last .c-onboard__actions [data-step-submit] {
+  display: inline-flex;
+}
+
+.c-onboard.c-onboard--stepped.c-onboard--last .c-onboard__actions [data-step-next],
+.c-onboard.c-onboard--stepped.c-onboard--first .c-onboard__actions [data-step-back] {
+  display: none;
+}
+
+.c-onboard__review dd {
+  word-break: break-word;
+}
+
+/* AI Help: the conversation. */
+.c-help__msg--user {
+  align-self: flex-end;
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-line);
+  border-top-right-radius: 0.25rem;
+  color: var(--color-text);
+}
+
+.c-help__msg {
+  white-space: pre-wrap;
+}
+
+.c-help__msg--ai.c-help__msg--thinking {
+  color: var(--color-text-muted);
+}
+
+.c-help__thread {
+  max-height: 26rem;
+  overflow-y: auto;
+}
+
+.c-help__bubbles[hidden] {
+  display: none;
+}
+
+/* Client Login: show/hide password button inside the field (Concord pattern). */
+.c-form__password {
+  position: relative;
+}
+
+.c-form .c-form__password input {
+  padding-right: 3.25rem;
+}
+
+.c-form__eye {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0.25rem;
+  width: 2.75rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0.5rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.c-form__eye:hover {
+  color: var(--color-accent-light);
+}
+
+.c-form__eye:focus-visible {
+  outline: 2px solid var(--color-accent);
+}
+
+.c-form__eye svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Sign Up: the confirmation that replaces the form once the request is in. */
+.c-onboard__done {
+  display: grid;
+  gap: 1rem;
+  text-align: left;
+}
+
+.c-onboard__done[hidden] {
+  display: none;
+}
+
+.c-form input[readonly] {
+  color: var(--color-text-muted);
+}
+
+.c-onboard[hidden] {
+  display: none;
+}
+
+/* == 8) Hero ======================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 9) Buttons ===================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 10) Cards, Alerts, Tables ======================================= */
+
+/* Working forms: status messages, errors, steps */
+.c-form__status {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.9375rem;
+  text-align: left;
+  border: 1px solid var(--color-panel-edge);
+  background: var(--color-bg-deep);
+  color: var(--color-text-soft);
+}
+
+.c-form__status[data-kind="error"] {
+  border-color: var(--color-error-edge);
+  color: var(--color-error-text);
+}
+
+.c-form__status[data-kind="success"] {
+  border-color: var(--color-success-edge);
+  color: var(--color-success-text);
+}
+
+/* == 11) Tabs ======================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 12) Documentation Content ======================================= */
+
+/* Nothing in this file for this section. */
+
+/* == 13) Footer ====================================================== */
+
+.c-auth__footer {
+  padding: 2rem 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.c-auth__footer p {
+  margin: 0;
+}
+
+/* == 14) Utilities =================================================== */
+
+.u-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* == 15) Responsive Tweaks =========================================== */
+
+@media (max-width: 640px) {
+  .c-form__row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+  .c-auth__card {
+      padding: 2.25rem 1.5rem 1.75rem;
+    }
+
+  .c-auth__card--help .c-help__head,
+  .c-auth__card--help .c-help__thread,
+  .c-auth__card--help .c-help__bubbles,
+  .c-auth__card--help .c-help__input {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+}

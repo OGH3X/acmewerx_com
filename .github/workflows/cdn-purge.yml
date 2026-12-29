@@ -1,0 +1,39 @@
+# FlexNet JSX — Cloudflare cache purge (GitHub Actions; shell and curl, no Node).
+# Cloudflare Pages clears its own cache on every deploy from GitHub. Run this by hand from the
+# Actions tab when a section, a route or the whole site must be cleared outside a deploy.
+# Repository secrets: CLOUDFLARE_ZONE_ID, CLOUDFLARE_API_TOKEN (Zone > Cache Purge permission).
+name: CDN purge
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: global, section or route
+        required: true
+        type: choice
+        options: [global, section, route]
+      target:
+        description: Section or route id (for section and route)
+        required: false
+        default: ''
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    env:
+      ORIGIN: https://acmewerx.com
+    steps:
+      - name: Build purge request
+        run: |
+          case "${{ inputs.scope }}" in
+            global) echo '{"purge_everything":true}' > body.json ;;
+            section|route)
+              [ -n "${{ inputs.target }}" ] || { echo "target is required for ${{ inputs.scope }}"; exit 1; }
+              printf '{"files":["%s/","%s/index.html","%s/src/data/site-config.js"]}' "$ORIGIN" "$ORIGIN" "$ORIGIN" > body.json ;;
+          esac
+          cat body.json
+      - name: Purge Cloudflare cache
+        run: |
+          curl -sS --fail-with-body -X POST \
+            "https://api.cloudflare.com/client/v4/zones/${{ secrets.CLOUDFLARE_ZONE_ID }}/purge_cache" \
+            -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            --data @body.json

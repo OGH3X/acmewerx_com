@@ -1,654 +1,380 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-
-<head>
+<html lang="en">
+  <head>
     <meta charset="utf-8">
-    <title>ACMEWERX | Comprehensive AI Digital Transformation Services |</title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <link href="./css/vendors/aos.css" rel="stylesheet">
-    <link rel="stylesheet" href="./css/vendors/swiper-bundle.min.css" />
-    <link href="./style.css" rel="stylesheet">
-    <link href="./refine.css" rel="stylesheet">
-</head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <title>ACMEWERX | Know the position. Know the risk. Then raise capital.</title>
+    <meta name="description" content="ACMEWERX delivers Wealth Hardening, Risk Management and Capital Readiness, each with its own AI Agency.">
+    <!-- Base layout and components. Colors and fonts come from the theme file. -->
+    <link rel="stylesheet" href="public/assets/styles/site-base.css?v=1.2.13">
+    <!-- Theme file. Swap this file to change the theme; base layout is unaffected. -->
+    <link rel="stylesheet" href="public/assets/styles/site-theme-dark.css?v=1.2.13">
+    <!-- Scroll and motion layout. Colors come from the theme file. -->
+    <link rel="stylesheet" href="public/assets/styles/site-motion.css?v=1.2.13">
+  </head>
+  <body>
 
-<body class="font-inter antialiased bg-slate-900 text-slate-100 tracking-tight">
+    <!-- 1. Header and the phone and tablet menu, built from src/data/site-config.js. -->
+    <script src="src/core/types.js?v=1.2.13"></script>
+    <script src="src/data/site-config.js"></script>
+    <script src="src/data/cache-policy.js?v=1.2.13"></script>
+    <script src="src/core/layout/layout-core.js?v=1.2.13"></script>
+    <script src="src/core/layout/renderHeader.js?v=1.2.13"></script>
 
-    <!-- Page wrapper -->
-    <div class="flex flex-col min-h-screen overflow-hidden supports-[overflow:clip]:overflow-clip">
+    <main>
 
-        <!-- Site header -->
-        <header class="absolute w-full z-30">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                <div class="flex items-center justify-between h-16 md:h-20">
-        
-                    <!-- Site branding -->
-                    <div class="flex-1">
-                        <!-- Logo -->
-                        <a class="inline-flex" href="index.html" aria-label="ACMEWERX">
-                            <img class="max-w-none" src="./images/logo.png" width="400" height="216" alt="ACMEWERX">
-                        </a>
-                    </div>
-        
-                    <!-- Desktop navigation -->
-                    <nav class="hidden md:flex md:grow">
-        
-                        <!-- Desktop menu links -->
-                        <ul class="flex grow justify-center flex-wrap items-center">
-                          
-                            <li>
-                                <a class="font-medium text-sm text-slate-300 hover:text-white mx-4 lg:mx-5 transition duration-150 ease-in-out" href="about.html">ABOUT US</a>
-                            </li>
-                            <li>
-                                <a class="font-medium text-sm text-slate-300 hover:text-white mx-4 lg:mx-5 transition duration-150 ease-in-out" href="services.html">SERVICES</a>
-                            </li>
-                            <li>
-                                <a class="font-medium text-sm text-slate-300 hover:text-white mx-4 lg:mx-5 transition duration-150 ease-in-out" href="acmewerx-labs.html">ACMEWERX LABS</a>
-                            </li>
-                          <!--  <li>
-                                <a class="font-medium text-sm text-slate-300 hover:text-white mx-4 lg:mx-5 transition duration-150 ease-in-out" href="unster.html">UNSTERWERX</a>
-                            </li> -->
-                        </ul>
-        
-                    </nav>
-        
-                    <!-- Desktop sign in links -->
-                    <ul class="flex-1 flex justify-end items-center">
-                        <li>
-                            <a class="font-medium text-sm text-slate-300 hover:text-white whitespace-nowrap transition duration-150 ease-in-out" href="signin.html">CLIENT LOGIN</a>
-                        </li>  
-                    </ul>
-                
-                    <!-- Mobile menu -->
-                    <div class="md:hidden flex items-center ml-4" x-data="{ expanded: false }">
-        
-                        <!-- Hamburger button -->
-                        <button class="group inline-flex w-8 h-8 text-slate-300 hover:text-white text-center items-center justify-center transition" aria-controls="mobile-nav" :aria-expanded="expanded" @click.stop="expanded = !expanded">
-                            <span class="sr-only">Menu</span>
-                            <svg class="w-4 h-4 fill-current pointer-events-none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                                <rect class="origin-center transition-all duration-300 ease-[cubic-bezier(.5,.85,.25,1.1)] -translate-y-[5px] group-aria-expanded:rotate-[315deg] group-aria-expanded:translate-y-0" y="7" width="16" height="2" rx="1"></rect>
-                                <rect class="origin-center group-aria-expanded:rotate-45 transition-all duration-300 ease-[cubic-bezier(.5,.85,.25,1.8)]" y="7" width="16" height="2" rx="1"></rect>
-                                <rect class="origin-center transition-all duration-300 ease-[cubic-bezier(.5,.85,.25,1.1)] translate-y-[5px] group-aria-expanded:rotate-[135deg] group-aria-expanded:translate-y-0" y="7" width="16" height="2" rx="1"></rect>
-                            </svg>
-                        </button>                             
-        
-                        <!-- Mobile navigation -->
-                        <nav id="mobile-nav" class="absolute top-full z-20 left-0 w-full px-4 sm:px-6 overflow-hidden transition-all duration-300 ease-in-out" x-ref="mobileNav" :style="expanded ? 'max-height: ' + $refs.mobileNav.scrollHeight + 'px; opacity: 1' : 'max-height: 0; opacity: .8'" @click.outside="expanded = false" @keydown.escape.window="expanded = false" x-cloak>
-                            <ul class="border border-transparent [background:linear-gradient(var(--color-slate-900),var(--color-slate-900))_padding-box,conic-gradient(var(--color-slate-400),var(--color-slate-700)_25%,var(--color-slate-700)_75%,var(--color-slate-400)_100%)_border-box] rounded-lg px-4 py-1.5">
-                                <li>
-                                    <a class="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="about.html">ABOUT US</a>
-                                </li>
-                                <li>
-                                    <a class="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="services.html">SERVICES</a>
-                                </li>
-                                <li>
-                                    <a class="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="acmewerx-labs.html">ACMEWERX LABS</a>
-                                </li>
-                               <!-- <li>
-                                    <a class="flex font-medium text-sm text-slate-300 hover:text-white py-1.5" href="unster.html">UNSTERWERX</a>
-                                </li> -->
-                            </ul>
-                        </nav>
-        
-                    </div>
-        
+      <!-- 2. Speed of Mission -->
+      <section id="home" class="c-hero">
+        <div class="c-hero__art" aria-hidden="true">
+          <img class="c-hero__glow" data-parallax="0.25" src="public/assets/images/glow-bottom.svg" alt="">
+        </div>
+        <div class="o-container c-hero__content" data-reveal-group>
+          <p class="u-eyebrow" data-reveal>Speed of Mission · Battlefield to Boardroom</p>
+          <h1 data-reveal>Know the position. Know the risk. Then raise capital.</h1>
+          <p class="u-lead" data-reveal>Wealth Hardening establishes your financial position. Risk Management determines whether a venture or investment is worth doing before capital moves. Capital Readiness takes both to investors and carries you to the close.</p>
+          <div class="o-button-group o-section__ctas">
+            <a class="c-button c-button--secondary c-button--large" href="https://app.mailingboss.com/lists/6803dd8a83edd/subscribe?utm_source=learnmore&amp;utm_medium=cta&amp;utm_campaign=acmewerx_launch">Join the List</a>
+            <a class="c-button c-button--primary c-button--large" href="https://booking.builderall.com/c/drwhetsel/acmewerx/6OazWA7N?utm_source=booking&amp;utm_medium=cta&amp;utm_campaign=acmewerx_launch">Set an Appointment <span class="u-arrow">-&gt;</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. The Operating Framework -->
+      <section id="framework" class="o-section o-section--glow">
+        <img class="o-section__glow" data-parallax="0.2" src="public/assets/images/glow-top.svg" alt="" aria-hidden="true">
+        <div class="o-container">
+          <h2 class="u-centered" data-reveal>The odds are set before the first dollar moves.</h2>
+          <div class="o-stat-grid" data-reveal-group>
+            <article class="c-panel c-stat-card" data-reveal>
+              <div class="c-stat-ring" aria-hidden="true">
+                <svg viewBox="0 0 120 120"><circle class="c-stat-ring__track" cx="60" cy="60" r="52" pathLength="100"/><circle class="c-stat-ring__fill" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="56 100"/></svg>
+                <span class="c-stat-ring__value"><span data-count>56%</span></span>
+              </div>
+              <p><strong data-count>56%</strong> of small employer firms struggle to pay operating expenses, and <strong data-count>51%</strong> cite uneven cash flow. <strong data-count>39%</strong> carry more than $100,000 in debt, still above prepandemic levels.</p>
+            </article>
+            <article class="c-panel c-stat-card" data-reveal>
+              <div class="c-stat-ring" aria-hidden="true">
+                <svg viewBox="0 0 120 120"><circle class="c-stat-ring__track" cx="60" cy="60" r="52" pathLength="100"/><circle class="c-stat-ring__fill" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="38 100"/></svg>
+                <span class="c-stat-ring__value"><span data-count>38%</span></span>
+              </div>
+              <p><strong data-count>38%</strong> of failed startups ran out of funds, and <strong data-count>35%</strong> had no market need. <strong data-count>52%</strong> of angel exits return less than the capital invested.</p>
+            </article>
+            <article class="c-panel c-stat-card" data-reveal>
+              <div class="c-stat-ring" aria-hidden="true">
+                <svg viewBox="0 0 120 120"><circle class="c-stat-ring__track" cx="60" cy="60" r="52" pathLength="100"/><circle class="c-stat-ring__fill" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="75 100"/></svg>
+                <span class="c-stat-ring__value">3 in 4</span>
+              </div>
+              <p><strong>More than 3 in 4</strong> ventures presented to angel investors go unfunded. Only <strong data-count>24%</strong> of 2022 seed startups have reached Series A. Companies outside AI made up <strong data-count>60.6%</strong> of 2025 deals but drew only <strong data-count>34.6%</strong> of the capital.</p>
+            </article>
+          </div>
+
+          <div class="c-framework-path">
+            <p class="u-eyebrow u-centered-block" data-reveal>Position. Risk. Capital.</p>
+            <p class="o-section__intro u-centered" data-reveal>Each line produces what the next one needs, so you never commit capital or go to investors without the analysis already done.</p>
+            <div class="c-build" data-build-sequence>
+              <div class="c-build__stage">
+                <div>
+                  <div class="c-build__visual c-panel">
+                    <canvas data-build-canvas aria-hidden="true"></canvas>
+                    <p class="c-build__hint" data-build-hint>Scroll to build it</p>
+                  </div>
+                  <div class="c-build__progress" aria-hidden="true">
+                    <div><span class="c-build__seg-bar"><span class="c-build__seg-fill" data-build-fill></span></span><span class="c-build__seg-label"><strong>01</strong>Position</span></div>
+                    <div><span class="c-build__seg-bar"><span class="c-build__seg-fill" data-build-fill></span></span><span class="c-build__seg-label"><strong>02</strong>Risk</span></div>
+                    <div><span class="c-build__seg-bar"><span class="c-build__seg-fill" data-build-fill></span></span><span class="c-build__seg-label"><strong>03</strong>Capital</span></div>
+                  </div>
                 </div>
+                <ol class="c-build__steps">
+                  <li class="c-build__step c-build__step--active" data-build-step>
+                    <span class="c-step-number">01</span>
+                    <h3>Wealth Hardening</h3>
+                    <p>Your full financial statements, forecast and financial health statement.</p>
+                  </li>
+                  <li class="c-build__step" data-build-step>
+                    <span class="c-step-number">02</span>
+                    <h3>Risk Management</h3>
+                    <p>Every risk that bears on your objectives, measured before capital moves.</p>
+                  </li>
+                  <li class="c-build__step" data-build-step>
+                    <span class="c-step-number">03</span>
+                    <h3>Capital Readiness</h3>
+                    <p>An investor-ready financial position and risk case, carried through to the close.</p>
+                  </li>
+                </ol>
+              </div>
             </div>
-        </header>
+          </div>
+          <p class="c-sources">Sources: Federal Reserve Banks 2025; CB Insights 2021; Wiltbank and Boeker 2007; Sohl 2025; Carta 2025; PitchBook-NVCA Venture Monitor Q4 2025.</p>
+        </div>
+      </section>
 
-        <!-- Page content -->
-        <main class="grow">
-
-            <!-- Hero -->
-            <section>
-                <div class="relative max-w-6xl mx-auto px-4 sm:px-6">
-
-                    <!-- Particles animation -->
-                    <div class="absolute inset-0 -z-10" aria-hidden="true">
-                        <canvas data-particle-animation></canvas>
-                    </div>
-
-                    <!-- Illustration -->
-                    <div class="absolute inset-0 -z-10 -mx-28 rounded-b-[3rem] pointer-events-none overflow-hidden" aria-hidden="true">
-                        <div class="absolute left-1/2 -translate-x-1/2 bottom-0 -z-10">
-                            <img src="./images/glow-bottom.svg" class="max-w-none" width="2146" height="774" alt="Hero Illustration">
-                        </div>
-                    </div>
-
-                    <div class="hero-section section-container">
-
-
-                        <!-- Hero content -->
-                        <div class="max-w-3xl mx-auto text-center">
-                            <div class="mb-6" data-aos="fade-down">
-                                <div class="inline-flex relative before:absolute before:inset-0 before:bg-purple-500 before:blur-md">
-                                </div>
-                            </div>
-                            <!-- <h1 class="h1 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-4" data-aos="fade-down"></h1> -->
-                            <br> <br> <br>
-                            <h2 class="h2 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-4" data-aos="fade-down">DOGE Proof Your Projects</h2>
-                            <br>
-                            <div class="inline-flex font-medium bg-clip-text text-transparent bg-linear-to-r from-purple-500 to-purple-200 pb-3">
-                                Architected for certainty. Engineered for outcomes.</div>
-                           
-                            <p class="text-lg text-slate-300 mb-8" data-aos="fade-down" data-aos-delay="200"><i>"In a world of shifting threats and brittle systems, Acmewerx delivers programmable COTS that prevent failure before it starts — enabling rapid deployment, seamless compliance, and infrastructure that adapts at the speed of mission."</i></p>
-                            <b>Deploy with Certainty</b>
-                            <div class="max-w-xs mx-auto sm:max-w-none sm:inline-flex sm:justify-center space-y-4 sm:space-y-0 sm:space-x-4" data-aos="fade-down" data-aos-delay="400">
-
-                                <div>
-                                    <a class="btn text-slate-900 bg-linear-to-r from-white/80 via-white to-white/80 hover:bg-white w-full transition duration-150 ease-in-out group" href="https://app.mailingboss.com/lists/6803dd8a83edd/subscribe?utm_source=hero&utm_medium=cta&utm_campaign=acmewerx_launch">
-                                        Subscribe to our News Letter <span class="tracking-normal text-purple-500 group-hover:translate-x-0.5 transition-transform duration-150 ease-in-out ml-1">-&gt;</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-</section>
-
-            <!-- Clients & Partners -->
-            <section>
-                <div class="relative max-w-6xl mx-auto px-4 sm:px-6">
-
-                    <!-- Particles animation -->
-                    <div class="absolute inset-0 max-w-6xl mx-auto px-4 sm:px-6">
-                        <div class="absolute inset-0 -z-10" aria-hidden="true">
-                            <canvas data-particle-animation data-particle-quantity="5"></canvas>
-                        </div>
-                    </div>
-
-                    <div class="clients-section section-container">
-
-                        <div class="overflow-hidden">
-
-                            <div class="inline-flex w-full flex-nowrap overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)]">
-                                <ul class="flex animate-infinite-scroll items-center justify-center md:justify-start [&_img]:max-w-none [&_li]:mx-8">
-                                    <li>
-                                        <img src="./images/client-01.svg" alt="ACMEWERX LABS">
-                                    </li>
-                                    <li>
-                                        <img src="./images/client-09.svg" alt="DoD">
-                                    </li>
-                                    <li>
-                                        <img src="./images/client-02.svg" alt="Bellwether">
-                                    </li>
-                                    <li>
-                                        <img src="./images/client-08.svg" alt="DISA">
-                                    </li>
-                                    <li>
-                                        <img src="./images/client-03.svg" alt="Buvara">
-                                    </li>
-                                    <li>
-                                        <img src="./images/client-07.svg" alt="US Army">
-                                    </li>
-                                    <li>
-                                        <img src="./images/client-04.svg" alt="Kove">
-                                    </li>
-                                    <li>
-                                        <img src="./images/client-06.svg" alt="Air Force">
-                                    </li>
-                                    <li>
-                                        <img src="./images/client-05.svg" alt="Velar Codex">
-                                    </li>
-                                    <li>
-                                        <img src="./images/client-10.svg" alt="Space Force">
-                                    </li>
-                                </ul>
-                                <ul class="flex animate-infinite-scroll items-center justify-center md:justify-start [&_img]:max-w-none [&_li]:mx-8" aria-hidden="true">
-                                    <li>
-                                        <img src="./images/client-01.svg" alt="ACMEWERX LABS">
-                                    </li>
-                                    <li>
-                                        <img src="./images/client-09.svg" alt="DoD">
-                                    </li>
-                                    <li>
-                                        <img src="./images/client-02.svg" alt="Bellwether">
-                                    </li>
-                                    <li>
-                                        <img src="./images/client-08.svg" alt="DISA">
-                                    </li>
-                                    <li>
-                                        <img src="./images/client-03.svg" alt="Buvara">
-                                    </li>
-                                    <li>
-                                        <img src="./images/client-07.svg" alt="US Army">
-                                    </li>
-                                    <li>
-                                        <img src="./images/client-04.svg" alt="Kove">
-                                    </li>
-                                    <li>
-                                        <img src="./images/client-06.svg" alt="Air Force">
-                                    </li>
-                                    <li>
-                                        <img src="./images/client-05.svg" alt="Velar Codex">
-                                    </li>
-                                    <li>
-                                        <img src="./images/client-10.svg" alt="Space Force">
-                                    </li>
-                                </ul>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-</section>
-
-            <!-- Features -->
-            <section>
-
-                <div class="relative max-w-6xl mx-auto px-4 sm:px-6">
-            
-                    <!-- Illustration -->
-                    <div class="absolute inset-0 -z-10 -mx-28 rounded-t-[3rem] pointer-events-none overflow-hidden" aria-hidden="true">
-                        <div class="absolute left-1/2 -translate-x-1/2 top-0 -z-10">
-                            <img src="./images/glow-top.svg" class="max-w-none" width="1404" height="658" alt="Features Illustration">
-                        </div>
-                    </div>
-            
-                    <div class="features-section section-container">
-
-            
-                        <div x-data="{ tab: '1' }">
-            
-                            <!-- Section content -->
-                            <div class="max-w-xl mx-auto md:max-w-none flex flex-col md:flex-row md:space-x-8 lg:space-x-16 xl:space-x-20 space-y-8 space-y-reverse md:space-y-0">
-            
-                                <!-- Content -->
-                                <div class="md:w-7/12 lg:w-1/2 order-1 md:order-none max-md:text-center" data-aos="fade-down">
-                                    <!-- Content #1 -->
-                                    <div>
-                                    
-                                    </div>
-                                    <h3 class="h3 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-3">Zero-Trust AI-READY Programmable COTS</h3> 
-                                        <p strong class="text-slate-50 font-medium">    
-                                            Backed by Decades of Government Implementation
-                                            </p>
-                                    <br>
-                                    <p class="text-lg text-slate-400 mb-8">FlexNet with UNSTER fuses consensus network primitives with cutting-edge AI while maintaining ironclad data governance—all within a scalable framework that outperforms traditional architectures.</p>
-                                    <p class="text-lg text-slate-400 mb-8">We deliver AI-ready, future-proof technical solutions that withstand evolving security threats and changing business requirements. By understanding your priorities, we provide precisely what you need through our Programmable Commercial Off-The-Shelf (COTS) platform.</p>
-                                    
-                                    <div>
-                                        <a class="btn text-slate-200 hover:text-white bg-slate-900/25 hover:bg-slate-900/30 w-full transition duration-150 ease-in-out" href="acmewerx-labs.html">
-                                            <svg class="shrink-0 fill-slate-300 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
-                                                <path d="m1.999 0 1 2-1 2 2-1 2 1-1-2 1-2-2 1zM11.999 0l1 2-1 2 2-1 2 1-1-2 1-2-2 1zM11.999 10l1 2-1 2 2-1 2 1-1-2 1-2-2 1zM6.292 7.586l2.646-2.647L11.06 7.06 8.413 9.707zM0 13.878l5.586-5.586 2.122 2.121L2.12 16z" />
-                                            </svg>
-                                            <span>Read the docs</span>
-                                        </a>
-                                    </div>
-                                </div>
-                            
-                                <!-- Image -->
-                                <div class="md:w-5/12 lg:w-1/2" data-aos="fade-up" data-aos-delay="100">
-                                    <div class="relative py-24 -mt-12">
-                            
-                                        <!-- Particles animation -->
-                                        <div class="absolute inset-0 -z-10">
-                                            <canvas data-particle-animation data-particle-quantity="8" data-particle-staticity="30"></canvas>
-                                        </div>
-                                       
-                                        <!-- Buttons & Icons -->
-                                        <button
-                                            class="flex items-center text-sm font-medium text-slate-50 rounded-sm border bg-slate-800/25 w-full px-3 py-2 transition duration-150 ease-in-out hover:opacity-100"
-                                            :class="tab !== '2' ? 'border-slate-700 opacity-50' : 'border-purple-700 shadow-sm shadow-purple-500/25'">
-                                            <svg class="shrink-0 fill-slate-300 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
-                                                <path d="M2 6H0V2a2 2 0 0 1 2-2h4v2H2v4ZM16 6h-2V2h-4V0h4a2 2 0 0 1 2 2v4ZM14 16h-4v-2h4v-4h2v4a2 2 0 0 1-2 2ZM6 16H2a2 2 0 0 1-2-2v-4h2v4h4v2Z" />
-                                            </svg>
-                                            
-                                            <span>Programmable COTS</span>
-                                        </button>
-                                        <button
-                                            class="flex items-center text-sm font-medium text-slate-50 rounded-sm border bg-slate-800/25 w-full px-3 py-2 transition duration-150 ease-in-out hover:opacity-100"
-                                            :class="tab !== '2' ? 'border-slate-700 opacity-50' : 'border-purple-700 shadow-sm shadow-purple-500/25'">
-                                            <svg class="shrink-0 fill-slate-300 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
-                                                <path d="M2 6H0V2a2 2 0 0 1 2-2h4v2H2v4ZM16 6h-2V2h-4V0h4a2 2 0 0 1 2 2v4ZM14 16h-4v-2h4v-4h2v4a2 2 0 0 1-2 2ZM6 16H2a2 2 0 0 1-2-2v-4h2v4h4v2Z" />
-                                            </svg>
-                                            <span>Built-in Efficiencies</span>
-                                        </button>
-                                        
-                                        <button
-                                            class="flex items-center text-sm font-medium text-slate-50 rounded-sm border bg-slate-800/25 w-full px-3 py-2 transition duration-150 ease-in-out hover:opacity-100"
-                                            :class="tab !== '2' ? 'border-slate-700 opacity-50' : 'border-purple-700 shadow-sm shadow-purple-500/25'">
-                                            <svg class="shrink-0 fill-slate-300 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
-                                                <path d="M2 6H0V2a2 2 0 0 1 2-2h4v2H2v4ZM16 6h-2V2h-4V0h4a2 2 0 0 1 2 2v4ZM14 16h-4v-2h4v-4h2v4a2 2 0 0 1-2 2ZM6 16H2a2 2 0 0 1-2-2v-4h2v4h4v2Z" />
-                                            </svg>
-                                            <span>Maintain QOS with Reduced Resource Requirements</span>
-                                        </button>
-                                        
-                                        <button
-                                            class="flex items-center text-sm font-medium text-slate-50 rounded-sm border bg-slate-800/25 w-full px-3 py-2 transition duration-150 ease-in-out hover:opacity-100"
-                                            :class="tab !== '2' ? 'border-slate-700 opacity-50' : 'border-purple-700 shadow-sm shadow-purple-500/25'">
-                                            <svg class="shrink-0 fill-slate-300 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
-                                                <path d="M2 6H0V2a2 2 0 0 1 2-2h4v2H2v4ZM16 6h-2V2h-4V0h4a2 2 0 0 1 2 2v4ZM14 16h-4v-2h4v-4h2v4a2 2 0 0 1-2 2ZM6 16H2a2 2 0 0 1-2-2v-4h2v4h4v2Z" />
-                                            </svg>
-                                            <span>Simplified User Experience</span>
-                                        </button>
-                                        
-                                        <button
-                                            class="flex items-center text-sm font-medium text-slate-50 rounded-sm border bg-slate-800/25 w-full px-3 py-2 transition duration-150 ease-in-out hover:opacity-100"
-                                            :class="tab !== '2' ? 'border-slate-700 opacity-50' : 'border-purple-700 shadow-sm shadow-purple-500/25'">
-                                            <svg class="shrink-0 fill-slate-300 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
-                                                <path d="M2 6H0V2a2 2 0 0 1 2-2h4v2H2v4ZM16 6h-2V2h-4V0h4a2 2 0 0 1 2 2v4ZM14 16h-4v-2h4v-4h2v4a2 2 0 0 1-2 2ZM6 16H2a2 2 0 0 1-2-2v-4h2v4h4v2Z" />
-                                            </svg>
-                                            <span>Technical Debt and Sunk Costs Control</span>
-                                        </button>
-                                        
-                                        <button
-                                            class="flex items-center text-sm font-medium text-slate-50 rounded-sm border bg-slate-800/25 w-full px-3 py-2 transition duration-150 ease-in-out hover:opacity-100"
-                                            :class="tab !== '2' ? 'border-slate-700 opacity-50' : 'border-purple-700 shadow-sm shadow-purple-500/25'">
-                                            <svg class="shrink-0 fill-slate-300 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
-                                                <path d="M2 6H0V2a2 2 0 0 1 2-2h4v2H2v4ZM16 6h-2V2h-4V0h4a2 2 0 0 1 2 2v4ZM14 16h-4v-2h4v-4h2v4a2 2 0 0 1-2 2ZM6 16H2a2 2 0 0 1-2-2v-4h2v4h4v2Z" />
-                                            </svg>
-                                            <span>Continuous Compliance Monitoring</span>
-                                        </button>
-                            
-                                        <button
-                                            class="flex items-center text-sm font-medium text-slate-50 rounded-sm border bg-slate-800/25 w-full px-3 py-2 transition duration-150 ease-in-out hover:opacity-100"
-                                            :class="tab !== '2' ? 'border-slate-700 opacity-50' : 'border-purple-700 shadow-sm shadow-purple-500/25'">
-                                            <svg class="shrink-0 fill-slate-300 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
-                                                <path d="M2 6H0V2a2 2 0 0 1 2-2h4v2H2v4ZM16 6h-2V2h-4V0h4a2 2 0 0 1 2 2v4ZM14 16h-4v-2h4v-4h2v4a2 2 0 0 1-2 2ZM6 16H2a2 2 0 0 1-2-2v-4h2v4h4v2Z" />
-                                            </svg>
-                                            <span>Enterprise System Integration</span>
-                                        </button>
-                                        
-                                        <button
-                                        class="flex items-center text-sm font-medium text-slate-50 rounded-sm border bg-slate-800/25 w-full px-3 py-2 transition duration-150 ease-in-out hover:opacity-100"
-                                        :class="tab !== '2' ? 'border-slate-700 opacity-50' : 'border-purple-700 shadow-sm shadow-purple-500/25'">
-                                        <svg class="shrink-0 fill-slate-300 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
-                                            <path d="M2 6H0V2a2 2 0 0 1 2-2h4v2H2v4ZM16 6h-2V2h-4V0h4a2 2 0 0 1 2 2v4ZM14 16h-4v-2h4v-4h2v4a2 2 0 0 1-2 2ZM6 16H2a2 2 0 0 1-2-2v-4h2v4h4v2Z" />
-                                        </svg>
-                                        <span>Zero Vendor Lock-in</span>
-                                    </button> 
-                                    
-
-                                    
-                                </div>
-                                
-                            </div>
-                            
-                        </div>
-
-                    </div>
-                </div>
+      <!-- 4. Services -->
+      <section id="services" class="o-section">
+        <div class="o-container">
+          <h2 class="u-centered" data-reveal>Protect what you own. Prove it's worth doing. Close the raise.</h2>
+          <div class="o-card-grid" data-reveal-group>
+            <article class="c-panel c-service-card" data-reveal>
+              <span class="c-icon c-icon--wealth" aria-hidden="true"></span>
+              <h3>Wealth Hardening: protect what you own.</h3>
+              <p>Cash flow, operating costs and debt don't wait for a clear picture, so you get one. Your attorney, CPA, insurance agent and financial advisor each see one piece of what you've built. We design how the pieces fit, so what you build is protected, tax-efficient and able to pass to the next generation, and every move you make strengthens what you own.</p>
+              <p class="c-service-card__note">Delivered with KEEP, an AI Financial Agency.</p>
+            </article>
+            <article class="c-panel c-service-card" data-reveal>
+              <span class="c-icon c-icon--risk" aria-hidden="true"></span>
+              <h3>Risk Management: know it's worth doing before the money moves.</h3>
+              <p>Startups fail most often by running out of money or building something nobody needs, and half of angel exits lose money. Before you commit capital to a venture or an acquisition, we measure every risk that bears on it: strategic, financial, operational, compliance, reputational, technology and hazard. A quality of earnings review stops at earnings. We cover all of it.</p>
+              <p class="c-service-card__note">Delivered with OVERWATCH, an AI Risk Agency.</p>
+            </article>
+            <article class="c-panel c-service-card" data-reveal>
+              <span class="c-icon c-icon--capital" aria-hidden="true"></span>
+              <h3>Capital Readiness: go to investors ready, and carry it to the close.</h3>
+              <p>Most ventures that pitch angel investors walk away unfunded. You go in with your financial position and risk case already built, and with your company and its fund structured so an institutional raise can close. Placement agents and funding portals put you in front of investors. We make you ready for them, and stay through the close.</p>
+              <p class="c-service-card__note">Delivered with BREACH, an AI Capital Agency.</p>
+            </article>
+          </div>
+          <p class="o-section__intro u-centered" data-reveal><a class="c-text-link" href="services/index.html">See every service in each line <span class="u-arrow">-&gt;</span></a></p>
+          <div class="c-terms" data-reveal-group>
+            <div class="c-panel c-terms__item" data-reveal>
+              <span class="c-icon c-icon--side c-icon--advisory" aria-hidden="true"></span>
+              <p><strong>Executive Advisory in every line.</strong> Strategic counsel to owners and leadership on 12-month terms.</p>
             </div>
-</section>
+            <div class="c-panel c-terms__item" data-reveal>
+              <span class="c-icon c-icon--side c-icon--fixed-fee" aria-hidden="true"></span>
+              <p><strong>No surprises.</strong> Every retainer, analysis and agency seat is a fixed fee, whatever the outcome.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-            <!-- Future Proof -->
-            <section>
-                <div class="relative max-w-6xl mx-auto px-4 sm:px-6"></div>
-               
-                <!-- Section header -->
-                <div class="max-w-6xl mx-auto text-center pb-12 md:pb-20">
-                    <h2 class="h2 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-4">Harder. Smarter. Proven.</h2>
-                    <br>
-                    <div class="inline-flex font-medium bg-clip-text text-transparent bg-linear-to-r from-purple-500 to-purple-200 pb-3">
-                        Zero-Trust, AI-Ready, and Built to Fit the Mission.</div>
-                    <p class="text-lg text-slate-400">Our programmable COTS platform adapts to your infrastructure—delivering security, performance, and control without compromise.</p>
-                    
-                </div>
-            
-                <!-- Highlighted boxes -->
-                <div class="relative pb-12 md:pb-20">
-                    <!-- Blurred shape -->
-                    <div class="absolute bottom-0 -mb-20 left-1/2 -translate-x-1/2 blur-2xl opacity-50 pointer-events-none" aria-hidden="true">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="434" height="427">
-                            <defs>
-                                <linearGradient id="bs2-a" x1="19.609%" x2="50%" y1="14.544%" y2="100%">
-                                    <stop offset="0%" stop-color="#6366F1" />
-                                    <stop offset="100%" stop-color="#6366F1" stop-opacity="0" />
-                                </linearGradient>
-                            </defs>
-                            <path fill="url(#bs2-a)" fill-rule="evenodd" d="m346 898 461 369-284 58z" transform="translate(-346 -898)" />
-                        </svg>
-                    </div>
-                    
-                    <!-- Grid -->
-                    <div class="grid md:grid-cols-12 gap-6 group" data-highlighter>
-                        <!-- Box #1 - Future-proof Features -->
-                        <div class="md:col-span-12" data-aos="fade-down">
-                            <div class="relative h-full bg-slate-800 rounded-3xl p-px before:absolute before:w-96 before:h-96 before:-left-48 before:-top-48 before:bg-purple-500 before:rounded-full before:opacity-0 before:pointer-events-none before:transition-opacity before:duration-500 before:translate-x-[var(--mouse-x)] before:translate-y-[var(--mouse-y)] hover:before:opacity-20 before:z-30 before:blur-[100px] after:absolute after:inset-0 after:rounded-[inherit] after:opacity-0 after:transition-opacity after:duration-500 after:[background:radial-gradient(250px_circle_at_var(--mouse-x)_var(--mouse-y),var(--color-slate-400),transparent)] group-hover:after:opacity-100 after:z-10 overflow-hidden">
-                                <div class="relative h-full bg-slate-900 rounded-[inherit] z-20 overflow-hidden">
-                                    <div class="flex flex-col md:flex-row md:items-center md:justify-between">
-                                        <!-- Blurred shape -->
-                                        <div class="absolute right-0 top-0 blur-2xl" aria-hidden="true">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="342" height="393">
-                                                <defs>
-                                                    <linearGradient id="bs-a" x1="19.609%" x2="50%" y1="14.544%" y2="100%">
-                                                        <stop offset="0%" stop-color="#6366F1" />
-                                                        <stop offset="100%" stop-color="#6366F1" stop-opacity="0" />
-                                                    </linearGradient>
-                                                </defs>
-                                                <path fill="url(#bs-a)" fill-rule="evenodd" d="m104 .827 461 369-284 58z" transform="translate(0 -112.827)" opacity=".7" />
-                                            </svg>
-                                        </div>
-                                        
-                                        <!-- Radial gradient -->
-                                        <div class="absolute flex items-center justify-center bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 pointer-events-none -z-10 h-full aspect-square" aria-hidden="true">
-                                            <div class="absolute inset-0 translate-z-0 bg-purple-500 rounded-full blur-[120px] opacity-70"></div>
-                                            <div class="absolute w-1/4 h-1/4 translate-z-0 bg-purple-400 rounded-full blur-[40px]"></div>
-                                        </div>
-            
-                                        <!-- Text -->
-                                        <div class="md:max-w-[480px] shrink-0 order-1 md:order-none p-6 pt-0 md:p-8 md:pr-0">
-                                            <div class="mb-5">
-                                                <div>
-                                                    <ul class="text-slate-400">
-                                                        <li><b>Future-proof Decisions:</b> Make data-driven choices for a continuously evolving landscape.</li>
-                                                        <br>
-                                                        <li><b>Proactive Optimization:</b> Identify and address challenges before they become roadblocks.</li>
-                                                        <br>
-                                                        <li><b>Streamlined Workflows:</b> Free up architects for strategic initiatives with AI-powered automation.</li>
-                                                        <br>
-                                                        <li><b>Maximized Efficiency:</b> Achieve peak performance through continuous architecture optimization.</li>
-                                                    </ul>
-                                                </div>
-                                            </div>
-                                            <div>
-                                                <a class="btn-sm text-slate-300 hover:text-white transition duration-150 ease-in-out group [background:linear-gradient(var(--color-slate-900),var(--color-slate-900))_padding-box,conic-gradient(var(--color-slate-400),var(--color-slate-700)_25%,var(--color-slate-700)_75%,var(--color-slate-400)_100%)_border-box] relative before:absolute before:inset-0 before:bg-slate-800/30 before:rounded-full before:pointer-events-none" href="https://app.mailingboss.com/lists/6803dd8a83edd/subscribe?utm_source=learnmore&utm_medium=cta&utm_campaign=acmewerx_launch">
-                                                    <span class="relative inline-flex items-center">
-                                                        Learn more <span class="tracking-normal text-purple-500 group-hover:translate-x-0.5 transition-transform duration-150 ease-in-out ml-1">-&gt;</span>
-                                                    </span>
-                                                </a>
-                                            </div>
-                                        </div>
-                                        
-                                        <!-- Image -->
+      <!-- 5. Client ratings and comments -->
+      <section id="clients" class="o-section o-section--glow">
+        <img class="o-section__glow" data-parallax="0.2" src="public/assets/images/glow-top.svg" alt="" aria-hidden="true">
+        <div class="o-container">
+          <h2 class="u-centered" data-reveal>What our clients say.</h2>
+          <!-- Clients and partners: the logo row scrolls continuously. The list is
+               written twice so the loop is seamless; the copy is hidden from screen readers. -->
+          <div class="c-logo-slider" data-reveal>
+            <ul class="c-logo-slider__track" aria-label="Clients and partners">
+              <li><img src="public/assets/images/client-13.png" alt="Rent by Room"></li>
+              <li><img src="public/assets/images/client-11.png" alt="Tenax Nutrition &amp; Vectis Labs"></li>
+              <li><img src="public/assets/images/client-01.svg" alt="ACMEWERX LABS"></li>
+              <li><img src="public/assets/images/client-09.svg" alt="DoD"></li>
+              <li><img src="public/assets/images/client-02.svg" alt="The Bellwether Group"></li>
+              <li><img src="public/assets/images/client-08.svg" alt="DISA"></li>
+              <li><img src="public/assets/images/client-03.svg" alt="Bravura"></li>
+              <li><img src="public/assets/images/client-07.svg" alt="US Army"></li>
+              <li><img src="public/assets/images/client-04.svg" alt="Kove"></li>
+              <li><img src="public/assets/images/client-06.svg" alt="Air Force"></li>
+              <li><img src="public/assets/images/client-05.svg" alt="The Velar Codex"></li>
+            </ul>
+            <ul class="c-logo-slider__track" aria-hidden="true">
+              <li><img src="public/assets/images/client-13.png" alt=""></li>
+              <li><img src="public/assets/images/client-11.png" alt=""></li>
+              <li><img src="public/assets/images/client-01.svg" alt=""></li>
+              <li><img src="public/assets/images/client-09.svg" alt=""></li>
+              <li><img src="public/assets/images/client-02.svg" alt=""></li>
+              <li><img src="public/assets/images/client-08.svg" alt=""></li>
+              <li><img src="public/assets/images/client-03.svg" alt=""></li>
+              <li><img src="public/assets/images/client-07.svg" alt=""></li>
+              <li><img src="public/assets/images/client-04.svg" alt=""></li>
+              <li><img src="public/assets/images/client-06.svg" alt=""></li>
+              <li><img src="public/assets/images/client-05.svg" alt=""></li>
+            </ul>
+          </div>
+        </div>
+        <div class="c-photo-strip" aria-hidden="true">
+          <img src="public/assets/images/home-01.jpg" alt="">
+          <img src="public/assets/images/home-02.jpg" alt="">
+        </div>
+        <div class="o-container">
+          <!-- Testimonials: the row scrolls continuously left to right and pauses on hover or focus.
+               The cards are written twice so the loop is seamless; the copy is hidden from screen readers.
+               Each card names the line of business and the risk domain the client's result speaks to. -->
+          <div class="c-quotes" data-reveal>
+            <div class="c-quotes__track" tabindex="0" role="region" aria-label="Client testimonials">
+            <figure class="c-panel c-quote-card">
+              <figcaption class="c-quote-card__who">
+                <img src="public/assets/images/client-13-mark.png" alt="" width="44" height="44">
+                <span><strong>Rent by Room</strong><span class="c-quote-card__handle">Gareth Svanda</span><span class="c-quote-card__handle">CEO</span></span>
+              </figcaption>
+              <p class="c-quote-card__line">Risk Management · Capital raise</p>
+              <blockquote><p>&quot;The ACMEWERX team has helped our company build our website, develop a funding strategy, and create tools to scale the business. What I value most is being able to work with them on both the strategy and the practical work of building everything out. I’d recommend ACMEWERX to any business owner looking for that kind of hands-on support.&quot;</p></blockquote>
+            </figure>
+            <figure class="c-panel c-quote-card">
+              <figcaption class="c-quote-card__who">
+                <img src="public/assets/images/client-11.png" alt="" width="44" height="44">
+                <span><strong>No Days Off Project</strong><span class="c-quote-card__handle">Orion Tulchin</span><span class="c-quote-card__handle">Tenax Nutrition &amp; Vectis Labs</span></span>
+              </figcaption>
+              <p class="c-quote-card__line">Risk Management · Capital raise</p>
+              <blockquote><p>&quot;Dr. Whetsel and team at AcmeWerx have helped me build the foundation for my businesses to launch and grow.</p><p>Their AI analysis of my business potential, via the Real, Win, Worth model, has been essential for getting my company VC ready.</p><p>Additionally, Dr. Whetsel’s AI builders course has been an absolute game changer for website design, automation, and efficiency.</p><p>I highly recommend AcmeWerx for your business needs.&quot;</p></blockquote>
+            </figure>
+            <figure class="c-panel c-quote-card">
+              <figcaption class="c-quote-card__who">
+                <img src="public/assets/images/client-01.svg" alt="" width="44" height="44">
+                <span><strong>ACMEWERX LABS</strong><span class="c-quote-card__handle">TheDirector</span></span>
+              </figcaption>
+              <p class="c-quote-card__line">Risk Management · Strategic risk</p>
+              <blockquote><p>&quot;ACMEWERX assessed the strategic risk in every innovation before we committed to it and gave us a mitigation plan for each one, so every idea we take forward is built for certainty, adaptability, and impact.&quot;</p></blockquote>
+            </figure>
+            <figure class="c-panel c-quote-card">
+              <figcaption class="c-quote-card__who">
+                <img src="public/assets/images/client-09.svg" alt="" width="44" height="44">
+                <span><strong>DoD</strong><span class="c-quote-card__handle">ProgramManager</span></span>
+              </figcaption>
+              <p class="c-quote-card__line">Risk Management · Technology risk</p>
+              <blockquote><p>&quot;ACMEWERX assessed the risks of modernizing a critical system and gave us a mitigation plan that let us move forward without disruption.&quot;</p></blockquote>
+            </figure>
+            <figure class="c-panel c-quote-card">
+              <figcaption class="c-quote-card__who">
+                <img src="public/assets/images/client-08.svg" alt="" width="44" height="44">
+                <span><strong>DISA</strong><span class="c-quote-card__handle">PMO</span></span>
+              </figcaption>
+              <p class="c-quote-card__line">Risk Management · Operational risk</p>
+              <blockquote><p>&quot;ACMEWERX assessed the operational and data-integrity risks of delivering new command and control capabilities to the warfighter. Their mitigation plan kept operational control and mission momentum intact through the modernization.&quot;</p></blockquote>
+            </figure>
+            <figure class="c-panel c-quote-card">
+              <figcaption class="c-quote-card__who">
+                <img src="public/assets/images/client-06.svg" alt="" width="44" height="44">
+                <span><strong>Air Force</strong><span class="c-quote-card__handle">ProductEngineer</span></span>
+              </figcaption>
+              <p class="c-quote-card__line">Risk Management · Financial risk</p>
+              <blockquote><p>&quot;ACMEWERX’s risk assessment of a critical planning system showed us how to modernize it without a costly overhaul. Their mitigation plan protected mission readiness at every step.&quot;</p></blockquote>
+            </figure>
+            <figure class="c-panel c-quote-card">
+              <figcaption class="c-quote-card__who">
+                <img src="public/assets/images/client-05.svg" alt="" width="44" height="44">
+                <span><strong>The Velar Codex</strong><span class="c-quote-card__handle">CMO</span></span>
+              </figcaption>
+              <p class="c-quote-card__line">Risk Management · Technology risk</p>
+              <blockquote><p>&quot;ACMEWERX assessed the risk of bringing AI into our existing infrastructure and gave us a mitigation plan with no rip-and-replace and no disruption. After seeing the impact on our operations, partnering with ACMEWERX was the clear next step for our clients.&quot;</p></blockquote>
+            </figure>
+            <figure class="c-panel c-quote-card">
+              <figcaption class="c-quote-card__who">
+                <img src="public/assets/images/client-07.svg" alt="" width="44" height="44">
+                <span><strong>US Army</strong><span class="c-quote-card__handle">ProjectLead</span></span>
+              </figcaption>
+              <p class="c-quote-card__line">Risk Management · Technology risk</p>
+              <blockquote><p>&quot;ACMEWERX measured the security, performance, and resilience risks in our existing technology stack and gave us a mitigation plan to harden it without the risk of a full system replacement. Their work strengthened operational readiness at every level of our program.&quot;</p></blockquote>
+            </figure>
+            </div>
+            <div class="c-quotes__track" aria-hidden="true">
+            <figure class="c-panel c-quote-card">
+              <figcaption class="c-quote-card__who">
+                <img src="public/assets/images/client-13-mark.png" alt="" width="44" height="44">
+                <span><strong>Rent by Room</strong><span class="c-quote-card__handle">Gareth Svanda</span><span class="c-quote-card__handle">CEO</span></span>
+              </figcaption>
+              <p class="c-quote-card__line">Risk Management · Capital raise</p>
+              <blockquote><p>&quot;The ACMEWERX team has helped our company build our website, develop a funding strategy, and create tools to scale the business. What I value most is being able to work with them on both the strategy and the practical work of building everything out. I’d recommend ACMEWERX to any business owner looking for that kind of hands-on support.&quot;</p></blockquote>
+            </figure>
+            <figure class="c-panel c-quote-card">
+              <figcaption class="c-quote-card__who">
+                <img src="public/assets/images/client-11.png" alt="" width="44" height="44">
+                <span><strong>No Days Off Project</strong><span class="c-quote-card__handle">Orion Tulchin</span><span class="c-quote-card__handle">Tenax Nutrition &amp; Vectis Labs</span></span>
+              </figcaption>
+              <p class="c-quote-card__line">Risk Management · Capital raise</p>
+              <blockquote><p>&quot;Dr. Whetsel and team at AcmeWerx have helped me build the foundation for my businesses to launch and grow.</p><p>Their AI analysis of my business potential, via the Real, Win, Worth model, has been essential for getting my company VC ready.</p><p>Additionally, Dr. Whetsel’s AI builders course has been an absolute game changer for website design, automation, and efficiency.</p><p>I highly recommend AcmeWerx for your business needs.&quot;</p></blockquote>
+            </figure>
+            <figure class="c-panel c-quote-card">
+              <figcaption class="c-quote-card__who">
+                <img src="public/assets/images/client-01.svg" alt="" width="44" height="44">
+                <span><strong>ACMEWERX LABS</strong><span class="c-quote-card__handle">TheDirector</span></span>
+              </figcaption>
+              <p class="c-quote-card__line">Risk Management · Strategic risk</p>
+              <blockquote><p>&quot;ACMEWERX assessed the strategic risk in every innovation before we committed to it and gave us a mitigation plan for each one, so every idea we take forward is built for certainty, adaptability, and impact.&quot;</p></blockquote>
+            </figure>
+            <figure class="c-panel c-quote-card">
+              <figcaption class="c-quote-card__who">
+                <img src="public/assets/images/client-09.svg" alt="" width="44" height="44">
+                <span><strong>DoD</strong><span class="c-quote-card__handle">ProgramManager</span></span>
+              </figcaption>
+              <p class="c-quote-card__line">Risk Management · Technology risk</p>
+              <blockquote><p>&quot;ACMEWERX assessed the risks of modernizing a critical system and gave us a mitigation plan that let us move forward without disruption.&quot;</p></blockquote>
+            </figure>
+            <figure class="c-panel c-quote-card">
+              <figcaption class="c-quote-card__who">
+                <img src="public/assets/images/client-08.svg" alt="" width="44" height="44">
+                <span><strong>DISA</strong><span class="c-quote-card__handle">PMO</span></span>
+              </figcaption>
+              <p class="c-quote-card__line">Risk Management · Operational risk</p>
+              <blockquote><p>&quot;ACMEWERX assessed the operational and data-integrity risks of delivering new command and control capabilities to the warfighter. Their mitigation plan kept operational control and mission momentum intact through the modernization.&quot;</p></blockquote>
+            </figure>
+            <figure class="c-panel c-quote-card">
+              <figcaption class="c-quote-card__who">
+                <img src="public/assets/images/client-06.svg" alt="" width="44" height="44">
+                <span><strong>Air Force</strong><span class="c-quote-card__handle">ProductEngineer</span></span>
+              </figcaption>
+              <p class="c-quote-card__line">Risk Management · Financial risk</p>
+              <blockquote><p>&quot;ACMEWERX’s risk assessment of a critical planning system showed us how to modernize it without a costly overhaul. Their mitigation plan protected mission readiness at every step.&quot;</p></blockquote>
+            </figure>
+            <figure class="c-panel c-quote-card">
+              <figcaption class="c-quote-card__who">
+                <img src="public/assets/images/client-05.svg" alt="" width="44" height="44">
+                <span><strong>The Velar Codex</strong><span class="c-quote-card__handle">CMO</span></span>
+              </figcaption>
+              <p class="c-quote-card__line">Risk Management · Technology risk</p>
+              <blockquote><p>&quot;ACMEWERX assessed the risk of bringing AI into our existing infrastructure and gave us a mitigation plan with no rip-and-replace and no disruption. After seeing the impact on our operations, partnering with ACMEWERX was the clear next step for our clients.&quot;</p></blockquote>
+            </figure>
+            <figure class="c-panel c-quote-card">
+              <figcaption class="c-quote-card__who">
+                <img src="public/assets/images/client-07.svg" alt="" width="44" height="44">
+                <span><strong>US Army</strong><span class="c-quote-card__handle">ProjectLead</span></span>
+              </figcaption>
+              <p class="c-quote-card__line">Risk Management · Technology risk</p>
+              <blockquote><p>&quot;ACMEWERX measured the security, performance, and resilience risks in our existing technology stack and gave us a mitigation plan to harden it without the risk of a full system replacement. Their work strengthened operational readiness at every level of our program.&quot;</p></blockquote>
+            </figure>
+            </div>
+          </div>
+        </div>
+      </section>
 
-                                        <div class="relative w-full h-64 md:h-auto overflow-hidden">
-                                            
-                                            
-                                            <img class="absolute bottom-0 left-1/2 -translate-x-1/2 mx-auto max-w-none md:relative md:left-0 md:translate-x-0" src="./images/feature-image-01.jpeg" width="726" height="576" alt="Feature 01">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>                
-                    </div>
-                </div>
-            
-</section>        
+      <!-- 6. We ARE Not Consultants. We Are Operators. -->
+      <section id="about" class="o-section">
+        <div class="o-container">
+          <div class="c-operator" data-reveal>
+            <div class="c-operator__text">
+              <h2>We ARE Not Consultants. We Are Operators.</h2>
+              <p class="c-operator__lead">ACMEWERX doesn't hand you a report and walk away. A trained team runs each line with you, and stays through the close.</p>
+              <ul class="c-operator__points">
+                <li><strong>Built where the stakes are highest.</strong> Our risk frameworks come from active military operations and senior federal service, and many are in use across government today.</li>
+                <li><strong>Our own technology.</strong> KEEP, OVERWATCH and BREACH are AI Agencies built by ACMEWERX. No one else offers them.</li>
+                <li><strong>A trained team on every line.</strong> Each line is delivered under ACMEWERX processes, with Executive Advisory alongside.</li>
+                <li><strong>A direct path to capital.</strong> Relationships across government and with institutional investors give Capital Readiness direct access to institutional capital.</li>
+              </ul>
+            </div>
+            <div class="c-operator__image">
+              <img src="public/assets/images/feature-image-01.jpeg" alt="" width="2048" height="1229">
+            </div>
+          </div>
+        </div>
+      </section>
 
-            <!-- CTA -->
-            <section class="relative">
-            
-                    <!-- Particles animation -->
-                    <div class="absolute left-1/2 -translate-x-1/2 top-0 -z-10 w-80 h-80 -mt-24">
-                        <div class="absolute inset-0 -z-10" aria-hidden="true">
-                            <canvas data-particle-animation data-particle-quantity="6" data-particle-staticity="30"></canvas>
-                        </div>
-                    </div>
-    
-                    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-                        <div class="relative px-8 py-12 md:py-20 border-t border-b [border-image:linear-gradient(to_right,transparent,var(--color-slate-800),transparent)1]">
-                            <!-- Blurred shape -->
-                            <div class="absolute top-0 -mt-24 left-1/2 -translate-x-1/2 ml-24 blur-2xl opacity-70 pointer-events-none -z-10" aria-hidden="true">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="434" height="427">
-                                    <defs>
-                                        <linearGradient id="bs4-a" x1="19.609%" x2="50%" y1="14.544%" y2="100%">
-                                            <stop offset="0%" stop-color="#A855F7"></stop>
-                                            <stop offset="100%" stop-color="#6366F1" stop-opacity="0"></stop>
-                                        </linearGradient>
-                                    </defs>
-                                    <path fill="url(#bs4-a)" fill-rule="evenodd" d="m0 0 461 369-284 58z" transform="matrix(1 0 0 -1 0 427)"></path>
-                                </svg>
-                            </div>
-                        <!-- Content -->
-                        <div class="max-w-3xl mx-auto text-center">
-                            <div>
-                                <div class="inline-flex font-medium bg-clip-text text-transparent bg-linear-to-r from-purple-500 to-purple-200 pb-3">Patented Technology Designed to Significantly Reduce Technical Debt and Control Sunk Costs</div>
-                            </div>
-                            <h3 class="h3 bg-clip-text text-transparent bg-linear-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-3">Digital Transformation isn't just better with ACMEWERX—it's sustainable, secure, and future-proof</h3>
-                            <p class="text-lg text-slate-400 mb-8">Ready to unlock the true potential of your technology? Contact ACMEWERX today and see how we can transform your organization.</p>
-                            <div>
-                                <a class="btn text-slate-900 bg-linear-to-r from-white/80 via-white to-white/80 hover:bg-white transition duration-150 ease-in-out group" href="https://booking.builderall.com/c/drwhetsel/acmewerx?utm_source=booking&utm_medium=cta&utm_campaign=acmewerx_launch">
-                                    Book an Appointment<span class="tracking-normal text-purple-500 group-hover:translate-x-0.5 transition-transform duration-150 ease-in-out ml-1">-&gt;</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-</section> 
+      <!-- 7. Call to action -->
+      <section id="start" class="o-section o-section--cta o-section--glow">
+        <img class="o-section__glow" data-parallax="0.2" src="public/assets/images/glow-top.svg" alt="" aria-hidden="true">
+        <div class="o-container o-container--narrow">
+          <h2 data-reveal>Know your position before your next move.</h2>
+          <p class="u-lead">Start with Wealth Hardening: your full financial statements, forecast and financial health statement, so every move strengthens what you own.</p>
+          <div class="o-button-group">
+            <a class="c-button c-button--primary c-button--large" href="https://booking.builderall.com/c/drwhetsel/acmewerx/6OazWA7N?utm_source=booking&amp;utm_medium=cta&amp;utm_campaign=acmewerx_launch">Set an Appointment <span class="u-arrow">-&gt;</span></a>
+            <a class="c-button c-button--secondary c-button--large" href="client-login/index.html">Sign In</a>
+          </div>
+        </div>
+      </section>
 
-        </main>
+    </main>
 
-        <!-- Site footer -->
-        <footer>
-            <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        
-                <!-- Blocks -->
-                <div class="grid sm:grid-cols-12 gap-8 py-8 md:py-12">
-        
-                    <!-- 1st block -->
-                    <div class="sm:col-span-12 lg:col-span-4 order-1 lg:order-none">
-                        <div class="h-full flex flex-col sm:flex-row lg:flex-col justify-between">
-                            <div class="mb-4 sm:mb-0">
-                                <div class="mb-4">
-                                    <!-- Logo -->
-                                    <a class="inline-flex" href="index.html" aria-label="ACMEWERX">
-                                        <img src="./images/logo.svg" width="180" height="97" alt="Stellar">
-                                    </a>
-                                </div>
-                                <div class="text-sm text-slate-300">&copy; ACMEWERX <span class="text-slate-500">-</span> All rights reserved.
-                                    <p>D-U-N-S® Number: 114669392</p></div>
-                            </div>
-                            <!-- Social links -->
-                            <ul class="flex">
-                                <li>
-                                    <a class="flex justify-center items-center text-purple-500 hover:text-purple-400 transition duration-150 ease-in-out" target="_blank" rel="noopener noreferrer" href="https://x.com/ACMEWERX" aria-label="Twitter">
-                                        <svg class="w-8 h-8 fill-current" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="m13.063 9 3.495 4.475L20.601 9h2.454l-5.359 5.931L24 23h-4.938l-3.866-4.893L10.771 23H8.316l5.735-6.342L8 9h5.063Zm-.74 1.347h-1.457l8.875 11.232h1.36l-8.778-11.232Z" />
-                                        </svg>
-                                    </a>
-                                </li>
-                                <li class="ml-2">
-                                    <a class="flex justify-center items-center text-purple-500 hover:text-purple-400 transition duration-150 ease-in-out" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/company/acmewerx/" aria-label="LinkedIn">
-                                        <svg class="w-8 h-8 fill-current" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                                            <path class="w-8 h-8 fill-current" d="M24 8.977v14.046c0 .529-.43.977-.96.977H8.96c-.53 0-.96-.448-.96-.977V8.977c0-.529.43-.977.96-.977h14.08c.53 0 .96.448.96.977zM11.52 21.063V12.97h-2.95v8.093h2.95zm-1.478-9.2c1.03 0 1.67-.682 1.67-1.54-.019-.872-.64-1.538-1.648-1.538S8.39 9.451 8.39 10.323c0 .858.644 1.54 1.634 1.54h.02zm11.958 9.2v-4.64c0-2.725-1.456-3.994-3.397-3.994-1.567 0-2.267.862-2.659 1.469v-1.26h-2.95c.039.83 0 8.093 0 8.093h2.95v-4.518c0-.265.02-.53.1-.72.216-.53.71-1.077 1.536-1.077 1.085 0 1.517.827 1.517 2.04v4.275h2.95z"/>
-                                        </svg>
-                                    </a>
-                                </li>
-                               
-                            </ul>
-                        </div>
-                    </div>
-        
-                    <!-- 2nd block -->
-                    <div class="sm:col-span-6 md:col-span-3 lg:col-span-2">
-                        <h6 class="text-sm text-slate-50 font-medium mb-2">Products</h6>
-                        <ul class="text-sm space-y-2">
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="acmewerx-labs.html">Zero-Trust</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="acmewerx-labs.html">AI-READY</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="acmewerx-labs.html">Programmable COTS</a>
-                            </li>
+    <!-- 8 and 9. Footer: contact, A logo, tagline -->
+    <!-- Footer, built from src/data/site-config.js. -->
+    <script src="src/core/layout/renderFooter.js?v=1.2.13"></script>
 
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="services.html#methods">Our method</a>
-                            </li>
-                        </ul>
-                    </div>
-        
-                    <!-- 3rd block -->
-                    <div class="sm:col-span-6 md:col-span-3 lg:col-span-2">
-                        <h6 class="text-sm text-slate-50 font-medium mb-2">Company</h6>
-                        <ul class="text-sm space-y-2">
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="about.html">About us</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="services.html">Our Services</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="acmewerx-labs.html">ACMEWERX LABS</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="about.html#open-positions">Careers</a>
-                            </li>
-                           <!-- <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="unster.html">UNSTERWERX</a>
-                            </li> -->
-                        </ul>
-                        
-                    </div>
-        
-                    <!-- 4th block -->
-                    <div class="sm:col-span-6 md:col-span-3 lg:col-span-3">
-                       <!--  <h6 class="text-sm text-slate-50 font-medium mb-2">Resources</h6> -->
-                        <div class="relative w-full h-64 md:h-auto overflow-hidden">       
-                                    <img class="absolute bottom-0 left-1/2 -translate-x-1/2 mx-auto max-w-none md:relative md:left-0 md:translate-x-0" src="./images/feature-image-01.jpeg" width="290" height="230" alt="Feature 01">
-                                </div>
-                        <!--<ul class="text-sm space-y-2">
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Client Login</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Partner Community</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Report a vulnerability</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Changelog</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Brand Kit</a>
-                            </li>
-                        </ul>
-                        
-                    </div> -->
-                   
-                    <!-- 5th block -->
-                    <!-- <div class="sm:col-span-6 md:col-span-3 lg:col-span-2">
-                         <h6 class="text-sm text-slate-50 font-medium mb-2">Legals</h6>
-                         <ul class="text-sm space-y-2">
-                            <li>
-                         <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Refund policy</a>
-                            </li>
-                           <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Terms of service</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Terms & Conditions</a>
-                            </li>
-                            <li>
-                                <a class="text-slate-400 hover:text-slate-200 transition duration-150 ease-in-out" href="#0">Privacy policy</a>
-                            </li>   
-                        </ul>
-                    </div> -->
-        
-                </div>
-                
-</footer>
-
-    </div>
-
-    <script src="./js/vendors/alpinejs.min.js" defer></script>
-    <script src="./js/vendors/aos.js"></script>
-    <script src="./js/vendors/swiper-bundle.min.js"></script>
-    <script src="./js/main.js"></script>
-
-</body>
-
+    <script src="src/core/motion-core.js?v=1.2.13"></script>
+    <script src="src/utilities/particles.js?v=1.2.13"></script>
+    <script src="src/utilities/smooth-scroll.js?v=1.2.13"></script>
+    <script src="src/utilities/reveal.js?v=1.2.13"></script>
+    <script src="src/utilities/parallax.js?v=1.2.13"></script>
+    <script src="src/utilities/count-up.js?v=1.2.13"></script>
+    <script src="src/utilities/build-sequence.js?v=1.2.13"></script>
+    <script src="src/utilities/service-worker.js?v=1.2.13"></script>
+  </body>
 </html>

@@ -1,0 +1,118 @@
+/* =========================================================
+   Legal pages layout: Privacy Policy and Terms of Use.
+   Layout only. Colors and fonts come from the theme file.
+   ========================================================= */
+
+/* == 1) Reset / Base ================================================ */
+
+/* Nothing in this file for this section. */
+
+/* == 2) Design Tokens =============================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 3) Page Shell ================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 4) Header ====================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 5) Main Band =================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 6) Sidebar ===================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 7) Content ===================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 8) Hero ======================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 9) Buttons ===================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 10) Cards, Alerts, Tables ======================================= */
+
+/* Nothing in this file for this section. */
+
+/* == 11) Tabs ======================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 12) Documentation Content ======================================= */
+
+.c-legal {
+  color: var(--color-text-soft);
+  line-height: 1.75;
+}
+
+.c-legal h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.375rem;
+}
+
+.c-legal h2:first-child {
+  margin-top: 0;
+}
+
+.c-legal p {
+  margin: 0 0 1rem;
+}
+
+.c-legal ul {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.c-legal li {
+  margin-bottom: 0.5rem;
+}
+
+/* Privacy Policy: the four-part principle */
+.c-trust-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: 56rem;
+  margin: 2.5rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.c-trust-strip li {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text-soft);
+}
+
+.c-trust-strip .c-icon {
+  margin-bottom: 0.85rem;
+}
+
+/* == 13) Footer ====================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 14) Utilities =================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 15) Responsive Tweaks =========================================== */
+
+@media (max-width: 960px) {
+  .c-trust-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 2rem;
+    }
+}
