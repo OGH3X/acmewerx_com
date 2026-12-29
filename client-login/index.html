@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <title>ACMEWERX | Client Login</title>
+    <meta name="description" content="Sign in to the ACMEWERX client portal.">
+    <meta name="robots" content="noindex">
+    <!-- Base layout and components. Colors and fonts come from the theme file. -->
+    <link rel="stylesheet" href="../public/assets/styles/site-base.css?v=1.2.13">
+    <!-- Theme file. Swap this file to change the theme; base layout is unaffected. -->
+    <link rel="stylesheet" href="../public/assets/styles/site-theme-dark.css?v=1.2.13">
+    <!-- Motion: the site-wide particle sky, reveal and parallax. -->
+    <link rel="stylesheet" href="../public/assets/styles/site-motion.css?v=1.2.13">
+    <link rel="stylesheet" href="../public/assets/styles/site-account.css?v=1.2.13">
+  </head>
+  <body class="c-auth">
+
+    <!-- 1. Header and the phone and tablet menu, built from src/data/site-config.js. -->
+    <script src="../src/core/types.js?v=1.2.13"></script>
+    <script src="../src/data/site-config.js"></script>
+    <script src="../src/data/cache-policy.js?v=1.2.13"></script>
+    <script src="../src/core/layout/layout-core.js?v=1.2.13"></script>
+    <script src="../src/core/layout/renderHeader.js?v=1.2.13"></script>
+
+    <main class="c-auth__main">
+      <img class="o-section__glow" data-parallax="0.2" src="../public/assets/images/glow-top.svg" alt="" aria-hidden="true">
+
+      <section data-reveal class="c-auth__card c-panel" aria-labelledby="login-title">
+        <img src="../public/assets/images/acmewerx-logo-v6-color-on-dark.svg" alt="" class="c-auth__mark" width="390" height="410">
+        <h1 id="login-title">Client Login</h1>
+
+        <form class="c-form" id="login-form" method="post" novalidate>
+          <label for="login-email">Email</label>
+          <input id="login-email" name="email" type="email" autocomplete="email" required>
+
+          <div class="c-form__label-row">
+            <label for="login-password">Password</label>
+            <a href="../reset-password/index.html">Forgot password?</a>
+          </div>
+          <div class="c-form__password">
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            <button class="c-form__eye" type="button" data-pw-toggle aria-controls="login-password" aria-label="Show password" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-pw-icon d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+            </button>
+          </div>
+
+          <button class="c-button c-button--primary c-button--large c-form__submit" type="submit">Sign In <span class="u-arrow">-&gt;</span></button>
+          <p class="c-form__status" role="status" aria-live="polite" hidden></p>
+        </form>
+
+        <p class="c-auth__switch">Have an invitation? <a href="../sign-up/index.html">Sign Up</a></p>
+      </section>
+
+    </main>
+
+    <!-- Footer, built from src/data/site-config.js. -->
+    <script src="../src/core/layout/renderFooter.js?v=1.2.13"></script>
+
+    <script src="../src/core/motion-core.js?v=1.2.13"></script>
+    <script src="../src/core/form-core.js?v=1.2.13"></script>
+    <script src="../src/utilities/particles.js?v=1.2.13"></script>
+    <script src="../src/utilities/reveal.js?v=1.2.13"></script>
+    <script src="../src/utilities/parallax.js?v=1.2.13"></script>
+    <script src="../src/utilities/client-login.js?v=1.2.13"></script>
+    <script src="../src/utilities/service-worker.js?v=1.2.13"></script>
+  </body>
+</html>

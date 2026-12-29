@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <title>ACMEWERX | Sign Up</title>
+    <meta name="description" content="Create your ACMEWERX client account by invitation.">
+    <meta name="robots" content="noindex">
+    <!-- Base layout and components. Colors and fonts come from the theme file. -->
+    <link rel="stylesheet" href="../public/assets/styles/site-base.css?v=1.2.13">
+    <!-- Theme file. Swap this file to change the theme; base layout is unaffected. -->
+    <link rel="stylesheet" href="../public/assets/styles/site-theme-dark.css?v=1.2.13">
+    <!-- Motion: the site-wide particle sky, reveal and parallax. -->
+    <link rel="stylesheet" href="../public/assets/styles/site-motion.css?v=1.2.13">
+    <link rel="stylesheet" href="../public/assets/styles/site-account.css?v=1.2.13">
+  </head>
+  <body class="c-auth">
+
+    <!-- 1. Header and the phone and tablet menu, built from src/data/site-config.js. -->
+    <script src="../src/core/types.js?v=1.2.13"></script>
+    <script src="../src/data/site-config.js"></script>
+    <script src="../src/data/cache-policy.js?v=1.2.13"></script>
+    <script src="../src/core/layout/layout-core.js?v=1.2.13"></script>
+    <script src="../src/core/layout/renderHeader.js?v=1.2.13"></script>
+
+    <main class="c-auth__main">
+      <img class="o-section__glow" data-parallax="0.2" src="../public/assets/images/glow-top.svg" alt="" aria-hidden="true">
+
+      <section class="c-auth__card c-panel c-auth__card--onboard" aria-labelledby="signup-title">
+        <img src="../public/assets/images/acmewerx-logo-v6-color-on-dark.svg" alt="" class="c-auth__mark" width="390" height="410">
+        <h1 id="signup-title">Sign Up</h1>
+        <p class="c-auth__intro" data-step-intro>ACMEWERX accounts are by invitation. Enter the token from your invitation to begin.</p>
+          <ol class="c-stepper" aria-label="Sign-up steps">
+            <li class="c-stepper__item c-stepper__item--current" data-stepper-item aria-current="step"><span class="c-stepper__dot">1</span><span class="c-stepper__name">Invitation</span></li>
+            <li class="c-stepper__item" data-stepper-item><span class="c-stepper__dot">2</span><span class="c-stepper__name">Your Details</span></li>
+            <li class="c-stepper__item" data-stepper-item><span class="c-stepper__dot">3</span><span class="c-stepper__name">Company</span></li>
+            <li class="c-stepper__item" data-stepper-item><span class="c-stepper__dot">4</span><span class="c-stepper__name">Review</span></li>
+          </ol>
+
+        <form class="c-form c-onboard" id="signup-form" method="post" novalidate>
+          <fieldset class="c-onboard__step--current" data-step data-intro="ACMEWERX accounts are by invitation. Enter the token from your invitation to begin.">
+            <legend>Step 1 of 4 · Invitation</legend>
+            <div class="c-form__field">
+              <label for="token">Invitation Token</label>
+              <input id="token" name="token" type="text" autocomplete="one-time-code" spellcheck="false" aria-describedby="token-help" required>
+              <p class="c-form__help" id="token-help">Your token is unique to you, and is filled in when you open the link in your invitation. It links this account to your identity verification (KYC) and your company verification (KYB).</p>
+            </div>
+          </fieldset>
+          <fieldset class="c-onboard__step" data-step data-intro="Tell us who you are. We use this to verify your identity (KYC).">
+            <legend>Step 2 of 4 · Your Details</legend>
+            <div class="c-form__field">
+              <label for="full-name">Full Name</label>
+              <input id="full-name" name="full-name" type="text" autocomplete="name" required>
+            </div>
+            <div class="c-form__field">
+              <label for="title">Title</label>
+              <input id="title" name="title" type="text" autocomplete="organization-title" required>
+            </div>
+            <div class="c-form__row">
+              <div class="c-form__field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-help" required>
+                <p class="c-form__help" id="email-help" data-email-help hidden>From your invitation.</p>
+              </div>
+              <div class="c-form__field">
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+              </div>
+            </div>
+            <div class="c-form__field">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="password-help" required>
+              <p class="c-form__help" id="password-help">At least 12 characters.</p>
+            </div>
+          </fieldset>
+          <fieldset class="c-onboard__step" data-step data-intro="Tell us about your company. We use this to verify your business (KYB).">
+            <legend>Step 3 of 4 · Company</legend>
+            <div class="c-form__field">
+              <label for="legal-name">Legal Company Name</label>
+              <input id="legal-name" name="legal-name" type="text" autocomplete="organization" required>
+            </div>
+            <div class="c-form__row">
+              <div class="c-form__field">
+                <label for="entity">Entity Type</label>
+                <select id="entity" name="entity" required>
+                  <option value="">Select one</option>
+                  <option>C-Corporation</option>
+                  <option>S-Corporation</option>
+                  <option>LLC</option>
+                  <option>Partnership</option>
+                  <option>Sole Proprietorship</option>
+                </select>
+              </div>
+              <div class="c-form__field">
+                <label for="ein">EIN</label>
+                <input id="ein" name="ein" type="text" aria-describedby="ein-help" required>
+                <p class="c-form__help" id="ein-help">Nine digits, written 12-3456789.</p>
+              </div>
+            </div>
+            <div class="c-form__row">
+              <div class="c-form__field">
+                <label for="state">State of Formation</label>
+                <input id="state" name="state" type="text" required>
+              </div>
+              <div class="c-form__field">
+                <label for="website">Website <span class="c-form__optional">Optional</span></label>
+                <input id="website" name="website" type="url" autocomplete="url">
+              </div>
+            </div>
+            <div class="c-form__field">
+              <label for="address">Business Address</label>
+              <input id="address" name="address" type="text" autocomplete="street-address" required>
+            </div>
+          </fieldset>
+          <fieldset class="c-onboard__step" data-step data-intro="Review your information, then create your account.">
+            <legend>Step 4 of 4 · Review</legend>
+            <dl class="c-onboard__review" data-review>
+              <div><dt>Invitation Token</dt><dd data-review-for="token">Not entered</dd></div>
+              <div><dt>Your Details</dt><dd data-review-for="details">Not entered</dd></div>
+              <div><dt>Company</dt><dd data-review-for="company">Not entered</dd></div>
+            </dl>
+            <label class="c-form__check"><input type="checkbox" name="confirm" id="confirm" required> I confirm this information is accurate and authorize ACMEWERX to verify my identity (KYC) and my company (KYB).</label>
+            <label class="c-form__check"><input type="checkbox" name="terms" id="terms" required> <span>I agree to the ACMEWERX <a class="c-text-link" href="../terms-of-use/index.html" target="_blank" rel="noopener">Terms of Use</a>.</span></label>
+          </fieldset>
+          <div class="c-onboard__actions">
+            <button class="c-button c-button--secondary c-button--large" type="button" data-step-back>Back</button>
+            <button class="c-button c-button--primary c-button--large" type="button" data-step-next>Continue <span class="u-arrow">-&gt;</span></button>
+            <button class="c-button c-button--primary c-button--large" type="submit" data-step-submit>Create Account <span class="u-arrow">-&gt;</span></button>
+          </div>
+          <p class="c-form__status" role="status" aria-live="polite" hidden></p>
+        </form>
+
+        <!-- Shown in place of the form once the account request is in. -->
+        <div class="c-onboard__done" data-signup-done hidden>
+          <p class="c-form__status" data-kind="success" role="status" aria-live="polite">Your account request is in. ACMEWERX will confirm your identity (KYC) and company (KYB) verification by email.</p>
+          <div class="c-onboard__actions">
+            <a class="c-button c-button--primary c-button--large" href="../client-login/index.html">Sign In <span class="u-arrow">-&gt;</span></a>
+          </div>
+        </div>
+
+        <p class="c-auth__switch">Already a client? <a href="../client-login/index.html">Client Login</a></p>
+      </section>
+
+    </main>
+
+    <!-- Footer, built from src/data/site-config.js. -->
+    <script src="../src/core/layout/renderFooter.js?v=1.2.13"></script>
+
+    <script src="../src/core/motion-core.js?v=1.2.13"></script>
+    <script src="../src/core/form-core.js?v=1.2.13"></script>
+    <script src="../src/utilities/particles.js?v=1.2.13"></script>
+    <script src="../src/utilities/reveal.js?v=1.2.13"></script>
+    <script src="../src/utilities/parallax.js?v=1.2.13"></script>
+    <script src="../src/utilities/sign-up.js?v=1.2.13"></script>
+    <script src="../src/utilities/service-worker.js?v=1.2.13"></script>
+  </body>
+</html>

@@ -1,0 +1,166 @@
+/*
+ * ACMEWERX site theme: dark
+ * Colors and fonts only. Layout lives in site-base.css.
+ * Values carried over from the current site: slate-900 background,
+ * slate-100 text, Inter, purple-500 to purple-200 accent and purple glow.
+ * Inter is self-hosted in public/assets/fonts; nothing loads from another site.
+ */
+
+/* == 1) Reset / Base ================================================ */
+
+/* Inter, ACMEWERX's brand typeface, served from the site's own files (SIL Open Font License, fonts/inter-license.txt). */
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 400;
+  font-display: fallback;
+  src: url("../fonts/inter-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 500;
+  font-display: fallback;
+  src: url("../fonts/inter-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 700;
+  font-display: fallback;
+  src: url("../fonts/inter-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 800;
+  font-display: fallback;
+  src: url("../fonts/inter-latin-800-normal.woff2") format("woff2");
+}
+
+/* == 2) Design Tokens =============================================== */
+
+:root {
+  --font-body: Inter, sans-serif;
+
+  --color-bg: #0f172a;                          /* slate-900 */
+  --color-bg-deep: #020617;                     /* slate-950 */
+  --color-panel: rgba(30, 41, 59, 0.55);        /* slate-800, translucent */
+  --color-panel-solid: #1e293b;                 /* slate-800 */
+  --color-panel-edge: rgba(148, 163, 184, 0.16);/* slate-400, faint */
+  --color-text: #f1f5f9;                        /* slate-100 */
+  --color-text-muted: #94a3b8;                  /* slate-400 */
+  --color-text-soft: #cbd5e1;                   /* slate-300 */
+  --color-heading: #e2e8f0;                     /* slate-200 */
+
+  --color-accent: #a855f7;                      /* purple-500 */
+  --color-accent-light: #e9d5ff;                /* purple-200 */
+  --color-accent-glow: rgba(168, 85, 247, 0.35);
+  --color-accent-haze: rgba(168, 85, 247, 0.12);
+  --color-accent-soft: rgba(168, 85, 247, 0.16);
+  --color-accent-line: rgba(168, 85, 247, 0.45);
+  --color-accent-edge: rgba(168, 85, 247, 0.5);
+
+  --color-header-bg: rgba(15, 23, 42, 0.6);     /* slate-900, translucent */
+  --color-shadow: rgba(2, 6, 23, 0.6);          /* slate-950, for deep shadows */
+  --color-shadow-strong: rgba(2, 6, 23, 0.7);
+  --color-button-sheen: rgba(255, 255, 255, 0.8);
+
+  --color-error-line: rgba(248, 113, 113, 0.8); /* red-400 */
+  --color-error-edge: rgba(248, 113, 113, 0.6);
+  --color-error-text: #fecaca;                  /* red-200 */
+  --color-success-edge: rgba(74, 222, 128, 0.6);/* green-400 */
+  --color-success-text: #bbf7d0;                /* green-200 */
+
+  --mask-solid: #000;                           /* the opaque part of a fade mask */
+
+  --color-button-bg: #ffffff;
+  --color-button-text: #0f172a;
+  --color-button-secondary-bg: rgba(15, 23, 42, 0.45);
+  --color-button-secondary-text: #e2e8f0;
+
+  /* A logo colors (acmewerx-logo-v6-color-on-dark), used by the build sequence drawing. */
+  --logo-magenta: #e056fd;
+  --logo-violet: #b98cff;
+  --logo-cyan: #3fe0ff;
+  --logo-inner: rgba(213, 221, 238, 0.45);
+  --logo-ghost: rgba(213, 221, 238, 0.08);
+  --logo-dot: #ffffff;
+
+  --gradient-heading: linear-gradient(to right, rgba(226, 232, 240, 0.6), #e2e8f0, rgba(226, 232, 240, 0.6));
+  --gradient-accent: linear-gradient(to right, #a855f7, #e9d5ff);
+  --gradient-panel-edge: linear-gradient(to bottom, rgba(168, 85, 247, 0.55), rgba(148, 163, 184, 0.12) 45%, rgba(148, 163, 184, 0.06));
+  --gradient-panel-glow: radial-gradient(60% 50% at 50% 0%, rgba(168, 85, 247, 0.22), transparent 70%);
+  --gradient-operator: radial-gradient(70% 80% at 100% 100%, rgba(168, 85, 247, 0.45), transparent 60%), radial-gradient(50% 60% at 0% 0%, rgba(99, 102, 241, 0.18), transparent 70%);
+}
+
+/* == 3) Page Shell ================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 4) Header ====================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 5) Main Band =================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 6) Sidebar ===================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 7) Content ===================================================== */
+
+.c-quotes__track:focus-visible {
+  outline: 2px solid var(--logo-cyan);
+  outline-offset: 4px;
+}
+
+/* == 8) Hero ======================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 9) Buttons ===================================================== */
+
+.c-text-link {
+  color: var(--logo-cyan);
+}
+
+/* == 10) Cards, Alerts, Tables ======================================= */
+
+.c-quote-card__who strong {
+  color: var(--color-text);
+}
+
+.c-quote-card__handle,
+.c-quote-card blockquote p {
+  color: var(--color-text-muted);
+}
+
+.c-quote-card__line {
+  color: var(--logo-cyan);
+}
+
+/* == 11) Tabs ======================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 12) Documentation Content ======================================= */
+
+/* Nothing in this file for this section. */
+
+/* == 13) Footer ====================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 14) Utilities =================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 15) Responsive Tweaks =========================================== */
+
+/* Nothing in this file for this section. */

@@ -1,0 +1,378 @@
+/*
+ * ACMEWERX site motion
+ * Layout and movement for the scroll modules (reveal.js, count-up.js,
+ * build-sequence.js, smooth-scroll.js). Colors come from the theme file.
+ *
+ * Every rule that hides or moves content waits for a class that JavaScript
+ * adds (html.u-motion-ready, .c-build.c-build--live), so the page reads in full
+ * without JavaScript.
+ */
+
+/* == 1) Reset / Base ================================================ */
+
+/* Page content sits above the sky. */
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* == 2) Design Tokens =============================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 3) Page Shell ================================================== */
+
+/* Particle sky (particles.js) */
+/* One field behind the whole page, fixed to the window, added by particles.js. */
+.c-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.c-sky canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* == 4) Header ====================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 5) Main Band =================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 6) Sidebar ===================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 7) Content ===================================================== */
+
+/* The Operators image. */
+.c-operator__image {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Build sequence: Position. Risk. Capital. */
+/* Without JavaScript: the finished logo beside the three steps as a list. */
+.c-build {
+  margin-top: 3rem;
+}
+
+.c-build__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  text-align: left;
+}
+
+.c-build__visual {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 1.5rem;
+}
+
+.c-build__visual canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.c-build__hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.25rem;
+  margin: 0;
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  transition: opacity 400ms ease;
+}
+
+.c-build__hint.c-build__hint--hidden {
+  opacity: 0;
+}
+
+/* The hint only makes sense while the sequence is live. */
+.c-build:not(.c-build--live) .c-build__hint {
+  display: none;
+}
+
+.c-build__progress {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.c-build__seg-bar {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-panel-edge);
+  overflow: hidden;
+}
+
+.c-build__seg-fill {
+  display: block;
+  height: 100%;
+  background: var(--gradient-accent);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--fill, 1));
+}
+
+.c-build__seg-label {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.c-build__seg-label strong {
+  margin-right: 0.35rem;
+  color: var(--color-accent-light);
+}
+
+.c-build__steps {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.c-build__step h3 {
+  margin: 1rem 0 0.75rem;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.c-build__step p {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--color-text-soft);
+}
+
+/* With JavaScript: the track is tall, the stage stays pinned while it scrolls. */
+.c-build.c-build--live {
+  height: 320vh;
+}
+
+.c-build.c-build--live .c-build__stage {
+  position: sticky;
+  top: 8rem;
+  min-height: calc(100vh - 10rem);
+}
+
+.c-build.c-build--live .c-build__steps {
+  display: grid;
+}
+
+/* All three steps share one grid cell and cross-fade. */
+.c-build.c-build--live .c-build__step {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 450ms ease,
+    transform 550ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+
+.c-build.c-build--live .c-build__step.c-build__step--active {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* Logo row: both copies slide left by their own width, then repeat. */
+.c-logo-slider__track {
+  animation: logo-scroll 40s linear infinite;
+}
+
+.c-logo-slider:hover .c-logo-slider__track {
+  animation-play-state: paused;
+}
+
+/* Testimonials: the same continuous slide, run in reverse so the cards move left to right,
+   and slower so the quotes can be read. */
+.c-quotes__track {
+  animation: quote-scroll 100s linear infinite reverse;
+}
+
+.c-quotes:hover .c-quotes__track,
+.c-quotes:focus-within .c-quotes__track {
+  animation-play-state: paused;
+}
+
+@keyframes quote-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes logo-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* == 8) Hero ======================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 9) Buttons ===================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 10) Cards, Alerts, Tables ======================================= */
+
+/* Ring charts fill from empty to their value as their card is revealed. */
+@keyframes ring-fill {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+
+/* == 11) Tabs ======================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 12) Documentation Content ======================================= */
+
+/* Nothing in this file for this section. */
+
+/* == 13) Footer ====================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 14) Utilities =================================================== */
+
+/* Smooth scroll */
+/* smooth-scroll.js does the gliding; the browser's own smooth scroll would fight it. */
+html.u-smooth-scroll {
+  scroll-behavior: auto;
+}
+
+/* Parallax (parallax.js) */
+/* parallax.js sets --parallax-y; translate keeps any transform the element already has. */
+[data-parallax] {
+  translate: 0 var(--parallax-y, 0px);
+  will-change: translate;
+}
+
+/* Reveal */
+.u-motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 700ms ease,
+    transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--reveal-index, 0) * 120ms);
+}
+
+.u-motion-ready [data-reveal].u-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+.u-motion-ready [data-reveal].u-revealed .c-stat-ring__fill {
+  animation: ring-fill 1400ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.u-motion-ready [data-reveal]:not(.u-revealed) .c-stat-ring__fill {
+  stroke-dasharray: 0 100;
+}
+
+/* == 15) Responsive Tweaks =========================================== */
+
+/* Medium and small screens */
+@media (max-width: 960px) {
+  .c-build__stage {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+    }
+
+  .c-build.c-build--live .c-build__stage {
+      top: 8rem;
+      min-height: 0;
+    }
+
+  /* Small logo, so the step text stays on screen and readable while pinned. */
+
+  .c-build__visual {
+      width: 100%;
+      max-width: 16rem;
+      margin: 0 auto;
+      aspect-ratio: 4 / 3;
+    }
+}
+
+@media (max-width: 640px) {
+  /* Phones show the static list (build-sequence.js), so the logo can be larger. */
+
+  .c-build__visual {
+      max-width: 14rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-motion-ready [data-reveal],
+  .c-build.c-build--live .c-build__step {
+      transition: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-logo-slider {
+      flex-wrap: wrap;
+      justify-content: center;
+      mask-image: none;
+      -webkit-mask-image: none;
+    }
+
+  .c-logo-slider__track {
+      animation: none;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+  .c-logo-slider__track[aria-hidden="true"] {
+      display: none;
+    }
+
+  .c-quotes {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      mask-image: none;
+      -webkit-mask-image: none;
+    }
+
+  .c-quotes__track {
+      animation: none;
+    }
+
+  .c-quotes__track > .c-quote-card {
+      scroll-snap-align: start;
+    }
+
+  .c-quotes__track[aria-hidden="true"] {
+      display: none;
+    }
+}

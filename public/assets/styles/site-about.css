@@ -1,0 +1,457 @@
+/* ACMEWERX About Us page. Layout only; colors come from the theme file. */
+
+/* == 1) Reset / Base ================================================ */
+
+/* Nothing in this file for this section. */
+
+/* == 2) Design Tokens =============================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 3) Page Shell ================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 4) Header ====================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 5) Main Band =================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 6) Sidebar ===================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 7) Content ===================================================== */
+
+.c-story {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 4rem;
+  align-items: start;
+}
+
+/* Desktop: the team image stays in view while the timeline and bios scroll past. */
+.c-story__image {
+  position: sticky;
+  top: 9rem;
+}
+
+.c-story__image img {
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  transform: rotate(-3deg);
+  box-shadow: 0 30px 60px var(--color-shadow), 0 0 60px var(--color-accent-haze);
+}
+
+.c-story__text p {
+  color: var(--color-text-muted);
+}
+
+.c-story__text .c-story__founder {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-left: 2px solid var(--color-accent);
+  background: var(--color-panel);
+  border-radius: 0 0.75rem 0.75rem 0;
+  color: var(--color-text-soft);
+}
+
+.c-story__text .c-story__founder strong {
+  color: var(--color-text);
+}
+
+/* A founder bio with a portrait: the photo sits beside the text. */
+.c-story__founder--photo {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.c-story__founder--photo p {
+  margin: 0;
+}
+
+.c-story__portrait {
+  width: 8rem;
+  height: 8rem;
+  object-fit: cover;
+  border-radius: 999px;
+  border: 2px solid var(--color-accent);
+  box-shadow: 0 0 20px var(--color-accent-glow);
+}
+
+.c-positions__group {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1rem;
+  color: var(--color-accent-light);
+}
+
+.c-positions__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.c-positions__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-panel-edge);
+  color: var(--color-text);
+}
+
+.c-positions__list li {
+  align-items: center;
+}
+
+.c-positions__role strong {
+  display: block;
+  font-weight: 600;
+}
+
+.c-positions__desc {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.c-positions__apply {
+  flex: none;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-accent-light);
+  text-decoration: none;
+}
+
+.c-positions__apply:hover,
+.c-positions__apply:focus-visible {
+  text-decoration: underline;
+}
+
+.c-timeline {
+  position: relative;
+  display: grid;
+  gap: 1.75rem;
+  margin: 2rem 0 0;
+  padding: 0 0 0 1.75rem;
+  list-style: none;
+}
+
+.c-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  left: 0.3rem;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--color-accent), var(--color-panel-edge));
+}
+
+.c-timeline li {
+  position: relative;
+}
+
+.c-timeline li::before {
+  content: "";
+  position: absolute;
+  left: -1.75rem;
+  top: 0.75rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  background: var(--color-bg-deep);
+  border: 1px solid var(--color-accent);
+  box-shadow: 0 0 12px var(--color-accent-glow);
+}
+
+.c-timeline__date {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--color-accent-light);
+  background: var(--color-bg-deep);
+  border: 1px solid var(--color-accent);
+  box-shadow: 0 0 20px var(--color-accent-glow);
+}
+
+.c-timeline h3 {
+  margin: 0.75rem 0 0.4rem;
+  font-size: 1.125rem;
+}
+
+.c-timeline p {
+  margin: 0;
+}
+
+.c-timeline p + p {
+  margin-top: 0.6rem;
+}
+
+/* Services: how the three lines connect */
+.c-line-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 52rem;
+  margin: 3.5rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.c-line-flow li {
+  position: relative;
+  text-align: center;
+}
+
+/* The connector between one line and the next. */
+.c-line-flow li + li::before {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  right: calc(50% + 2.75rem);
+  width: calc(100% - 5.5rem + 1.5rem);
+  height: 2px;
+  background: var(--gradient-accent);
+  box-shadow: 0 0 10px var(--color-accent-glow);
+}
+
+.c-line-flow a {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.c-line-flow .c-icon--lg {
+  margin: 0 0 0.75rem;
+}
+
+.c-line-flow__step {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-accent-light);
+}
+
+.c-line-flow strong {
+  color: var(--color-heading);
+  font-size: 1.0625rem;
+}
+
+.c-line-flow__agency {
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+}
+
+.c-line-flow a:hover strong,
+.c-line-flow a:focus-visible strong {
+  color: var(--color-accent-light);
+}
+
+/* Services: Capital Readiness proof figures */
+.c-proof {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  margin-top: 2.5rem;
+}
+
+.c-proof__item {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  max-width: 14rem;
+  text-align: center;
+  color: var(--color-text-soft);
+}
+
+.c-proof__item strong {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Services: how engagements work, as a path */
+.c-path {
+  padding: 0;
+  list-style: none;
+}
+
+.c-path li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 0.85rem;
+}
+
+/* The step number and the icon share the card's top row; the text runs full width below. */
+.c-path li > h3,
+.c-path li > p {
+  grid-column: 1 / -1;
+}
+
+.c-path__number,
+.c-path .c-icon {
+  margin-bottom: 1.25rem;
+}
+
+/* The connector from one step's number to the next, across the gap.
+   3rem = the card's top padding (1.75rem) + half the number badge (1.25rem). */
+.c-path li + li::before {
+  content: "";
+  position: absolute;
+  top: 3rem;
+  right: 100%;
+  width: 1.25rem;
+  height: 2px;
+  background: var(--gradient-accent);
+  box-shadow: 0 0 10px var(--color-accent-glow);
+}
+
+/* Services: a photo opening each line */
+.c-line-photo {
+  display: block;
+  width: 100%;
+  height: clamp(14rem, 28vw, 22rem);
+  margin: 0 0 3rem;
+  object-fit: cover;
+  border-radius: 1rem;
+  filter: grayscale(1);
+  opacity: 0.85;
+}
+
+/* Where each photo's subject sits, so the crop keeps it in frame. */
+.c-line-photo--high {
+  object-position: center 20%;
+}
+
+.c-line-photo--low {
+  object-position: center 80%;
+}
+
+/* == 8) Hero ======================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 9) Buttons ===================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 10) Cards, Alerts, Tables ======================================= */
+
+.o-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 3.5rem;
+}
+
+.o-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Two cards, centered at the width of two of three columns. */
+.o-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 48rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.c-cap-card {
+  padding: 1.75rem;
+}
+
+.c-cap-card h3 {
+  font-size: 1.0625rem;
+}
+
+.c-cap-card p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+/* == 11) Tabs ======================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 12) Documentation Content ======================================= */
+
+/* Nothing in this file for this section. */
+
+/* == 13) Footer ====================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 14) Utilities =================================================== */
+
+/* Nothing in this file for this section. */
+
+/* == 15) Responsive Tweaks =========================================== */
+
+/* Tablet: the story image sits above the timeline; photos run two across. */
+@media (max-width: 960px) {
+  .c-story {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+  .c-story__image {
+      position: static;
+      max-width: 32rem;
+      margin: 0 auto;
+    }
+}
+
+/* Phone: one card per row. */
+@media (max-width: 640px) {
+  .c-story__founder--photo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .o-grid,
+  .o-grid--2,
+  .o-grid--3 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 960px) {
+  .c-line-flow li + li::before {
+      display: none;
+    }
+}
+
+@media (max-width: 640px) {
+  .c-line-flow {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+  .c-proof {
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+
+  .c-path li + li::before {
+      display: none;
+    }
+}
